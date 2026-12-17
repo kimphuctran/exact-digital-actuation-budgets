@@ -1,0 +1,14 @@
+test_all_widths_and_independent_oracle (test_certificates.ExactCertificateTests.test_all_widths_and_independent_oracle) ... ok
+test_independent_replay_and_tamper (test_certificates.ExactCertificateTests.test_independent_replay_and_tamper) ... ok
+test_limits_and_aligned_domain (test_certificates.ExactCertificateTests.test_limits_and_aligned_domain) ... ok
+test_nested_action_refinement_at_fixed_information (test_certificates.ExactCertificateTests.test_nested_action_refinement_at_fixed_information) ... ok
+test_ordinary_vertices_miss_interior_residue (test_certificates.ExactCertificateTests.test_ordinary_vertices_miss_interior_residue) ... ok
+test_precision_search_optimality (test_certificates.ExactCertificateTests.test_precision_search_optimality) ... ok
+test_reference_cases (test_certificates.ExactCertificateTests.test_reference_cases) ... ok
+test_residue_extrema (test_certificates.ExactCertificateTests.test_residue_extrema) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.944s
+
+OK
+random contracts: 240; finite=107; infeasible=133; all-width independent checks=91

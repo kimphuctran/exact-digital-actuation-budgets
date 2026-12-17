@@ -1,0 +1,11 @@
+case,bits,status,required_budget,residue_vertices,exhaustive_evaluations,residue_seconds,exhaustive_seconds
+original,2,infeasible,,1,1,0.001053,0.000083
+original,3,infeasible,,1,1,0.000882,0.000076
+original,4,infeasible,,101,16,0.001218,0.001204
+original,5,infeasible,,101,30,0.001342,0.001529
+positive_margin,2,infeasible,,1,1,0.000823,0.000075
+positive_margin,3,infeasible,,57,9,0.000751,0.000479
+positive_margin,4,infeasible,,101,16,0.003151,0.002159
+positive_margin,5,infeasible,,261,1799,0.002178,0.139254
+three_state,2,finite,7/4,729,729,0.006991,0.093471
+three_state,3,finite,3/2,4096,4096,0.056554,0.811822

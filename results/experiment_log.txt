@@ -1,0 +1,5 @@
+Resolution sweep: 21 profiles; exhaustive comparisons: 10
+Precision design: optimal [4, 5] 9
+{'case': 'original', 'state_bits': 16, 'action_bits': 16, 'status': 'infeasible', 'required_budget': None, 'same_information_real_budget': '1998843/1638400', 'maximal_boxes': 14689126320, 'candidate_vertices': 900, 'checked_vertices': 101, 'admitted': None, 'wall_seconds': '0.005018'}
+{'case': 'positive_margin', 'state_bits': 16, 'action_bits': 16, 'status': 'finite', 'required_budget': '19661/16384', 'same_information_real_budget': '78643/65536', 'maximal_boxes': 14689126320, 'candidate_vertices': 900, 'checked_vertices': 900, 'admitted': True, 'wall_seconds': '0.013905'}
+{'case': 'three_state', 'state_bits': 16, 'action_bits': 16, 'status': 'finite', 'required_budget': '169985/131072', 'same_information_real_budget': '83/64', 'maximal_boxes': 1855471170723841, 'candidate_vertices': 13824, 'checked_vertices': 13824, 'admitted': True, 'wall_seconds': '0.170999'}

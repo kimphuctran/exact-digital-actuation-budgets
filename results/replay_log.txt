@@ -1,0 +1,3 @@
+original independent direct-rational replay passed infeasible None
+positive_margin independent direct-rational replay passed finite 19661/16384
+three_state independent direct-rational replay passed finite 169985/131072

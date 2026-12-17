@@ -1,0 +1,5 @@
+{
+  "name":"ordinary_vertices_miss_infeasibility",
+  "budget":2,
+  "plant":{"A":[["1/5"]],"b":[1],"X":[5],"W":[0],"rho":[0],"eta":["1/5"],"rbar":[0],"gamma":[1],"U":[2]}
+}
