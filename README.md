@@ -6,6 +6,14 @@
 
 EDAB computes the exact worst-box minimum weighted absolute actuation demand for rational coupled linear models with diagonal input gains, rectangular interval information and finite grid-valued actions. State endpoints and commands have independently chosen rational grid steps. A residue-class vertex theorem reduces a potentially enormous finite family to explicit extreme representatives. When any row contains no grid action, the algorithm returns a rational-checkable infeasibility witness. No increase in the resource budget can repair that row.
 
+## Results dashboard
+
+[Open the offline dashboard](docs/results-dashboard.html) after downloading or cloning the repository.
+
+![Running EDAB results dashboard](docs/images/interface.webp)
+
+The visual summary is generated from the recorded resolution sweep and exact certificate results. Regenerate the plot with `python -m pip install matplotlib numpy` followed by `python docs/plot_resolution.py`; the core exact solver remains standard-library-only.
+
 ## Reproduce
 
 Python 3.10+; core, tests and experiments use only the standard library. Run from the repository root:
