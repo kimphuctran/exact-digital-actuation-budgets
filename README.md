@@ -2,7 +2,7 @@
 
 **Companion manuscript:** *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (working manuscript).
 
-**Related research:** Kim-Phuc Tran, *Exact actuation budgets for componentwise decay under interval state information* (under review, author-reported). Code: [exact-actuation-budgets](https://github.com/kimphuctran/exact-actuation-budgets). EDAB is a separate mathematical study of digital action existence and minimum shared budgets, not a PLC port or a republication of the continuous result.
+**Related research:** Kim-Phuc Tran, *Exact actuation budgets for componentwise decay under interval state information* (under review). Code: [exact-actuation-budgets](https://github.com/kimphuctran/exact-actuation-budgets). EDAB is a separate mathematical study of digital action existence and minimum shared budgets, not a PLC port or a republication of the continuous result.
 
 EDAB computes the exact worst-box minimum weighted absolute actuation demand for rational coupled linear models with diagonal input gains, rectangular interval information and finite grid-valued actions. State endpoints and commands have independently chosen rational grid steps. A residue-class vertex theorem reduces a potentially enormous finite family to explicit extreme representatives. When any row contains no grid action, the algorithm returns a rational-checkable infeasibility witness. No increase in the resource budget can repair that row.
 
