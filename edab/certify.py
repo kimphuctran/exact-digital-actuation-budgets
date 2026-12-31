@@ -5,17 +5,23 @@ Budget None with status 'infeasible' means an empty quantized row; status
 'inconclusive' means the explicit computation limit was reached.
 """
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction as Q
 from itertools import product
 from math import lcm, prod
 import json
 from pathlib import Path
-from typing import Sequence
 
 def q(x):
     if isinstance(x,bool) or not isinstance(x,(int,str,Q)):raise ValueError("use exact rational strings/integers")
     return Q(x)
+
+def _budget(value):
+    p = q(value)
+    if p < 0:
+        raise ValueError("budget must be nonnegative")
+    return p
+
 
 def load(path):
     def unique(pairs):
@@ -38,18 +44,23 @@ def as_grid(values,n):
 @dataclass(frozen=True)
 class Model:
     A:tuple; b:tuple; X:tuple; W:tuple; rho:tuple; eta:tuple; rbar:tuple; gamma:tuple; U:tuple
+    # For replay of old finite records whose decision had no embedded budget.
+    # This never changes the threshold computation or supplies a design budget.
+    source_budget: Q | None = field(default=None, repr=False, compare=False)
     @property
     def n(self):return len(self.b)
     @classmethod
     def read(cls,raw):
         p=raw["plant"] if "plant" in raw else raw
         fields=("b","X","W","rho","eta","rbar","gamma","U")
-        obj=cls(tuple(tuple(map(q,row)) for row in p["A"]),*(tuple(map(q,p[k])) for k in fields))
+        source_budget = raw.get("budget")
+        obj=cls(tuple(tuple(map(q,row)) for row in p["A"]),*(tuple(map(q,p[k])) for k in fields),
+                source_budget=None if source_budget is None else _budget(source_budget))
         n=obj.n
         if n<1 or len(obj.A)!=n or any(len(row)!=n for row in obj.A) or any(len(getattr(obj,k))!=n for k in fields):
             raise ValueError("dimension mismatch")
         for i in range(n):
-            if not (obj.b[i]>0 and obj.X[i]>0 and obj.gamma[i]>0 and 0<=obj.rho[i]<1 and obj.A[i][i]>=obj.rho[i]
+            if not (obj.b[i]>0 and obj.X[i]>0 and obj.gamma[i]>0 and 0<=obj.rho[i]<1
                     and 0<=obj.W[i] and 0<=obj.eta[i]<=(1-obj.rho[i])*obj.X[i] and 0<=obj.rbar[i]<=obj.X[i] and obj.U[i]>=0):
                 raise ValueError("model admissibility premise fails")
         return obj
@@ -91,14 +102,31 @@ def affine_rows(c,g,cell):
     out=[]
     for i in range(c.n):
         _,_,s,t=cell[i]
+        # Select maximizer of -Aii*x-rho*|x| and minimizer of
+        # -Aii*x+rho*|x|. A triple represents x=alpha*(slope*l+offset)
+        # and a sign fixed throughout this cell, including zero endpoints.
+        diag, rho = c.A[i][i], c.rho[i]
+        left, right = (1, 0, s), (1, g.d[i], t)
+        if diag >= rho:
+            low, high = left, right
+        elif diag <= -rho:
+            low, high = right, left
+        else:
+            low = high = right if t < 0 else left if s > 0 else (0, 0, 1)
+        ls, loff, lsign = low
+        hs, hoff, hsign = high
         scale=c.b[i]*g.delta[i]
         a=[-c.A[i][j]*g.alpha[j]/scale for j in range(c.n)]
         b=a.copy()
-        a[i]-=c.rho[i]*g.alpha[i]*s/scale
-        b[i]+=c.rho[i]*g.alpha[i]*t/scale
-        lo=(-sum(min(Q(0),c.A[i][j]*g.alpha[j]*g.d[j]) for j in range(c.n) if j!=i)-c.eta[i]+c.W[i])/scale
-        hi=(-c.A[i][i]*g.alpha[i]*g.d[i]-sum(max(Q(0),c.A[i][j]*g.alpha[j]*g.d[j]) for j in range(c.n) if j!=i)
-            +c.rho[i]*g.alpha[i]*t*g.d[i]+c.eta[i]-c.W[i])/scale
+        lower_factor = (-diag - rho*lsign) * g.alpha[i]
+        upper_factor = (-diag + rho*hsign) * g.alpha[i]
+        a[i] = lower_factor * ls / scale
+        b[i] = upper_factor * hs / scale
+        contributions = [c.A[i][j]*g.alpha[j]*g.d[j] for j in range(c.n) if j != i]
+        lo = (lower_factor*loff - sum(min(0, v) for v in contributions)
+              - c.eta[i] + c.W[i]) / scale
+        hi = (upper_factor*hoff - sum(max(0, v) for v in contributions)
+              + c.eta[i] - c.W[i]) / scale
         out.append((Affine(tuple(a),lo),Affine(tuple(b),hi)))
     return tuple(out)
 
@@ -119,8 +147,12 @@ def direct_rows(c,g,L,H=None):
     for i in range(c.n):
         ml=sum(min(c.A[i][j]*x[j],c.A[i][j]*y[j]) for j in range(c.n) if j!=i)
         mh=sum(max(c.A[i][j]*x[j],c.A[i][j]*y[j]) for j in range(c.n) if j!=i)
-        lows.append(max(-c.U[i],(-c.A[i][i]*x[i]-ml-c.rho[i]*abs(x[i])-c.eta[i]+c.W[i])/c.b[i]))
-        highs.append(min(c.U[i],(-c.A[i][i]*y[i]-mh+c.rho[i]*abs(y[i])+c.eta[i]-c.W[i])/c.b[i]))
+        # Each signed residual is affine on the two sides of zero.
+        points = (x[i], y[i], Q(0)) if x[i] < 0 < y[i] else (x[i], y[i])
+        low = max(-c.A[i][i]*v - c.rho[i]*abs(v) for v in points)
+        high = min(-c.A[i][i]*v + c.rho[i]*abs(v) for v in points)
+        lows.append(max(-c.U[i], (low - ml - c.eta[i] + c.W[i]) / c.b[i]))
+        highs.append(min(c.U[i], (high - mh + c.eta[i] - c.W[i]) / c.b[i]))
     return tuple(lows),tuple(highs)
 
 def direct_box(c,g,L,H=None):
@@ -135,12 +167,14 @@ def cert_dict(status,required,witness,checked,total,boxes,**kw):
             "checked_vertices":checked,"candidate_vertices":total,"maximal_boxes":boxes,**kw}
 
 def certify(c,alpha,delta,*,max_vertices=2_000_000,declared_budget=None):
-    """Necessary/sufficient finite-family admission without enumerating all boxes.
+    """Necessary/sufficient finite-family admission on residue vertices.
 
     Finite exact computations; certificates are conditional on model assumptions.
     All candidates are evaluated unless the limit prevents proof or infeasibility
     is witnessed. A maximizing vertex and integer intervals are returned.
     """
+    budget = None if declared_budget is None else _budget(declared_budget)
+    embedded = None if budget is None else str(budget)
     g=Grid.create(c,alpha,delta)
     size=prod(2*M-d+1 for M,d in zip(g.M,g.d))
     spec=[];total=0
@@ -168,7 +202,9 @@ def certify(c,alpha,delta,*,max_vertices=2_000_000,declared_budget=None):
                 # Independent rational witness validation: never trust the affine compiler alone.
                 val,aa,bb,k=direct_box(c,g,L)
                 if val is not None or list(aa)!=a or list(bb)!=b:raise ArithmeticError("witness mismatch")
-                return cert_dict("infeasible",None,bad,checked,total,size,reason="empty quantized row")
+                return cert_dict("infeasible", None, bad, checked, total, size,
+                                 reason="empty quantized row", declared_budget=embedded,
+                                 admitted=None if budget is None else False)
             k=[max(x,min(0,y)) for x,y in zip(a,b)]
             cost=sum(w*abs(x) for w,x in zip(wi,k))
             if cost>best:
@@ -178,15 +214,17 @@ def certify(c,alpha,delta,*,max_vertices=2_000_000,declared_budget=None):
     val,a,b,k=direct_box(c,g,witness["L"])
     if val!=v or list(a)!=witness["lower_ticks"] or list(b)!=witness["upper_ticks"] or list(k)!=witness["action_ticks"]:
         raise ArithmeticError("maximizing witness mismatch")
-    admissible=None if declared_budget is None else v<=q(declared_budget)
-    return cert_dict("finite",v,witness,checked,total,size,admitted=admissible,
+    admissible=None if budget is None else v<=budget
+    return cert_dict("finite",v,witness,checked,total,size,admitted=admissible,declared_budget=embedded,
                      cells=len(spec),periods=[{"bounds":[list(x[:2]) for x in cell],"periods":list(T),"vertices":length} for cell,_,T,length in spec])
 
 def exhaustive(c,alpha,delta,*,all_widths=False,max_boxes=200_000):
     g=Grid.create(c,alpha,delta)
     ranges=[range(-M,M-d+1) for M,d in zip(g.M,g.d)]
-    total=prod(map(len,ranges))
-    if all_widths:total=prod(sum(2*M-w+1 for w in range(d+1)) for M,d in zip(g.M,g.d))
+    # len(range(...)) overflows at large resolutions, even before a limit check.
+    total = prod(2*M-d+1 for M,d in zip(g.M,g.d))
+    if all_widths:
+        total = prod((d+1)*(2*M+1) - d*(d+1)//2 for M,d in zip(g.M,g.d))
     if total>max_boxes:return {"status":"inconclusive","required_budget":None,"evaluations":0,"boxes":total}
     best=Q(0);count=0
     pairs=(product(*[[(l,l+w) for w in range(d+1) for l in range(-M,M-w+1)] for M,d in zip(g.M,g.d)])
@@ -219,56 +257,139 @@ def precision_design(c,alpha,budget,lower,upper,*,weights=None,max_vertices=2_00
     n=c.n
     lower=tuple(lower);upper=tuple(upper)
     if len(lower)!=n or len(upper)!=n or any(type(a) is not int or type(b) is not int or not 0<=a<=b for a,b in zip(lower,upper)):raise ValueError("bit bounds")
-    costs=tuple(map(q,weights or [1]*n))
+    budget = _budget(budget)
+    alpha = Grid.create(c, alpha, 1).alpha
+    costs = (Q(1),) * n if weights is None else tuple(map(q,weights))
     if len(costs)!=n or any(w<=0 for w in costs):raise ValueError("bit costs")
     num=prod(b-a+1 for a,b in zip(lower,upper))
     if num>max_profiles:return {"status":"inconclusive","reason":"profile limit"}
-    trials=[];unknown=False
+    trials=[]; first_unknown_cost=None
     for k in sorted(product(*[range(a,b+1) for a,b in zip(lower,upper)]),key=lambda v:(sum(w*t for w,t in zip(costs,v)),v)):
         p=certify(c,alpha,[Q(1,1<<t) for t in k],max_vertices=max_vertices,declared_budget=budget)
         trials.append({"bits":list(k),"status":p["status"],"required_budget":p["required_budget"],"admitted":p.get("admitted"),
                        "checked_vertices":p["checked_vertices"]})
-        if p["status"]=="inconclusive":unknown=True
+        cost = sum(w*t for w,t in zip(costs,k))
+        if p["status"]=="inconclusive" and first_unknown_cost is None:
+            first_unknown_cost = cost
         if p.get("admitted") is True:
-            return {"status":"inconclusive" if unknown else "optimal","bits":list(k),"cost":str(sum(w*t for w,t in zip(costs,k))),
+            unknown_cheaper = first_unknown_cost is not None and first_unknown_cost < cost
+            return {"status":"inconclusive" if unknown_cheaper else "optimal","bits":list(k),"cost":str(cost),
                     "certificate":p,"trials":trials}
-    return {"status":"inconclusive" if unknown else "infeasible","trials":trials}
+    return {"status":"inconclusive" if first_unknown_cost is not None else "infeasible","trials":trials}
 
-def verify_certificate(c,alpha,delta,certificate,*,max_vertices=2_000_000):
-    """Independent exact replay using direct rational row evaluation.
-    It recomputes periods from analytic slopes, not the affine integer evaluator.
-    For infeasibility, a single valid box with an empty row suffices.
-    A finite certificate requires every residue vertex to be replayed.
+def _replay_periods(c, g, cell):
+    """Derive translation periods independently of the affine compiler."""
+    result = []
+    for j in range(c.n):
+        slopes = []
+        for i in range(c.n):
+            scale = g.alpha[j] / (c.b[i] * g.delta[i])
+            if i != j:
+                slopes.append(-c.A[i][j] * scale)
+            else:
+                a, r = -c.A[i][i], c.rho[i]
+                if cell[i][2] == cell[i][3]:
+                    slopes.extend(((a-r)*scale, (a+r)*scale))
+                else:
+                    # On the crossing cell the two slopes coincide.
+                    common = min(0, a+r) + max(0, a-r)
+                    slopes.append(common * scale)
+        result.append(lcm(*(x.denominator for x in slopes)))
+    return result
+
+
+def _same_record(given, expected):
+    """Check all JSON fields with exact scalar types, including bool vs int."""
+    if type(given) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return given.keys() == expected.keys() and all(
+            _same_record(given[k], v) for k, v in expected.items())
+    if isinstance(expected, list):
+        return len(given) == len(expected) and all(
+            _same_record(x, y) for x, y in zip(given, expected))
+    return given == expected
+
+
+def verify_certificate(c, alpha, delta, certificate, *, max_vertices=2_000_000,
+                       declared_budget=None):
+    """Replay the complete canonical record using direct rational arithmetic.
+
+    Supply declared_budget to bind the decision to an independently known
+    budget. Otherwise, a new record is checked against its embedded budget.
+    Historical finite records with a Boolean decision require the original
+    budget from Model.read or the declared_budget keyword. Historical failures
+    certify an empty row independently of the budget. A failure returns False
+    for an inconclusive, altered, malformed or over-limit record.
     """
-    g=Grid.create(c,alpha,delta)
-    status=certificate.get("status")
-    if status not in ("finite","infeasible"):return False
-    w=certificate.get("witness")
-    if not isinstance(w,dict):return False
-    L=w.get("L");H=w.get("H")
-    if not isinstance(L,list) or not isinstance(H,list) or len(L)!=c.n or len(H)!=c.n:return False
-    if any(type(l) is not int or type(h) is not int or not -M<=l<=h<=M or h-l!=d for l,h,M,d in zip(L,H,g.M,g.d)):return False
-    val,a,b,k=direct_box(c,g,L,H)
-    if list(a)!=w.get("lower_ticks") or list(b)!=w.get("upper_ticks"):return False
-    if status=="infeasible":
-        return val is None and certificate.get("required_budget") is None
-    if val is None or str(val)!=certificate.get("required_budget") or list(k)!=w.get("action_ticks"):return False
-    total=0;worst=Q(0)
+    if type(certificate) is not dict:
+        return False
+    status = certificate.get("status")
+    if status not in ("finite", "infeasible"):
+        return False
+    expected_budget = None if declared_budget is None else _budget(declared_budget)
+    legacy = "declared_budget" not in certificate
+    if legacy:
+        budget = expected_budget
+        if status == "finite" and certificate.get("admitted") is not None and budget is None:
+            budget = c.source_budget
+            if budget is None:
+                return False
+    else:
+        raw = certificate["declared_budget"]
+        try:
+            budget = None if raw is None else _budget(raw)
+        except (ValueError, TypeError, ZeroDivisionError):
+            return False
+        if expected_budget is not None and budget != expected_budget:
+            return False
+
+    g = Grid.create(c, alpha, delta)
+    size = prod(2*M-d+1 for M,d in zip(g.M,g.d))
+    if certificate.get("maximal_boxes") != size:
+        return False
+    total, checked = 0, 0
+    best, witness = None, None
+    failed = False
+    metadata = []
     for cell in cells(g):
-        T=[]
-        for j in range(c.n):
-            denominators=[]
-            for i in range(c.n):
-                scale=g.alpha[j]/(c.b[i]*g.delta[i])
-                if i==j:
-                    denominators.extend(((-c.A[i][j]-c.rho[i]*cell[i][2])*scale,
-                                         (-c.A[i][j]+c.rho[i]*cell[i][3])*scale))
-                else:denominators.append(-c.A[i][j]*scale)
-            T.append(lcm(*(x.denominator for x in denominators)))
-        total+=prod(min(hi-lo+1,2*t) for (lo,hi,_,_),t in zip(cell,T))
-        if total>max_vertices:return False
-        for L2 in product(*[boundary(lo,hi,t) for (lo,hi,_,_),t in zip(cell,T)]):
-            v,*_=direct_box(c,g,L2)
-            if v is None or v>val:return False
-            worst=max(worst,v)
-    return worst==val and total==certificate.get("candidate_vertices")==certificate.get("checked_vertices")
+        T = _replay_periods(c, g, cell)
+        count = prod(min(hi-lo+1, 2*t) for (lo, hi, _, _), t in zip(cell, T))
+        total += count
+        if total > max_vertices:
+            return False
+        if failed:
+            # The first empty row ends the scan, but the full count remains part
+            # of the record and uses all cells, including those after failure.
+            continue
+        metadata.append(dict(bounds=[list(x[:2]) for x in cell], periods=T, vertices=count))
+        axes = [boundary(lo, hi, t) for (lo, hi, _, _), t in zip(cell, T)]
+        for L in product(*axes):
+            checked += 1
+            v, lower, upper, ticks = direct_box(c, g, L)
+            if v is not None and best is not None and v <= best:
+                continue
+            witness = dict(L=list(L), H=[l+d for l,d in zip(L,g.d)],
+                           lower_ticks=list(lower), upper_ticks=list(upper))
+            if v is None:
+                if status != "infeasible":
+                    return False
+                witness["empty_rows"] = [i for i in range(c.n) if lower[i] > upper[i]]
+                failed = True
+                break
+            best = v
+            witness["action_ticks"] = list(ticks)
+    if failed:
+        record = cert_dict("infeasible", None, witness, checked, total, size,
+                           reason="empty quantized row")
+    else:
+        if status != "finite" or checked != total or best is None:
+            return False
+        record = cert_dict("finite", best, witness, checked, total, size,
+                           cells=len(metadata), periods=metadata,
+                           admitted=None if budget is None else best <= budget)
+    if not legacy:
+        record["declared_budget"] = None if budget is None else str(budget)
+        if failed:
+            record["admitted"] = None if budget is None else False
+    return _same_record(certificate, record)

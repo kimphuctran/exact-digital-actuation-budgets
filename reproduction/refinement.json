@@ -1,0 +1,788 @@
+[
+  {
+    "state_bits": 4,
+    "first_common_bits": 5,
+    "threshold": "39/32",
+    "diagnosis": {
+      "K": 10,
+      "D": [
+        400,
+        400
+      ],
+      "D_P": 400,
+      "feasible": true,
+      "checked": 79,
+      "common_bits": 10
+    },
+    "attempts": [
+      {
+        "4": {
+          "status": "infeasible",
+          "required_budget": null,
+          "witness": {
+            "L": [
+              -16,
+              -1
+            ],
+            "H": [
+              -13,
+              0
+            ],
+            "lower_ticks": [
+              4,
+              -14
+            ],
+            "upper_ticks": [
+              19,
+              -15
+            ],
+            "empty_rows": [
+              1
+            ]
+          },
+          "checked_vertices": 101,
+          "candidate_vertices": 483,
+          "maximal_boxes": 960,
+          "reason": "empty quantized row",
+          "declared_budget": "123/100",
+          "admitted": false
+        }
+      },
+      {
+        "5": {
+          "status": "finite",
+          "required_budget": "39/32",
+          "witness": {
+            "L": [
+              -3,
+              15
+            ],
+            "H": [
+              0,
+              16
+            ],
+            "lower_ticks": [
+              -31,
+              -38
+            ],
+            "upper_ticks": [
+              -30,
+              -9
+            ],
+            "action_ticks": [
+              -30,
+              -9
+            ]
+          },
+          "checked_vertices": 483,
+          "candidate_vertices": 483,
+          "maximal_boxes": 960,
+          "admitted": true,
+          "declared_budget": "123/100",
+          "cells": 9,
+          "periods": [
+            {
+              "bounds": [
+                [
+                  -16,
+                  -4
+                ],
+                [
+                  -16,
+                  -2
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -16,
+                  -4
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 10
+            },
+            {
+              "bounds": [
+                [
+                  -16,
+                  -4
+                ],
+                [
+                  0,
+                  15
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -3,
+                  -1
+                ],
+                [
+                  -16,
+                  -2
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 30
+            },
+            {
+              "bounds": [
+                [
+                  -3,
+                  -1
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 3
+            },
+            {
+              "bounds": [
+                [
+                  -3,
+                  -1
+                ],
+                [
+                  0,
+                  15
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 30
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  13
+                ],
+                [
+                  -16,
+                  -2
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  13
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 10
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  13
+                ],
+                [
+                  0,
+                  15
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "state_bits": 8,
+    "first_common_bits": 10,
+    "threshold": "625/512",
+    "diagnosis": {
+      "K": 14,
+      "D": [
+        6400,
+        6400
+      ],
+      "D_P": 6400,
+      "feasible": true,
+      "checked": 108,
+      "common_bits": 14
+    },
+    "attempts": [
+      {
+        "8": {
+          "status": "infeasible",
+          "required_budget": null,
+          "witness": {
+            "L": [
+              -256,
+              -24
+            ],
+            "H": [
+              -205,
+              1
+            ],
+            "lower_ticks": [
+              58,
+              -228
+            ],
+            "upper_ticks": [
+              307,
+              -229
+            ],
+            "empty_rows": [
+              1
+            ]
+          },
+          "checked_vertices": 102,
+          "candidate_vertices": 900,
+          "maximal_boxes": 225456,
+          "reason": "empty quantized row",
+          "declared_budget": "123/100",
+          "admitted": false
+        }
+      },
+      {
+        "9": {
+          "status": "infeasible",
+          "required_budget": null,
+          "witness": {
+            "L": [
+              -256,
+              -24
+            ],
+            "H": [
+              -205,
+              1
+            ],
+            "lower_ticks": [
+              115,
+              -456
+            ],
+            "upper_ticks": [
+              614,
+              -457
+            ],
+            "empty_rows": [
+              1
+            ]
+          },
+          "checked_vertices": 102,
+          "candidate_vertices": 900,
+          "maximal_boxes": 225456,
+          "reason": "empty quantized row",
+          "declared_budget": "123/100",
+          "admitted": false
+        }
+      },
+      {
+        "10": {
+          "status": "finite",
+          "required_budget": "625/512",
+          "witness": {
+            "L": [
+              -51,
+              231
+            ],
+            "H": [
+              0,
+              256
+            ],
+            "lower_ticks": [
+              -954,
+              -1228
+            ],
+            "upper_ticks": [
+              -953,
+              -297
+            ],
+            "action_ticks": [
+              -953,
+              -297
+            ]
+          },
+          "checked_vertices": 900,
+          "candidate_vertices": 900,
+          "maximal_boxes": 225456,
+          "admitted": true,
+          "declared_budget": "123/100",
+          "cells": 9,
+          "periods": [
+            {
+              "bounds": [
+                [
+                  -256,
+                  -52
+                ],
+                [
+                  -256,
+                  -26
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -256,
+                  -52
+                ],
+                [
+                  -25,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -256,
+                  -52
+                ],
+                [
+                  0,
+                  231
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -51,
+                  -1
+                ],
+                [
+                  -256,
+                  -26
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -51,
+                  -1
+                ],
+                [
+                  -25,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -51,
+                  -1
+                ],
+                [
+                  0,
+                  231
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  205
+                ],
+                [
+                  -256,
+                  -26
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  205
+                ],
+                [
+                  -25,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  205
+                ],
+                [
+                  0,
+                  231
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "state_bits": 16,
+    "first_common_bits": 18,
+    "threshold": "319815/262144",
+    "diagnosis": {
+      "K": 22,
+      "D": [
+        1638400,
+        1638400
+      ],
+      "D_P": 1638400,
+      "feasible": true,
+      "checked": 108,
+      "common_bits": 22
+    },
+    "attempts": [
+      {
+        "16": {
+          "status": "infeasible",
+          "required_budget": null,
+          "witness": {
+            "L": [
+              -65536,
+              -6553
+            ],
+            "H": [
+              -52429,
+              0
+            ],
+            "lower_ticks": [
+              15073,
+              -58327
+            ],
+            "upper_ticks": [
+              78643,
+              -58328
+            ],
+            "empty_rows": [
+              1
+            ]
+          },
+          "checked_vertices": 101,
+          "candidate_vertices": 900,
+          "maximal_boxes": 14689126320,
+          "reason": "empty quantized row",
+          "declared_budget": "123/100",
+          "admitted": false
+        }
+      },
+      {
+        "17": {
+          "status": "infeasible",
+          "required_budget": null,
+          "witness": {
+            "L": [
+              -65536,
+              -6553
+            ],
+            "H": [
+              -52429,
+              0
+            ],
+            "lower_ticks": [
+              30146,
+              -116654
+            ],
+            "upper_ticks": [
+              157286,
+              -116655
+            ],
+            "empty_rows": [
+              1
+            ]
+          },
+          "checked_vertices": 101,
+          "candidate_vertices": 900,
+          "maximal_boxes": 14689126320,
+          "reason": "empty quantized row",
+          "declared_budget": "123/100",
+          "admitted": false
+        }
+      },
+      {
+        "18": {
+          "status": "finite",
+          "required_budget": "319815/262144",
+          "witness": {
+            "L": [
+              -13107,
+              58983
+            ],
+            "H": [
+              0,
+              65536
+            ],
+            "lower_ticks": [
+              -243796,
+              -314572
+            ],
+            "upper_ticks": [
+              -243794,
+              -76021
+            ],
+            "action_ticks": [
+              -243794,
+              -76021
+            ]
+          },
+          "checked_vertices": 900,
+          "candidate_vertices": 900,
+          "maximal_boxes": 14689126320,
+          "admitted": true,
+          "declared_budget": "123/100",
+          "cells": 9,
+          "periods": [
+            {
+              "bounds": [
+                [
+                  -65536,
+                  -13108
+                ],
+                [
+                  -65536,
+                  -6554
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -65536,
+                  -13108
+                ],
+                [
+                  -6553,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -65536,
+                  -13108
+                ],
+                [
+                  0,
+                  58983
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -13107,
+                  -1
+                ],
+                [
+                  -65536,
+                  -6554
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -13107,
+                  -1
+                ],
+                [
+                  -6553,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  -13107,
+                  -1
+                ],
+                [
+                  0,
+                  58983
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  52429
+                ],
+                [
+                  -65536,
+                  -6554
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  52429
+                ],
+                [
+                  -6553,
+                  -1
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            },
+            {
+              "bounds": [
+                [
+                  0,
+                  52429
+                ],
+                [
+                  0,
+                  58983
+                ]
+              ],
+              "periods": [
+                5,
+                5
+              ],
+              "vertices": 100
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

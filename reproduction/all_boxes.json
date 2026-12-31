@@ -1,0 +1,1116 @@
+{
+  "summary": {
+    "two_state_cases": 52,
+    "finite": 36,
+    "boxes": 14568,
+    "box_command_pairs": 4373664,
+    "cutoff_cases": 5,
+    "cutoff_profiles": 14
+  },
+  "all_widths": [
+    {
+      "diagonal": [
+        "-2/3",
+        "-3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "-3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 28,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "-1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "-1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "-1/8"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "-1/8"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "-2/3",
+        "3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 28,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-1/8"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "-1/8"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "-1/3",
+        "3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-1/8"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "-1/8"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "1/6",
+        "3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-1/8"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "-1/8"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "1/3",
+        "3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 24,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 28,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-1/8"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "-1/8"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "1/2"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "0"
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "1/2"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 6,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "3/4"
+      ],
+      "eta": [
+        "7/12",
+        "5/12"
+      ],
+      "boxes": 162,
+      "empty_boxes": 0,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": "7/12"
+    },
+    {
+      "diagonal": [
+        "2/3",
+        "3/4"
+      ],
+      "eta": [
+        "1/3",
+        "1/4"
+      ],
+      "boxes": 162,
+      "empty_boxes": 28,
+      "box_command_pairs": 2430,
+      "states": 35,
+      "commands": 15,
+      "candidates": 20,
+      "threshold": null
+    },
+    {
+      "case": "full_domain",
+      "boxes": 420,
+      "empty_boxes": 0,
+      "box_command_pairs": 420,
+      "states": 35,
+      "commands": 1,
+      "candidates": 1,
+      "threshold": "0"
+    },
+    {
+      "case": "compression",
+      "boxes": 6048,
+      "empty_boxes": 0,
+      "box_command_pairs": 4251744,
+      "states": 561,
+      "commands": 703,
+      "candidates": 114,
+      "threshold": "59/32"
+    }
+  ],
+  "cutoff": [
+    {
+      "case": "tight_sum",
+      "budget": "1",
+      "K": 4,
+      "bits": [
+        4,
+        4
+      ],
+      "admitted": false,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 9801,
+      "states": 9,
+      "commands": 1089,
+      "candidates": 9,
+      "threshold": "17/16"
+    },
+    {
+      "case": "tight_sum",
+      "budget": "1",
+      "K": 4,
+      "bits": [
+        4,
+        5
+      ],
+      "admitted": false,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 19305,
+      "states": 9,
+      "commands": 2145,
+      "candidates": 9,
+      "threshold": "17/16"
+    },
+    {
+      "case": "tight_sum",
+      "budget": "1",
+      "K": 4,
+      "bits": [
+        5,
+        4
+      ],
+      "admitted": false,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 19305,
+      "states": 9,
+      "commands": 2145,
+      "candidates": 9,
+      "threshold": "33/32"
+    },
+    {
+      "case": "tight_sum",
+      "budget": "1",
+      "K": 4,
+      "bits": [
+        5,
+        5
+      ],
+      "admitted": false,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 38025,
+      "states": 9,
+      "commands": 4225,
+      "candidates": 9,
+      "threshold": "33/32"
+    },
+    {
+      "case": "slack_sum",
+      "budget": "5/4",
+      "K": 5,
+      "bits": [
+        5,
+        5
+      ],
+      "admitted": true,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 38025,
+      "states": 9,
+      "commands": 4225,
+      "candidates": 9,
+      "threshold": "33/32"
+    },
+    {
+      "case": "slack_sum",
+      "budget": "5/4",
+      "K": 5,
+      "bits": [
+        5,
+        6
+      ],
+      "admitted": true,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 75465,
+      "states": 9,
+      "commands": 8385,
+      "candidates": 9,
+      "threshold": "65/64"
+    },
+    {
+      "case": "slack_sum",
+      "budget": "5/4",
+      "K": 5,
+      "bits": [
+        6,
+        5
+      ],
+      "admitted": true,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 75465,
+      "states": 9,
+      "commands": 8385,
+      "candidates": 9,
+      "threshold": "33/32"
+    },
+    {
+      "case": "slack_sum",
+      "budget": "5/4",
+      "K": 5,
+      "bits": [
+        6,
+        6
+      ],
+      "admitted": true,
+      "boxes": 9,
+      "empty_boxes": 0,
+      "box_command_pairs": 149769,
+      "states": 9,
+      "commands": 16641,
+      "candidates": 9,
+      "threshold": "65/64"
+    },
+    {
+      "case": "cap_forces_third",
+      "budget": "1",
+      "K": 2,
+      "bits": [
+        2
+      ],
+      "admitted": false,
+      "boxes": 3,
+      "empty_boxes": 2,
+      "box_command_pairs": 9,
+      "states": 3,
+      "commands": 3,
+      "candidates": 3,
+      "threshold": null
+    },
+    {
+      "case": "cap_forces_third",
+      "budget": "1",
+      "K": 2,
+      "bits": [
+        3
+      ],
+      "admitted": false,
+      "boxes": 3,
+      "empty_boxes": 2,
+      "box_command_pairs": 15,
+      "states": 3,
+      "commands": 5,
+      "candidates": 3,
+      "threshold": null
+    },
+    {
+      "case": "cap_forces_half",
+      "budget": "1/2",
+      "K": 2,
+      "bits": [
+        2
+      ],
+      "admitted": true,
+      "boxes": 3,
+      "empty_boxes": 0,
+      "box_command_pairs": 15,
+      "states": 3,
+      "commands": 5,
+      "candidates": 3,
+      "threshold": "1/2"
+    },
+    {
+      "case": "cap_forces_half",
+      "budget": "1/2",
+      "K": 2,
+      "bits": [
+        3
+      ],
+      "admitted": true,
+      "boxes": 3,
+      "empty_boxes": 0,
+      "box_command_pairs": 27,
+      "states": 3,
+      "commands": 9,
+      "candidates": 3,
+      "threshold": "1/2"
+    },
+    {
+      "case": "zero_cutoff",
+      "budget": "1",
+      "K": 0,
+      "bits": [
+        0
+      ],
+      "admitted": true,
+      "boxes": 3,
+      "empty_boxes": 0,
+      "box_command_pairs": 9,
+      "states": 3,
+      "commands": 3,
+      "candidates": 3,
+      "threshold": "1"
+    },
+    {
+      "case": "zero_cutoff",
+      "budget": "1",
+      "K": 0,
+      "bits": [
+        1
+      ],
+      "admitted": true,
+      "boxes": 3,
+      "empty_boxes": 0,
+      "box_command_pairs": 15,
+      "states": 3,
+      "commands": 5,
+      "candidates": 3,
+      "threshold": "1"
+    }
+  ]
+}

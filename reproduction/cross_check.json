@@ -1,0 +1,1915 @@
+{
+  "summary": {
+    "contract_replays": 480,
+    "sweep_replays": 28,
+    "fixed_cutoff_comparisons": 125,
+    "extra_comparisons": 180,
+    "extra_feasible": 78,
+    "all_boxes": 47731,
+    "maximal_boxes": 8308
+  },
+  "axial_example": {
+    "K": 3,
+    "D": [
+      6
+    ],
+    "D_P": 6,
+    "feasible": false,
+    "checked": 2,
+    "reason": "non-dyadic singleton",
+    "left": [
+      -3
+    ],
+    "right": [
+      2
+    ],
+    "row": 1,
+    "lower": [
+      "1/6"
+    ],
+    "upper": [
+      "1/6"
+    ]
+  },
+  "large": {
+    "baseline": {
+      "K": 22,
+      "D": [
+        1638400,
+        1638400
+      ],
+      "D_P": 1638400,
+      "feasible": true,
+      "checked": 108,
+      "common_bits": 22
+    },
+    "positive_margin": {
+      "K": 22,
+      "D": [
+        1638400,
+        1638400
+      ],
+      "D_P": 1638400,
+      "feasible": true,
+      "checked": 108,
+      "common_bits": 22
+    },
+    "disturbed_3d": {
+      "K": 21,
+      "D": [
+        262144,
+        262144,
+        262144
+      ],
+      "D_P": 524288,
+      "feasible": true,
+      "checked": 864,
+      "common_bits": 21
+    },
+    "general_diagonal": {
+      "K": 22,
+      "D": [
+        262144,
+        524288
+      ],
+      "D_P": 1048576,
+      "feasible": true,
+      "checked": 108,
+      "common_bits": 22
+    }
+  },
+  "original_checks": [
+    {
+      "result": false,
+      "K": 2,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 2,
+      "checked": 1,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 79,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 84,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 20,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 4,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 6,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 15,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 4,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 5,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 15,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 4,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 3,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 2,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 2,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 20,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 3,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 4,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 5,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 2,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 2,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 3,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 15,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 2,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 1,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 4,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 6,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 3,
+      "checked": 1,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 2,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 24,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 4,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 3,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 2,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 3,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 3,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 3,
+      "checked": 5,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    }
+  ],
+  "additional_checks": [
+    {
+      "result": true,
+      "K": 10,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 11,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 13,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 11,
+      "checked": 65,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 13,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 14,
+      "checked": 72,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 52,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 7,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 16,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 16,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 17,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 13,
+      "checked": 72,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 19,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 5,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 14,
+      "checked": 84,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 15,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 17,
+      "checked": 60,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 19,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 18,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 10,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 108,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 13,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 4,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 9,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 10,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 17,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 11,
+      "checked": 52,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 10,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 13,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 13,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 11,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 12,
+      "checked": 72,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 10,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 11,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 4,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 13,
+      "checked": 52,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 56,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 14,
+      "checked": 59,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 52,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 14,
+      "checked": 20,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 7,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 55,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 4,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 13,
+      "checked": 60,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 7,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 11,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 20,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 11,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 10,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 11,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 3,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 6,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 9,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 15,
+      "checked": 20,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 33,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 4,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 56,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 15,
+      "checked": 19,
+      "reason": "real demand exceeds budget"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 8,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 14,
+      "checked": 79,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 12,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 13,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 7,
+      "checked": 10,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 11,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 6,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 15,
+      "checked": 90,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 9,
+      "checked": 8,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 12,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": false,
+      "K": 7,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 10,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 8,
+      "checked": 1,
+      "reason": "empty real row"
+    },
+    {
+      "result": true,
+      "K": 5,
+      "checked": 9,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 10,
+      "reason": "non-dyadic singleton"
+    },
+    {
+      "result": false,
+      "K": 9,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    },
+    {
+      "result": true,
+      "K": 13,
+      "checked": 52,
+      "reason": "feasible"
+    },
+    {
+      "result": true,
+      "K": 4,
+      "checked": 11,
+      "reason": "feasible"
+    },
+    {
+      "result": false,
+      "K": 12,
+      "checked": 1,
+      "reason": "non-dyadic minimizer at tight budget"
+    }
+  ]
+}

@@ -2,7 +2,19 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (manuscrit de travail).
+Kim Phuc Tran. *Exact digital actuation budgets and finite precision certificates for robust quantized control*.
+
+1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
+2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
+
+## Étude de reproductibilité
+
+Le [guide de reproduction](reproduction/README.md) couvre 480 systèmes pour toutes les largeurs admissibles et 305 décisions à information fixée. Avec 16 bits fractionnaires par borne observée, le modèle de référence exige 18 bits fractionnaires par canal de commande. Le solveur accepte toute diagonale de la matrice d’état et optimise la précision avec ou sans plafonds par canal. Le tableau de bord et le répertoire des résultats ci-dessous décrivent les trois modèles initiaux.
+
+    sh reproduction/reproduce.sh --no-plot
+
+[Python API](edab/precision.py) · [CSV](reproduction/sweep.csv) · [JSON](reproduction/cross_check.json)
+
 
 EDAB calcule exactement le budget commun minimal dans la boîte d’information la plus défavorable. Le modèle linéaire couplé utilise des coefficients rationnels, des gains d’entrée diagonaux et des actions sur grille finie. Les pas des états et des commandes sont indépendants. Les classes de résidus réduisent les boîtes à leurs représentants extrêmes. Une ligne sans commande admissible fournit une preuve d’irréalisabilité qu’un budget plus élevé ne peut lever.
 
@@ -45,6 +57,6 @@ python docs/plot_resolution.py
 | Marge positive | 14,689,126,320 | 900 | Budget uniforme minimal 19661/16384 |
 | Trois états perturbés | 1,855,471,170,723,841 | 13,824 | Budget uniforme minimal 169985/131072 |
 
-Les 240 contrats (graine 20261218) concordent avec l’énumération indépendante, dont 107 budgets finis et 133 cas irréalisables. Pour 91 contrats, toutes les largeurs ont aussi été énumérées. Les 8 tests ont réussi. Les trois certificats à 16 bits ont été revérifiés. À pas d’état 1/16, l’exemple à marge positive retient (4,5) bits fractionnaires parmi 0 à 6 pour un budget de 1,25 et requiert 39/32.
+Les 240 contrats (graine 20261218) concordent avec l’énumération indépendante, dont 107 budgets finis et 133 cas irréalisables. Pour 91 contrats, toutes les largeurs ont aussi été énumérées. Les trois certificats à 16 bits ont été revérifiés. À pas d’état 1/16, l’exemple à marge positive retient (4,5) bits fractionnaires parmi 0 à 6 pour un budget de 1,25 et requiert 39/32.
 
 L’exactitude suppose que l’état réel est inclus dans la boîte du modèle déclaré. Une limite de calcul conduit à une réponse indéterminée. Le réseau discret ne couvre pas tout IEEE binary32. Les résultats ne certifient ni la sécurité industrielle ni l’exécution sur automate.

@@ -2,7 +2,19 @@
 
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
-Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (werkdocument).
+Kim Phuc Tran. *Exact digital actuation budgets and finite precision certificates for robust quantized control*.
+
+1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
+2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
+
+## Reproduceerbaar onderzoek
+
+De [handleiding](reproduction/README.md) behandelt 480 systemen voor alle toegelaten breedtes en 305 beslissingen bij vaste waarnemingen. Bij 16 fractionele bits per waarnemingsgrens vereist het basismodel 18 fractionele bits per stuurkanaal. De oplosser laat alle diagonale waarden van de toestandsmatrix toe en optimaliseert de precisie met of zonder bovengrenzen per kanaal. Het dashboard en de resultatenmap hieronder beschrijven de drie oorspronkelijke modellen.
+
+    sh reproduction/reproduce.sh --no-plot
+
+[Python API](edab/precision.py) · [CSV](reproduction/sweep.csv) · [JSON](reproduction/cross_check.json)
+
 
 EDAB berekent exact het minimale gedeelde budget voor het ongunstigste informatieblok. Het gekoppelde lineaire model heeft rationale coëfficiënten, diagonale ingangsversterkingen en acties op een eindig rooster. De stapgroottes voor toestanden en acties zijn onafhankelijk. Restklassen beperken de berekening tot extreme vertegenwoordigers. Een rij zonder toelaatbare actie bewijst dat ook een hoger budget niet volstaat.
 
@@ -45,6 +57,6 @@ python docs/plot_resolution.py
 | Positieve marge | 14,689,126,320 | 900 | Minimaal uniform budget 19661/16384 |
 | Drie toestanden met storing | 1,855,471,170,723,841 | 13,824 | Minimaal uniform budget 169985/131072 |
 
-Alle 240 contracten (startwaarde 20261218) stemmen overeen met de onafhankelijke uitputtende berekening, met 107 eindige en 133 onhaalbare gevallen. Bij 91 contracten zijn ook alle breedtes doorlopen. Alle 8 tests slaagden. De drie 16-bitscertificaten zijn opnieuw gecontroleerd. Bij toestandsstap 1/16 en budget 1,25 kiest het voorbeeld met positieve marge (4,5) fractionele bits uit 0 tot 6 en vereist het 39/32.
+Alle 240 contracten (startwaarde 20261218) stemmen overeen met de onafhankelijke uitputtende berekening, met 107 eindige en 133 onhaalbare gevallen. Bij 91 contracten zijn ook alle breedtes doorlopen. De drie 16-bitscertificaten zijn opnieuw gecontroleerd. Bij toestandsstap 1/16 en budget 1,25 kiest het voorbeeld met positieve marge (4,5) fractionele bits uit 0 tot 6 en vereist het 39/32.
 
 Exactheid vereist dat het werkelijke systeem binnen het opgegeven toestandsblok valt. Een rekenlimiet geeft een onbesliste uitkomst. Het rooster dekt niet alle IEEE binary32-waarden. De resultaten certificeren geen industriële veiligheid of uitvoering op een PLC.

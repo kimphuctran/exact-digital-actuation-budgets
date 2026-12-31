@@ -1,0 +1,497 @@
+[
+  {
+    "bits": [
+      0,
+      0
+    ],
+    "cost": 0,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      1
+    ],
+    "cost": 1,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      2
+    ],
+    "cost": 2,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      3
+    ],
+    "cost": 3,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      4
+    ],
+    "cost": 4,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      5
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      6
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      7
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      8
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      0,
+      9
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      0
+    ],
+    "cost": 1,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      1
+    ],
+    "cost": 2,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      2
+    ],
+    "cost": 3,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      3
+    ],
+    "cost": 4,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      4
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      5
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      6
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      7
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      1,
+      8
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      0
+    ],
+    "cost": 2,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      1
+    ],
+    "cost": 3,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      2
+    ],
+    "cost": 4,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      3
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      4
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      5
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      6
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      2,
+      7
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      0
+    ],
+    "cost": 3,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      1
+    ],
+    "cost": 4,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      2
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      3
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      4
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      5
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      3,
+      6
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      0
+    ],
+    "cost": 4,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      1
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      2
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      3
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      4
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      4,
+      5
+    ],
+    "cost": 9,
+    "value": "39/32",
+    "feasible": true
+  },
+  {
+    "bits": [
+      5,
+      0
+    ],
+    "cost": 5,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      5,
+      1
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      5,
+      2
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      5,
+      3
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      5,
+      4
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      6,
+      0
+    ],
+    "cost": 6,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      6,
+      1
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      6,
+      2
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      6,
+      3
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      7,
+      0
+    ],
+    "cost": 7,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      7,
+      1
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      7,
+      2
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      8,
+      0
+    ],
+    "cost": 8,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      8,
+      1
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  },
+  {
+    "bits": [
+      9,
+      0
+    ],
+    "cost": 9,
+    "value": null,
+    "feasible": false
+  }
+]

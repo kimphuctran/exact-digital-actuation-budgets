@@ -1,0 +1,1061 @@
+[
+  {
+    "model": "baseline",
+    "bits": 2,
+    "boxes": 81,
+    "candidates": 81,
+    "visited": 1,
+    "real": "113/100",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 81,
+      "visited": 1,
+      "l": [
+        -4,
+        -4
+      ],
+      "h": [
+        -4,
+        -4
+      ],
+      "bounds": [
+        [
+          5,
+          4
+        ]
+      ],
+      "empty_row": 1,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 4,
+    "boxes": 960,
+    "candidates": 483,
+    "visited": 101,
+    "real": "483/400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 483,
+      "visited": 101,
+      "l": [
+        -16,
+        -1
+      ],
+      "h": [
+        -13,
+        0
+      ],
+      "bounds": [
+        [
+          4,
+          19
+        ],
+        [
+          -14,
+          -15
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 8,
+    "boxes": 225456,
+    "candidates": 900,
+    "visited": 102,
+    "real": "7803/6400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 900,
+      "visited": 102,
+      "l": [
+        -256,
+        -24
+      ],
+      "h": [
+        -205,
+        1
+      ],
+      "bounds": [
+        [
+          58,
+          307
+        ],
+        [
+          -228,
+          -229
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 12,
+    "boxes": 57399216,
+    "candidates": 900,
+    "visited": 101,
+    "real": "124923/102400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 900,
+      "visited": 101,
+      "l": [
+        -4096,
+        -409
+      ],
+      "h": [
+        -3277,
+        0
+      ],
+      "bounds": [
+        [
+          942,
+          4915
+        ],
+        [
+          -3645,
+          -3646
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 16,
+    "boxes": 14689126320,
+    "candidates": 900,
+    "visited": 101,
+    "real": "1998843/1638400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 900,
+      "visited": 101,
+      "l": [
+        -65536,
+        -6553
+      ],
+      "h": [
+        -52429,
+        0
+      ],
+      "bounds": [
+        [
+          15073,
+          78643
+        ],
+        [
+          -58327,
+          -58328
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 20,
+    "boxes": 3760335177648,
+    "candidates": 900,
+    "visited": 101,
+    "real": "31981563/26214400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 900,
+      "visited": 101,
+      "l": [
+        -1048576,
+        -104857
+      ],
+      "h": [
+        -838861,
+        0
+      ],
+      "bounds": [
+        [
+          241172,
+          1258291
+        ],
+        [
+          -933232,
+          -933233
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "baseline",
+    "bits": 24,
+    "boxes": 962644506920880,
+    "candidates": 900,
+    "visited": 101,
+    "real": "511705083/419430400",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 900,
+      "visited": 101,
+      "l": [
+        -16777216,
+        -1677721
+      ],
+      "h": [
+        -13421773,
+        0
+      ],
+      "bounds": [
+        [
+          3858760,
+          20132659
+        ],
+        [
+          -14931722,
+          -14931723
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 2,
+    "boxes": 81,
+    "candidates": 81,
+    "visited": 1,
+    "real": "28/25",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 81,
+      "visited": 1,
+      "l": [
+        -4,
+        -4
+      ],
+      "h": [
+        -4,
+        -4
+      ],
+      "bounds": [
+        [
+          5,
+          4
+        ]
+      ],
+      "empty_row": 1,
+      "action": null
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 4,
+    "boxes": 960,
+    "candidates": 483,
+    "visited": 101,
+    "real": "19/16",
+    "digital": null,
+    "pass_budget": false,
+    "witness": {
+      "value": null,
+      "N": 483,
+      "visited": 101,
+      "l": [
+        -16,
+        -1
+      ],
+      "h": [
+        -13,
+        0
+      ],
+      "bounds": [
+        [
+          3,
+          19
+        ],
+        [
+          -14,
+          -15
+        ]
+      ],
+      "empty_row": 2,
+      "action": null
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 8,
+    "boxes": 225456,
+    "candidates": 900,
+    "visited": 900,
+    "real": "307/256",
+    "digital": "77/64",
+    "pass_budget": true,
+    "witness": {
+      "value": "77/64",
+      "N": 900,
+      "visited": 900,
+      "l": [
+        -51,
+        231
+      ],
+      "h": [
+        0,
+        256
+      ],
+      "bounds": [
+        [
+          -241,
+          -236
+        ],
+        [
+          -307,
+          -72
+        ]
+      ],
+      "action": [
+        "-59/64",
+        "-9/32"
+      ]
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 12,
+    "boxes": 57399216,
+    "candidates": 900,
+    "visited": 900,
+    "real": "4915/4096",
+    "digital": "1229/1024",
+    "pass_budget": true,
+    "witness": {
+      "value": "1229/1024",
+      "N": 900,
+      "visited": 900,
+      "l": [
+        -819,
+        3687
+      ],
+      "h": [
+        0,
+        4096
+      ],
+      "bounds": [
+        [
+          -3850,
+          -3769
+        ],
+        [
+          -4915,
+          -1147
+        ]
+      ],
+      "action": [
+        "-3769/4096",
+        "-1147/4096"
+      ]
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 16,
+    "boxes": 14689126320,
+    "candidates": 900,
+    "visited": 900,
+    "real": "78643/65536",
+    "digital": "19661/16384",
+    "pass_budget": true,
+    "witness": {
+      "value": "19661/16384",
+      "N": 900,
+      "visited": 900,
+      "l": [
+        -13107,
+        58983
+      ],
+      "h": [
+        0,
+        65536
+      ],
+      "bounds": [
+        [
+          -61604,
+          -60294
+        ],
+        [
+          -78643,
+          -18350
+        ]
+      ],
+      "action": [
+        "-30147/32768",
+        "-9175/32768"
+      ]
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 20,
+    "boxes": 3760335177648,
+    "candidates": 900,
+    "visited": 900,
+    "real": "1258291/1048576",
+    "digital": "314573/262144",
+    "pass_budget": true,
+    "witness": {
+      "value": "314573/262144",
+      "N": 900,
+      "visited": 900,
+      "l": [
+        -209716,
+        943719
+      ],
+      "h": [
+        -1,
+        1048576
+      ],
+      "bounds": [
+        [
+          -985661,
+          -964689
+        ],
+        [
+          -1258291,
+          -293603
+        ]
+      ],
+      "action": [
+        "-964689/1048576",
+        "-293603/1048576"
+      ]
+    }
+  },
+  {
+    "model": "positive_margin",
+    "bits": 24,
+    "boxes": 962644506920880,
+    "candidates": 900,
+    "visited": 900,
+    "real": "20132659/16777216",
+    "digital": "5033165/4194304",
+    "pass_budget": true,
+    "witness": {
+      "value": "5033165/4194304",
+      "N": 900,
+      "visited": 900,
+      "l": [
+        -3355443,
+        15099495
+      ],
+      "h": [
+        0,
+        16777216
+      ],
+      "bounds": [
+        [
+          -15770583,
+          -15435039
+        ],
+        [
+          -20132659,
+          -4697621
+        ]
+      ],
+      "action": [
+        "-15435039/16777216",
+        "-4697621/16777216"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 2,
+    "boxes": 729,
+    "candidates": 729,
+    "visited": 729,
+    "real": "41/32",
+    "digital": "7/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "7/4",
+      "N": 729,
+      "visited": 729,
+      "l": [
+        -4,
+        -4,
+        4
+      ],
+      "h": [
+        -4,
+        -4,
+        4
+      ],
+      "bounds": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          -6,
+          -2
+        ]
+      ],
+      "action": [
+        "0",
+        "1",
+        "-1/2"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 4,
+    "boxes": 29791,
+    "candidates": 5832,
+    "visited": 5832,
+    "real": "83/64",
+    "digital": "11/8",
+    "pass_budget": true,
+    "witness": {
+      "value": "11/8",
+      "N": 5832,
+      "visited": 5832,
+      "l": [
+        -16,
+        -16,
+        14
+      ],
+      "h": [
+        -14,
+        -14,
+        16
+      ],
+      "bounds": [
+        [
+          -2,
+          16
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          -24,
+          -5
+        ]
+      ],
+      "action": [
+        "0",
+        "13/16",
+        "-5/16"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 8,
+    "boxes": 111284641,
+    "candidates": 13824,
+    "visited": 13824,
+    "real": "83/64",
+    "digital": "665/512",
+    "pass_budget": true,
+    "witness": {
+      "value": "665/512",
+      "N": 13824,
+      "visited": 13824,
+      "l": [
+        -256,
+        -255,
+        224
+      ],
+      "h": [
+        -224,
+        -223,
+        256
+      ],
+      "bounds": [
+        [
+          -43,
+          268
+        ],
+        [
+          196,
+          506
+        ],
+        [
+          -388,
+          -77
+        ]
+      ],
+      "action": [
+        "0",
+        "49/64",
+        "-77/256"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 12,
+    "boxes": 453161802241,
+    "candidates": 13824,
+    "visited": 13824,
+    "real": "83/64",
+    "digital": "10625/8192",
+    "pass_budget": true,
+    "witness": {
+      "value": "10625/8192",
+      "N": 13824,
+      "visited": 13824,
+      "l": [
+        -4096,
+        -4095,
+        3584
+      ],
+      "h": [
+        -3584,
+        -3583,
+        4096
+      ],
+      "bounds": [
+        [
+          -703,
+          4288
+        ],
+        [
+          3136,
+          8126
+        ],
+        [
+          -6208,
+          -1217
+        ]
+      ],
+      "action": [
+        "0",
+        "49/64",
+        "-1217/4096"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 16,
+    "boxes": 1855471170723841,
+    "candidates": 13824,
+    "visited": 13824,
+    "real": "83/64",
+    "digital": "169985/131072",
+    "pass_budget": true,
+    "witness": {
+      "value": "169985/131072",
+      "N": 13824,
+      "visited": 13824,
+      "l": [
+        -65536,
+        -65535,
+        57344
+      ],
+      "h": [
+        -57344,
+        -57343,
+        65536
+      ],
+      "bounds": [
+        [
+          -11263,
+          68608
+        ],
+        [
+          50176,
+          130046
+        ],
+        [
+          -99328,
+          -19457
+        ]
+      ],
+      "action": [
+        "0",
+        "49/64",
+        "-19457/65536"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 20,
+    "boxes": 7599835967605309441,
+    "candidates": 13824,
+    "visited": 13824,
+    "real": "83/64",
+    "digital": "2719745/2097152",
+    "pass_budget": true,
+    "witness": {
+      "value": "2719745/2097152",
+      "N": 13824,
+      "visited": 13824,
+      "l": [
+        -1048576,
+        -1048575,
+        917504
+      ],
+      "h": [
+        -917504,
+        -917503,
+        1048576
+      ],
+      "bounds": [
+        [
+          -180223,
+          1097728
+        ],
+        [
+          802816,
+          2080766
+        ],
+        [
+          -1589248,
+          -311297
+        ]
+      ],
+      "action": [
+        "0",
+        "49/64",
+        "-311297/1048576"
+      ]
+    }
+  },
+  {
+    "model": "disturbed_3d",
+    "bits": 24,
+    "boxes": 31128883593066357719041,
+    "candidates": 13824,
+    "visited": 13824,
+    "real": "83/64",
+    "digital": "43515905/33554432",
+    "pass_budget": true,
+    "witness": {
+      "value": "43515905/33554432",
+      "N": 13824,
+      "visited": 13824,
+      "l": [
+        -16777216,
+        -16777215,
+        14680064
+      ],
+      "h": [
+        -14680064,
+        -14680063,
+        16777216
+      ],
+      "bounds": [
+        [
+          -2883583,
+          17563648
+        ],
+        [
+          12845056,
+          33292286
+        ],
+        [
+          -25427968,
+          -4980737
+        ]
+      ],
+      "action": [
+        "0",
+        "49/64",
+        "-4980737/16777216"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 2,
+    "boxes": 81,
+    "candidates": 81,
+    "visited": 81,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 81,
+      "visited": 81,
+      "l": [
+        -4,
+        1
+      ],
+      "h": [
+        -4,
+        1
+      ],
+      "bounds": [
+        [
+          -4,
+          -1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 4,
+    "boxes": 961,
+    "candidates": 558,
+    "visited": 558,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 558,
+      "visited": 558,
+      "l": [
+        -16,
+        11
+      ],
+      "h": [
+        -14,
+        13
+      ],
+      "bounds": [
+        [
+          -16,
+          -4
+        ],
+        [
+          -6,
+          11
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 8,
+    "boxes": 231361,
+    "candidates": 960,
+    "visited": 960,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 960,
+      "visited": 960,
+      "l": [
+        -256,
+        221
+      ],
+      "h": [
+        -224,
+        253
+      ],
+      "bounds": [
+        [
+          -256,
+          -64
+        ],
+        [
+          -138,
+          202
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 12,
+    "boxes": 58997761,
+    "candidates": 960,
+    "visited": 960,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 960,
+      "visited": 960,
+      "l": [
+        -4096,
+        3581
+      ],
+      "h": [
+        -3584,
+        4093
+      ],
+      "bounds": [
+        [
+          -4096,
+          -1024
+        ],
+        [
+          -2238,
+          3262
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 16,
+    "boxes": 15099740161,
+    "candidates": 960,
+    "visited": 960,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 960,
+      "visited": 960,
+      "l": [
+        -65536,
+        57341
+      ],
+      "h": [
+        -57344,
+        65533
+      ],
+      "bounds": [
+        [
+          -65536,
+          -16384
+        ],
+        [
+          -35838,
+          52222
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 20,
+    "boxes": 3865474498561,
+    "candidates": 960,
+    "visited": 960,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 960,
+      "visited": 960,
+      "l": [
+        -1048576,
+        917501
+      ],
+      "h": [
+        -917504,
+        1048573
+      ],
+      "bounds": [
+        [
+          -1048576,
+          -262144
+        ],
+        [
+          -573438,
+          835582
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  },
+  {
+    "model": "general_diagonal",
+    "bits": 24,
+    "boxes": 989560527912961,
+    "candidates": 960,
+    "visited": 960,
+    "real": "1/4",
+    "digital": "1/4",
+    "pass_budget": true,
+    "witness": {
+      "value": "1/4",
+      "N": 960,
+      "visited": 960,
+      "l": [
+        -16777216,
+        14680061
+      ],
+      "h": [
+        -14680064,
+        16777213
+      ],
+      "bounds": [
+        [
+          -16777216,
+          -4194304
+        ],
+        [
+          -9175038,
+          13369342
+        ]
+      ],
+      "action": [
+        "-1/4",
+        "0"
+      ]
+    }
+  }
+]

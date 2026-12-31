@@ -1,0 +1,2866 @@
+{
+  "original": {
+    "models": 120,
+    "finite": 39,
+    "infeasible": 81,
+    "all_width_models": 120,
+    "direct_command_boxes": 116
+  },
+  "general": {
+    "models": 360,
+    "finite": 100,
+    "infeasible": 260,
+    "all_width_models": 360,
+    "direct_command_boxes": 453
+  },
+  "cutoff": {
+    "cases": 125,
+    "feasible": 56,
+    "infeasible": 69,
+    "checks": [
+      {
+        "case": "budget_tight",
+        "P": "1/3",
+        "K": 2,
+        "D": [
+          3
+        ],
+        "Dcost": 3,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "1/2",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "budget_slack",
+        "P": "1/2",
+        "K": 3,
+        "D": [
+          3
+        ],
+        "Dcost": 6,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "11/32"
+        ]
+      },
+      {
+        "case": "odd_singleton",
+        "P": "1",
+        "K": 2,
+        "D": [
+          3
+        ],
+        "Dcost": 3,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "positive_margin",
+        "P": "5/4",
+        "K": 10,
+        "D": [
+          400,
+          400
+        ],
+        "Dcost": 400,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "1217/1024",
+          "2433/2048",
+          "4865/4096"
+        ]
+      },
+      {
+        "case": "general_diagonal",
+        "P": "2",
+        "K": 10,
+        "D": [
+          64,
+          128
+        ],
+        "Dcost": 256,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "case": "random_0",
+        "P": "15/32",
+        "K": 6,
+        "D": [
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "15/32",
+          "15/32",
+          "15/32"
+        ]
+      },
+      {
+        "case": "random_1",
+        "P": "7/4",
+        "K": 4,
+        "D": [
+          2,
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "13/8",
+          "13/8",
+          "13/8"
+        ]
+      },
+      {
+        "case": "random_2",
+        "P": "0",
+        "K": 4,
+        "D": [
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_3",
+        "P": "49/32",
+        "K": 7,
+        "D": [
+          8,
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "45/32",
+          "45/32",
+          "45/32"
+        ]
+      },
+      {
+        "case": "random_4",
+        "P": "0",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_5",
+        "P": "0",
+        "K": 5,
+        "D": [
+          6,
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_6",
+        "P": "0",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_7",
+        "P": "2",
+        "K": 9,
+        "D": [
+          16,
+          12
+        ],
+        "Dcost": 96,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_8",
+        "P": "5/8",
+        "K": 4,
+        "D": [
+          2
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ]
+      },
+      {
+        "case": "random_9",
+        "P": "1/2",
+        "K": 3,
+        "D": [
+          4,
+          4
+        ],
+        "Dcost": 4,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "case": "random_10",
+        "P": "1/8",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_11",
+        "P": "1/2",
+        "K": 7,
+        "D": [
+          12,
+          16
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_12",
+        "P": "1/2",
+        "K": 5,
+        "D": [
+          6
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "33/64",
+          "33/64",
+          "129/256"
+        ]
+      },
+      {
+        "case": "random_13",
+        "P": "1/2",
+        "K": 7,
+        "D": [
+          8,
+          12
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_14",
+        "P": "5/8",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "81/128",
+          "81/128",
+          "321/512"
+        ]
+      },
+      {
+        "case": "random_15",
+        "P": "2",
+        "K": 6,
+        "D": [
+          12,
+          8
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_16",
+        "P": "0",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_17",
+        "P": "25/16",
+        "K": 5,
+        "D": [
+          8,
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "23/16",
+          "23/16",
+          "23/16"
+        ]
+      },
+      {
+        "case": "random_18",
+        "P": "1/2",
+        "K": 4,
+        "D": [
+          4
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_19",
+        "P": "0",
+        "K": 6,
+        "D": [
+          4,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_20",
+        "P": "0",
+        "K": 5,
+        "D": [
+          6
+        ],
+        "Dcost": 12,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_21",
+        "P": "2",
+        "K": 8,
+        "D": [
+          6,
+          16
+        ],
+        "Dcost": 96,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_22",
+        "P": "1/8",
+        "K": 5,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_23",
+        "P": "0",
+        "K": 6,
+        "D": [
+          8,
+          3
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_24",
+        "P": "7/32",
+        "K": 6,
+        "D": [
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/32",
+          "3/32",
+          "3/32"
+        ]
+      },
+      {
+        "case": "random_25",
+        "P": "0",
+        "K": 7,
+        "D": [
+          12,
+          4
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_26",
+        "P": "0",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_27",
+        "P": "1/2",
+        "K": 5,
+        "D": [
+          12,
+          2
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_28",
+        "P": "7/8",
+        "K": 6,
+        "D": [
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "129/128",
+          "129/128",
+          "513/512"
+        ]
+      },
+      {
+        "case": "random_29",
+        "P": "31/16",
+        "K": 7,
+        "D": [
+          8,
+          6
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "33/16",
+          "33/16",
+          "33/16"
+        ]
+      },
+      {
+        "case": "random_30",
+        "P": "1/8",
+        "K": 5,
+        "D": [
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_31",
+        "P": "21/16",
+        "K": 6,
+        "D": [
+          4,
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "19/16",
+          "19/16",
+          "19/16"
+        ]
+      },
+      {
+        "case": "random_32",
+        "P": "0",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_33",
+        "P": "0",
+        "K": 7,
+        "D": [
+          12,
+          16
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_34",
+        "P": "0",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_35",
+        "P": "23/24",
+        "K": 8,
+        "D": [
+          16,
+          12
+        ],
+        "Dcost": 96,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "139/128",
+          "555/512",
+          "555/512"
+        ]
+      },
+      {
+        "case": "random_36",
+        "P": "0",
+        "K": 2,
+        "D": [
+          4
+        ],
+        "Dcost": 4,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_37",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          8,
+          2
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_38",
+        "P": "0",
+        "K": 2,
+        "D": [
+          4
+        ],
+        "Dcost": 4,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_39",
+        "P": "3/4",
+        "K": 6,
+        "D": [
+          8,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "81/128",
+          "81/128",
+          "321/512"
+        ]
+      },
+      {
+        "case": "random_40",
+        "P": "3/8",
+        "K": 3,
+        "D": [
+          4
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "case": "random_41",
+        "P": "1/4",
+        "K": 5,
+        "D": [
+          3,
+          4
+        ],
+        "Dcost": 12,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "case": "random_42",
+        "P": "0",
+        "K": 4,
+        "D": [
+          3
+        ],
+        "Dcost": 6,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_43",
+        "P": "2",
+        "K": 5,
+        "D": [
+          4,
+          4
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_44",
+        "P": "1/2",
+        "K": 4,
+        "D": [
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_45",
+        "P": "1",
+        "K": 7,
+        "D": [
+          12,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "9/8",
+          "9/8",
+          "9/8"
+        ]
+      },
+      {
+        "case": "random_46",
+        "P": "5/12",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "7/16",
+          "7/16",
+          "27/64"
+        ]
+      },
+      {
+        "case": "random_47",
+        "P": "2",
+        "K": 6,
+        "D": [
+          16,
+          4
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_48",
+        "P": "0",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_49",
+        "P": "13/48",
+        "K": 7,
+        "D": [
+          8,
+          12
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "35/128",
+          "35/128",
+          "139/512"
+        ]
+      },
+      {
+        "case": "random_50",
+        "P": "7/8",
+        "K": 4,
+        "D": [
+          2
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ]
+      },
+      {
+        "case": "random_51",
+        "P": "0",
+        "K": 4,
+        "D": [
+          2,
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_52",
+        "P": "0",
+        "K": 2,
+        "D": [
+          4
+        ],
+        "Dcost": 4,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_53",
+        "P": "2",
+        "K": 5,
+        "D": [
+          16,
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_54",
+        "P": "1/2",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_55",
+        "P": "27/16",
+        "K": 6,
+        "D": [
+          8,
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "25/16",
+          "25/16",
+          "25/16"
+        ]
+      },
+      {
+        "case": "random_56",
+        "P": "1/8",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_57",
+        "P": "2",
+        "K": 9,
+        "D": [
+          6,
+          16
+        ],
+        "Dcost": 96,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_58",
+        "P": "0",
+        "K": 4,
+        "D": [
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_59",
+        "P": "2",
+        "K": 7,
+        "D": [
+          8,
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_60",
+        "P": "0",
+        "K": 6,
+        "D": [
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_61",
+        "P": "2",
+        "K": 5,
+        "D": [
+          8,
+          2
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_62",
+        "P": "0",
+        "K": 2,
+        "D": [
+          3
+        ],
+        "Dcost": 3,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_63",
+        "P": "0",
+        "K": 5,
+        "D": [
+          4,
+          2
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_64",
+        "P": "0",
+        "K": 1,
+        "D": [
+          2
+        ],
+        "Dcost": 2,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_65",
+        "P": "1/4",
+        "K": 6,
+        "D": [
+          4,
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_66",
+        "P": "0",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_67",
+        "P": "7/32",
+        "K": 7,
+        "D": [
+          16,
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/32",
+          "3/32",
+          "3/32"
+        ]
+      },
+      {
+        "case": "random_68",
+        "P": "1/8",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_69",
+        "P": "0",
+        "K": 7,
+        "D": [
+          16,
+          8
+        ],
+        "Dcost": 32,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_70",
+        "P": "0",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_71",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          4,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_72",
+        "P": "1/6",
+        "K": 3,
+        "D": [
+          6
+        ],
+        "Dcost": 6,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_73",
+        "P": "0",
+        "K": 6,
+        "D": [
+          8,
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_74",
+        "P": "3/8",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_75",
+        "P": "3/4",
+        "K": 4,
+        "D": [
+          8,
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ]
+      },
+      {
+        "case": "random_76",
+        "P": "0",
+        "K": 2,
+        "D": [
+          4
+        ],
+        "Dcost": 4,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_77",
+        "P": "1/2",
+        "K": 4,
+        "D": [
+          4,
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_78",
+        "P": "3/8",
+        "K": 4,
+        "D": [
+          4
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_79",
+        "P": "0",
+        "K": 5,
+        "D": [
+          12,
+          6
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_80",
+        "P": "0",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_81",
+        "P": "2",
+        "K": 7,
+        "D": [
+          4,
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_82",
+        "P": "1/2",
+        "K": 5,
+        "D": [
+          6
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_83",
+        "P": "29/16",
+        "K": 6,
+        "D": [
+          2,
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "29/16",
+          "29/16",
+          "29/16"
+        ]
+      },
+      {
+        "case": "random_84",
+        "P": "5/24",
+        "K": 5,
+        "D": [
+          3
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "11/32",
+          "11/32",
+          "43/128"
+        ]
+      },
+      {
+        "case": "random_85",
+        "P": "21/16",
+        "K": 5,
+        "D": [
+          16,
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "21/16",
+          "21/16",
+          "21/16"
+        ]
+      },
+      {
+        "case": "random_86",
+        "P": "0",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_87",
+        "P": "2",
+        "K": 8,
+        "D": [
+          8,
+          6
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_88",
+        "P": "5/8",
+        "K": 6,
+        "D": [
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "33/64",
+          "129/256",
+          "129/256"
+        ]
+      },
+      {
+        "case": "random_89",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          8,
+          4
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_90",
+        "P": "1/8",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_91",
+        "P": "2",
+        "K": 5,
+        "D": [
+          12,
+          4
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_92",
+        "P": "1/4",
+        "K": 4,
+        "D": [
+          16
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "case": "random_93",
+        "P": "3/16",
+        "K": 7,
+        "D": [
+          8,
+          12
+        ],
+        "Dcost": 48,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/16",
+          "3/16",
+          "3/16"
+        ]
+      },
+      {
+        "case": "random_94",
+        "P": "0",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "9/64",
+          "33/256",
+          "33/256"
+        ]
+      },
+      {
+        "case": "random_95",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          8,
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_96",
+        "P": "1/8",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_97",
+        "P": "2",
+        "K": 6,
+        "D": [
+          4,
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_98",
+        "P": "1/8",
+        "K": 6,
+        "D": [
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_99",
+        "P": "4",
+        "K": 7,
+        "D": [
+          6,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "993/256",
+          "993/256",
+          "3969/1024"
+        ]
+      },
+      {
+        "case": "random_100",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "81/128",
+          "81/128",
+          "321/512"
+        ]
+      },
+      {
+        "case": "random_101",
+        "P": "1/2",
+        "K": 7,
+        "D": [
+          12,
+          4
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_102",
+        "P": "2",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_103",
+        "P": "0",
+        "K": 7,
+        "D": [
+          8,
+          16
+        ],
+        "Dcost": 32,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_104",
+        "P": "3/8",
+        "K": 6,
+        "D": [
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_105",
+        "P": "0",
+        "K": 6,
+        "D": [
+          12,
+          8
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_106",
+        "P": "1/4",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "3/8",
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "case": "random_107",
+        "P": "5/8",
+        "K": 6,
+        "D": [
+          8,
+          12
+        ],
+        "Dcost": 24,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "5/8",
+          "5/8",
+          "5/8"
+        ]
+      },
+      {
+        "case": "random_108",
+        "P": "1/8",
+        "K": 5,
+        "D": [
+          8
+        ],
+        "Dcost": 16,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_109",
+        "P": "2",
+        "K": 9,
+        "D": [
+          6,
+          16
+        ],
+        "Dcost": 96,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_110",
+        "P": "1/2",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_111",
+        "P": "2",
+        "K": 7,
+        "D": [
+          12,
+          16
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_112",
+        "P": "1/8",
+        "K": 3,
+        "D": [
+          8
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_113",
+        "P": "23/12",
+        "K": 7,
+        "D": [
+          8,
+          3
+        ],
+        "Dcost": 48,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "115/64",
+          "459/256",
+          "459/256"
+        ]
+      },
+      {
+        "case": "random_114",
+        "P": "0",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "1/8",
+          "3/32",
+          "3/32"
+        ]
+      },
+      {
+        "case": "random_115",
+        "P": "0",
+        "K": 7,
+        "D": [
+          16,
+          8
+        ],
+        "Dcost": 32,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_116",
+        "P": "1/8",
+        "K": 3,
+        "D": [
+          4
+        ],
+        "Dcost": 8,
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "case": "random_117",
+        "P": "0",
+        "K": 7,
+        "D": [
+          16,
+          6
+        ],
+        "Dcost": 48,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "case": "random_118",
+        "P": "1/12",
+        "K": 4,
+        "D": [
+          12
+        ],
+        "Dcost": 12,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          "1/8",
+          "3/32",
+          "3/32"
+        ]
+      },
+      {
+        "case": "random_119",
+        "P": "1/2",
+        "K": 6,
+        "D": [
+          8,
+          6
+        ],
+        "Dcost": 24,
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "values": [
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "allocation": {
+    "optimum": [
+      9,
+      [
+        4,
+        5
+      ],
+      "39/32"
+    ],
+    "feasible_profiles": 6,
+    "total_profiles": 49,
+    "profiles": [
+      {
+        "bits": [
+          0,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          5
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          0,
+          6
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          5
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          1,
+          6
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          5
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          2,
+          6
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          5
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          3,
+          6
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          4,
+          5
+        ],
+        "threshold": "39/32",
+        "feasible": true
+      },
+      {
+        "bits": [
+          4,
+          6
+        ],
+        "threshold": "39/32",
+        "feasible": true
+      },
+      {
+        "bits": [
+          5,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          5,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          5,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          5,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          5,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          5,
+          5
+        ],
+        "threshold": "39/32",
+        "feasible": true
+      },
+      {
+        "bits": [
+          5,
+          6
+        ],
+        "threshold": "39/32",
+        "feasible": true
+      },
+      {
+        "bits": [
+          6,
+          0
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          6,
+          1
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          6,
+          2
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          6,
+          3
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          6,
+          4
+        ],
+        "threshold": null,
+        "feasible": false
+      },
+      {
+        "bits": [
+          6,
+          5
+        ],
+        "threshold": "77/64",
+        "feasible": true
+      },
+      {
+        "bits": [
+          6,
+          6
+        ],
+        "threshold": "77/64",
+        "feasible": true
+      }
+    ]
+  }
+}
