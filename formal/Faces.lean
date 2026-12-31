@@ -76,7 +76,7 @@ theorem total_count {σ : Type} (s : Finset σ) (d : σ → ι → ℕ)
     _ ≤ ∑ _c ∈ s, (n + 1) * 2 ^ n := sum_le_sum fun c _ => sample_count (d c)
     _ = s.card * ((n + 1) * 2 ^ n) := by simp
     _ ≤ 3 ^ n * ((n + 1) * 2 ^ n) := Nat.mul_le_mul_right _ h
-    _ = (n + 1) * 6 ^ n := by rw [← mul_assoc, mul_comm (3^n), mul_assoc, ← mul_pow]
+    _ = (n + 1) * 6 ^ n := by rw [← mul_assoc, mul_comm (3^n), mul_assoc, ← mul_pow]; norm_num
 
 def signs (f : Form ι) (i : ι) : Bool := decide (0 < f.slope i)
 
@@ -149,6 +149,91 @@ theorem face_iff (d : ι → ℕ) (f g : Form ι) :
     ring
   rwa [formula] at all
 
+variable {κ : Type} [Fintype κ]
+
+def gap (a b : Form ι) : Form ι :=
+  ⟨a.offset - b.offset, fun j => a.slope j - b.slope j⟩
+
+theorem val_gap (a b : Form ι) (x : ι → ℕ) :
+    val (gap a b) x = val a x - val b x := by
+  simp only [val, gap, sub_mul, sum_sub_distrib]
+  ring
+
+def excess (u : κ → Form ι) (w : κ → ℝ) (P : ℝ) : Form ι :=
+  ⟨(∑ i, w i * (u i).offset) - P, fun j => ∑ i, w i * (u i).slope j⟩
+
+theorem val_excess (u : κ → Form ι) (w : κ → ℝ) (P : ℝ) (x : ι → ℕ) :
+    val (excess u w P) x = (∑ i, w i * val (u i) x) - P := by
+  simp only [val, excess, Finset.sum_mul, mul_add, Finset.mul_sum, sum_add_distrib, mul_assoc]
+  rw [Finset.sum_comm]
+  ring
+
+/-- Two lower and two upper branches per row. The three magnitude branches
+are 0, the uncapped lower endpoint, and the negative upper endpoint. -/
+structure Cell (ι κ : Type) where
+  lower : κ → Bool → Form ι
+  upper : κ → Bool → Form ι
+  mag : κ → Fin 3 → Form ι
+  weight : κ → ℝ
+  budget : ℝ
+
+variable (R : Cell ι κ)
+def selected (s : κ → Fin 3) : κ → Form ι := fun i => R.mag i (s i)
+
+def conditions (x : ι → ℕ) : Prop :=
+  (∀ i a b, val (R.lower i a) x ≤ val (R.upper i b) x ∧
+    (val (R.lower i a) x = val (R.upper i b) x → Binary (val (R.lower i a) x))) ∧
+  (∀ s : κ → Fin 3, (∑ i, R.weight i * val (selected R s i) x) ≤ R.budget ∧
+    ((∑ i, R.weight i * val (selected R s i) x) = R.budget →
+      ∀ i, Binary (val (selected R s i) x)))
+
+theorem theorem11 [Nonempty κ] (d : ι → ℕ) :
+    (∀ x, box d x → conditions R x) ↔
+      (∀ u j, conditions R (sample d u j)) := by
+  constructor
+  · exact fun h u j => h _ (sample_in d u j)
+  intro h x hx
+  constructor
+  · intro i a b
+    have t := (face_iff d (gap (R.lower i a) (R.upper i b)) (R.lower i a)).2
+    simp only [check, val_gap, sub_nonpos, sub_eq_zero] at t
+    exact t (fun u j => (h u j).1 i a b) x hx
+  · intro s
+    have each (i : κ) := (face_iff d (excess (selected R s) R.weight R.budget)
+      (selected R s i)).2
+    simp only [check, val_excess, sub_nonpos, sub_eq_zero] at each
+    have test (i : κ) := each i (fun u j =>
+      ⟨((h u j).2 s).1, fun eq => ((h u j).2 s).2 eq i⟩) x hx
+    obtain ⟨i⟩ := ‹Nonempty κ›
+    exact ⟨(test i).1, fun eq k => (test k).2 eq⟩
+
+theorem active_cost (x : ι → ℕ) (hw : ∀ i, 0 < R.weight i)
+    (m : κ → ℝ) (dominates : ∀ i j, val (R.mag i j) x ≤ m i)
+    (attains : ∀ i, ∃ j, val (R.mag i j) x = m i) :
+    (∀ s : κ → Fin 3, (∑ i, R.weight i * val (selected R s i) x) ≤ R.budget ∧
+      ((∑ i, R.weight i * val (selected R s i) x) = R.budget →
+        ∀ i, Binary (val (selected R s i) x))) ↔
+    (∑ i, R.weight i * m i) ≤ R.budget ∧
+      ((∑ i, R.weight i * m i) = R.budget → ∀ i, Binary (m i)) := by
+  constructor
+  · intro h
+    choose s hs using attains
+    simpa only [selected, hs] using h s
+  · rintro ⟨le,tight⟩ s
+    have he (i : κ) : val (selected R s i) x ≤ m i := dominates i (s i)
+    have hmul := fun i => mul_le_mul_of_nonneg_left (he i) (hw i).le
+    have hs := sum_le_sum (s := (univ : Finset κ)) fun i _ => hmul i
+    refine ⟨hs.trans le, ?_⟩
+    intro eq i
+    have eq' := le_antisymm le (eq.ge.trans hs)
+    have hi : val (selected R s i) x = m i := by
+      by_contra hn
+      have hlt := sum_lt_sum (s := (univ : Finset κ)) (fun k _ => hmul k)
+        ⟨i, mem_univ i, mul_lt_mul_of_pos_left (lt_of_le_of_ne (he i) hn) (hw i)⟩
+      exact (ne_of_lt hlt) (eq.trans eq'.symm)
+    rw [hi]
+    exact tight eq' i
+
 end
 end EDAB.Faces
 
@@ -162,3 +247,7 @@ end EDAB.Faces
 #print axioms EDAB.Faces.total_count
 #print axioms EDAB.Faces.corner_dom
 #print axioms EDAB.Faces.face_iff
+#print axioms EDAB.Faces.val_gap
+#print axioms EDAB.Faces.val_excess
+#print axioms EDAB.Faces.theorem11
+#print axioms EDAB.Faces.active_cost
