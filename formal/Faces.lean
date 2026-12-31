@@ -259,6 +259,7 @@ theorem row_pair (L U : Bool → ℝ) (a b : ℝ)
     rw [same]
     exact tight (le_antisymm le ((ud j).trans (eq.ge.trans (ld i))))
 
+omit [DecidableEq ι] in
 theorem capped_condition (x : ι → ℕ) (hw : ∀ i, 0 < R.weight i)
     (a b m : κ → ℝ)
     (ld : ∀ i j, val (R.lower i j) x ≤ a i)

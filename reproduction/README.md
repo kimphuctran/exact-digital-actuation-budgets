@@ -1,13 +1,13 @@
-# Exact digital actuation budgets and finite precision certificates for robust quantized control
+# Exact digital actuation budgets and minimum command precision for robust control
 
 Kim Phuc Tran
 
 1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
-2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
+2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Hoa Cuong Ward, Da Nang, Vietnam
 
 ## Reproducing the study
 
-Run the following command at the root of S1 or of the repository. Use Python 3.10 or later and a POSIX shell. All checks use the Python standard library. The reference run used Python 3.12.16 and Matplotlib 3.10.8. No network, proprietary solver or equipment is needed.
+Run the following command at the root of S1 or of the repository. Use Python 3.10 or later and a POSIX shell. All checks use the Python standard library. The original run used Python 3.12.16 and Matplotlib 3.10.8. The R4 check used Python 3.12.3 for all numerical records. No network, proprietary solver or equipment is needed.
 
     sh reproduction/reproduce.sh --no-plot
 
@@ -44,8 +44,8 @@ The 480 instances are generated in order with seed 20261231. The 120 random cuto
     assert report["required_budget"] == "319815/262144"
     assert edab.verify_certificate(c, a, d, report, declared_budget=p)
 
-For cost minimization use edab.optimal_precision with positive rational weights and optional integer ceilings. For example, on examples/positive_margin.json the call with state step "1/16", budget "5/4" and default costs returns [4,5]. The capped solver enumerates the permitted box in cost order. It does not apply the unrestricted incumbent to this box. A computation limit can produce an inconclusive outcome. Never interpret that status as a feasible or infeasible certificate.
+For cost minimization use edab.optimal_precision with positive rational weights and optional integer ceilings. For example, on examples/positive_margin.json the call with state step "1/16", budget "5/4" and default costs returns [4,5]. Under ceilings, the solver searches the permitted profiles in order of increasing cost. If the computation reaches its limit, the decision remains open.
 
 A finite result is a threshold. Compare it with the budget, or pass declared_budget to obtain an explicit admission flag. Pass an independently known budget to the replay routine when verifying that decision. The public solver records zero-based empty_rows. For compatibility the separate reference code uses a one-based empty_row for the first failure, and dyadic_existence uses one-based row numbers. Both L and H in public witness records are endpoint indices. Multiply by the endpoint step to recover physical values. The control grid uses fixed normalized input units.
 
-The theorems assume diagonal input gains, rational data, aligned endpoints and a sound observation at actuation. The tests do not establish sensor validity, timing, processor arithmetic safety or hardware certification. ChatGPT assisted with derivations, text, programming and verification. The figure is generated from the numerical records.
+The model assumes diagonal input gains, rational data, aligned endpoints and a sound observation at actuation. The tests compare the computed commands and thresholds with direct enumeration. Figure 1 uses the exact values recorded in sweep.csv.

@@ -1,0 +1,141 @@
+EDAB R4 | Numerical reproduction
+Source revision  241dc4a981bdf3167fba6a4f1e5cd6744d683dc6
+Run              https://github.com/kimphuctran/exact-digital-actuation-budgets/actions/runs/53049005830
+Command          sh reproduction/reproduce.sh --no-plot
+Check            sha256sum --quiet -c reproduction/SHA256SUMS before and after the run
+Result           PASS
+
+Python 3.12.3
+test_all_widths_and_independent_oracle (test_certificates.ExactCertificateTests.test_all_widths_and_independent_oracle) ... ok
+test_independent_replay_and_tamper (test_certificates.ExactCertificateTests.test_independent_replay_and_tamper) ... ok
+test_limits_and_aligned_domain (test_certificates.ExactCertificateTests.test_limits_and_aligned_domain) ... ok
+test_nested_action_refinement_at_fixed_information (test_certificates.ExactCertificateTests.test_nested_action_refinement_at_fixed_information) ... ok
+test_ordinary_vertices_miss_interior_residue (test_certificates.ExactCertificateTests.test_ordinary_vertices_miss_interior_residue) ... ok
+test_precision_search_optimality (test_certificates.ExactCertificateTests.test_precision_search_optimality) ... ok
+test_reference_cases (test_certificates.ExactCertificateTests.test_reference_cases) ... ok
+test_residue_extrema (test_certificates.ExactCertificateTests.test_residue_extrema) ... ok
+test_ceiling_constrained_optimum (test_diagonal.ArbitraryDiagonalTests.test_ceiling_constrained_optimum) ... ok
+test_coupled_high_resolution_replay (test_diagonal.ArbitraryDiagonalTests.test_coupled_high_resolution_replay) ... ok
+test_remaining_model_assumptions (test_diagonal.ArbitraryDiagonalTests.test_remaining_model_assumptions) ... ok
+test_seeded_coupled_contracts (test_diagonal.ArbitraryDiagonalTests.test_seeded_coupled_contracts) ... ok
+test_selectors_boundaries_and_caps (test_diagonal.ArbitraryDiagonalTests.test_selectors_boundaries_and_caps) ... ok
+test_binding_budget (test_precision.PrecisionTests.test_binding_budget) ... ok
+test_excluded_incumbent (test_precision.PrecisionTests.test_excluded_incumbent) ... ok
+test_interior_singleton (test_precision.PrecisionTests.test_interior_singleton) ... ok
+test_unrestricted (test_precision.PrecisionTests.test_unrestricted) ... ok
+test_budget_binding (test_replay.ReplayTests.test_budget_binding) ... ok
+test_empty_rows_and_scan_position (test_replay.ReplayTests.test_empty_rows_and_scan_position) ... ok
+test_input_validation (test_replay.ReplayTests.test_input_validation) ... ok
+test_large_grid_guard (test_replay.ReplayTests.test_large_grid_guard) ... ok
+test_legacy_replay (test_replay.ReplayTests.test_legacy_replay) ... ok
+test_strict_witness_and_metadata (test_replay.ReplayTests.test_strict_witness_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.311s
+
+OK
+random contracts: 240; finite=107; infeasible=133; all-width independent checks=91
+{
+  "original": {
+    "models": 120,
+    "finite": 39,
+    "infeasible": 81,
+    "all_width_models": 120,
+    "direct_command_boxes": 116
+  },
+  "general": {
+    "models": 360,
+    "finite": 100,
+    "infeasible": 260,
+    "all_width_models": 360,
+    "direct_command_boxes": 453
+  },
+  "cutoff": {
+    "cases": 125,
+    "feasible": 56,
+    "infeasible": 69
+  },
+  "allocation": {
+    "optimum": [
+      9,
+      [
+        4,
+        5
+      ],
+      "39/32"
+    ],
+    "feasible_profiles": 6,
+    "total_profiles": 49
+  }
+}
+Verified all 55 profiles of cost <= 9; 1 feasible.
+All named regression checks passed.
+{
+  "two_state_cases": 52,
+  "finite": 36,
+  "boxes": 14568,
+  "box_command_pairs": 4373664,
+  "cutoff_cases": 5,
+  "cutoff_profiles": 14
+}
+18 ceiling-constrained profiles checked. Unique feasible profile (2, 5), cost 27.
+{
+  "contract_replays": 480,
+  "sweep_replays": 28,
+  "fixed_cutoff_comparisons": 125,
+  "extra_comparisons": 180,
+  "extra_feasible": 78,
+  "all_boxes": 47731,
+  "maximal_boxes": 8308
+}
+{
+  "baseline": {
+    "K": 22,
+    "D": [
+      1638400,
+      1638400
+    ],
+    "D_P": 1638400,
+    "feasible": true,
+    "checked": 108,
+    "common_bits": 22
+  },
+  "positive_margin": {
+    "K": 22,
+    "D": [
+      1638400,
+      1638400
+    ],
+    "D_P": 1638400,
+    "feasible": true,
+    "checked": 108,
+    "common_bits": 22
+  },
+  "disturbed_3d": {
+    "K": 21,
+    "D": [
+      262144,
+      262144,
+      262144
+    ],
+    "D_P": 524288,
+    "feasible": true,
+    "checked": 864,
+    "common_bits": 21
+  },
+  "general_diagonal": {
+    "K": 22,
+    "D": [
+      262144,
+      524288
+    ],
+    "D_P": 1048576,
+    "feasible": true,
+    "checked": 108,
+    "common_bits": 22
+  }
+}
+4 5 39/32 10
+8 10 625/512 14
+16 18 319815/262144 22
+All distributed records match after recomputation.
