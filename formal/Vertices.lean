@@ -215,6 +215,7 @@ theorem exact_admission (l h : ι → ℤ) (P : ℝ) (hT : ∀ j, 0 < T j)
 def period (F G : κ → ι → ℚ) (j : ι) : ℕ :=
   Finset.univ.lcm fun i => Nat.lcm (F i j).den (G i j).den
 
+omit [Fintype ι] in
 theorem period_pos (F G : κ → ι → ℚ) (j : ι) : 0 < period F G j := by
   by_contra hp
   have hh : period F G j = 0 := Nat.eq_zero_of_not_pos hp
@@ -232,6 +233,7 @@ theorem clear_slope (r : ℚ) (d : ℕ) (hd : r.den ∣ d) :
   push_cast
   rw [← mul_assoc, div_mul_cancel₀ _ hp]
 
+omit [Fintype ι] in
 theorem period_clears (F G : κ → ι → ℚ) (i : κ) (j : ι) :
     (F i j).den ∣ period F G j ∧ (G i j).den ∣ period F G j := by
   have h : Nat.lcm (F i j).den (G i j).den ∣ period F G j :=
@@ -393,6 +395,77 @@ theorem total_candidates_card {σ : Type*} (s : Finset σ) (l h D : σ → ι �
   rw [Finset.card_biUnion hs]
   exact Finset.sum_congr rfl fun u _ => candidates_card _ _ _ (hp u)
 
+/-- The three closed integer ranges implementing one coordinate split. -/
+def signIndex (d x : ℤ) : Fin 3 := if x < -d then 0 else if x < 0 then 1 else 2
+
+def axisLo (l d : ℤ) (s : Fin 3) : ℤ :=
+  if s = 0 then l else if s = 1 then max l (-d) else max l 0
+
+def axisHi (h d : ℤ) (s : Fin 3) : ℤ :=
+  if s = 0 then min h (-d-1) else if s = 1 then min h (-1) else h
+
+theorem axis_iff (l h d x : ℤ) (s : Fin 3) (hd : 0 ≤ d) :
+    (axisLo l d s ≤ x ∧ x ≤ axisHi h d s) ↔
+    (l ≤ x ∧ x ≤ h) ∧ signIndex d x = s := by
+  fin_cases s <;> simp [axisLo, axisHi, signIndex, le_min_iff, max_le_iff]
+  all_goals try split_ifs
+  all_goals omega
+
+def signOf (d x : ι → ℤ) : ι → Fin 3 := fun j => signIndex (d j) (x j)
+
+def cellLo (l d : ι → ℤ) (s : ι → Fin 3) := fun j => axisLo (l j) (d j) (s j)
+def cellHi (h d : ι → ℤ) (s : ι → Fin 3) := fun j => axisHi (h j) (d j) (s j)
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem cell_iff (l h d x : ι → ℤ) (s : ι → Fin 3) (hd : ∀ j, 0 ≤ d j) :
+    Inside (cellLo l d s) (cellHi h d s) x ↔ Inside l h x ∧ signOf d x = s := by
+  constructor
+  · intro hx
+    have hj := fun j => (axis_iff (l j) (h j) (d j) (x j) (s j) (hd j)).1 (hx j)
+    exact ⟨fun j => (hj j).1, funext fun j => (hj j).2⟩
+  · rintro ⟨hx, he⟩ j
+    exact (axis_iff (l j) (h j) (d j) (x j) (s j) (hd j)).2
+      ⟨hx j, congrFun he j⟩
+
+theorem cell_count (S : Finset (ι → Fin 3)) :
+    S.card ≤ 3 ^ Fintype.card ι := by
+  simpa only [Fintype.card_fun, Fintype.card_fin] using S.card_le_univ
+
+omit [DecidableEq ι] in
+/-- All sign cells, indexed by the left endpoint. Empty cells have no
+points. F and G are the rational slopes of the two uncapped bounds. -/
+theorem all_cells_iff (rs : (ι → Fin 3) → Rows ι κ)
+    (F G : (ι → Fin 3) → κ → ι → ℚ) (l h d : ι → ℤ) (P : ℝ)
+    (hd : ∀ j, 0 ≤ d j)
+    (hw : ∀ s i, 0 ≤ (rs s).weight i)
+    (hf : ∀ s i j, (rs s).F i j = (F s i j : ℝ))
+    (hg : ∀ s i j, (rs s).G i j = (G s i j : ℝ)) :
+    (∀ x, Inside l h x → feasible (rs (signOf d x)) P x) ↔
+    (∀ s x, Candidate (cellLo l d s) (cellHi h d s)
+      (fun j => (period (F s) (G s) j : ℤ)) x → passes (rs s) P x) := by
+  have hh := fun s => controller_iff (rs s) (F s) (G s) (cellLo l d s) (cellHi h d s)
+    P (hw s) (hf s) (hg s)
+  constructor
+  · intro test s
+    apply (hh s).1
+    intro x hx
+    obtain ⟨hi, hs⟩ := (cell_iff l h d x s hd).1 hx
+    have a := test x hi
+    rw [hs] at a
+    exact a
+  · intro test x hx
+    exact (hh (signOf d x)).2 (test _) x
+      ((cell_iff l h d x (signOf d x) hd).2 ⟨hx, rfl⟩)
+
+theorem sign_cells_card (S : Finset (ι → Fin 3)) (l h d : ι → ℤ)
+    (D : (ι → Fin 3) → ι → ℤ) (hd : ∀ j, 0 ≤ d j) (hp : ∀ s j, 0 < D s j) :
+    (S.biUnion fun s => candidates (cellLo l d s) (cellHi h d s) (D s)).card =
+    ∑ s ∈ S, ∏ j, min (cellHi h d s j + 1 - cellLo l d s j).toNat (2*D s j).toNat := by
+  refine total_candidates_card S (cellLo l d) (cellHi h d) D hp ?_
+  intro u _ v _ hne x hu hv
+  exact hne (((cell_iff l h d x u hd).1 hu).2.symm.trans
+    ((cell_iff l h d x v hd).1 hv).2)
+
 end EDAB.Vertices
 
 #print axioms EDAB.Vertices.round_translate
@@ -419,3 +492,8 @@ end EDAB.Vertices
 #print axioms EDAB.Vertices.mem_candidates
 #print axioms EDAB.Vertices.candidates_card
 #print axioms EDAB.Vertices.total_candidates_card
+#print axioms EDAB.Vertices.axis_iff
+#print axioms EDAB.Vertices.cell_iff
+#print axioms EDAB.Vertices.cell_count
+#print axioms EDAB.Vertices.all_cells_iff
+#print axioms EDAB.Vertices.sign_cells_card

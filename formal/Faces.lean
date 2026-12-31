@@ -234,6 +234,43 @@ theorem active_cost (x : ι → ℕ) (hw : ∀ i, 0 < R.weight i)
     rw [hi]
     exact tight eq' i
 
+
+/-- Relate branchwise equalities to a single capped row. The displayed
+lower and upper bounds are attained and dominate their other branches. -/
+theorem row_pair (L U : Bool → ℝ) (a b : ℝ)
+    (ld : ∀ i, L i ≤ a) (ud : ∀ j, b ≤ U j)
+    (la : ∃ i, L i = a) (ua : ∃ j, U j = b) :
+    (∀ i j, L i ≤ U j ∧ (L i = U j → Binary (L i))) ↔
+      (a ≤ b ∧ (a = b → Binary a)) := by
+  constructor
+  · intro h
+    obtain ⟨i, rfl⟩ := la
+    obtain ⟨j, rfl⟩ := ua
+    exact h i j
+  · rintro ⟨le,tight⟩ i j
+    refine ⟨(ld i).trans (le.trans (ud j)), ?_⟩
+    intro eq
+    have same := le_antisymm (ld i) (le.trans ((ud j).trans eq.ge))
+    rw [same]
+    exact tight (le_antisymm le ((ud j).trans (eq.ge.trans (ld i))))
+
+theorem capped_condition (x : ι → ℕ) (hw : ∀ i, 0 < R.weight i)
+    (a b m : κ → ℝ)
+    (ld : ∀ i j, val (R.lower i j) x ≤ a i)
+    (ud : ∀ i j, b i ≤ val (R.upper i j) x)
+    (la : ∀ i, ∃ j, val (R.lower i j) x = a i)
+    (ua : ∀ i, ∃ j, val (R.upper i j) x = b i)
+    (md : ∀ i j, val (R.mag i j) x ≤ m i)
+    (ma : ∀ i, ∃ j, val (R.mag i j) x = m i) :
+    conditions R x ↔
+    (∀ i, a i ≤ b i ∧ (a i = b i → Binary (a i))) ∧
+    (∑ i, R.weight i * m i) ≤ R.budget ∧
+      ((∑ i, R.weight i * m i) = R.budget → ∀ i, Binary (m i)) := by
+  unfold conditions
+  refine and_congr ?_ (active_cost R x hw m md ma)
+  exact forall_congr' (fun i => row_pair (fun j => val (R.lower i j) x)
+    (fun j => val (R.upper i j) x) _ _ (ld i) (ud i) (la i) (ua i))
+
 end
 end EDAB.Faces
 
@@ -251,3 +288,5 @@ end EDAB.Faces
 #print axioms EDAB.Faces.val_excess
 #print axioms EDAB.Faces.theorem11
 #print axioms EDAB.Faces.active_cost
+#print axioms EDAB.Faces.row_pair
+#print axioms EDAB.Faces.capped_condition

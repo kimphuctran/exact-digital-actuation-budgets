@@ -146,7 +146,9 @@ theorem budget_scale (P : ℚ) (hp : 0 ≤ P) (d : ι → ℕ) (g : ι → ℚ)
     obtain ⟨i,_,hi⟩ := Finset.lcm_eq_zero_iff.mp h
     exact (Nat.mul_pos (hd i) (g i).den_pos).ne' hi
   · intro i
-    exact dvd_trans (Finset.dvd_lcm (Finset.mem_univ i)) (Nat.dvd_lcm_right _ _)
+    have hi : d i * (g i).den ∣ Finset.univ.lcm (fun j => d j * (g j).den) :=
+      Finset.dvd_lcm (f := fun j => d j * (g j).den) (Finset.mem_univ i)
+    exact dvd_trans hi (Nat.dvd_lcm_right _ _)
 
 end
 end EDAB.Scales
