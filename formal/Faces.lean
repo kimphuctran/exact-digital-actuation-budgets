@@ -52,6 +52,7 @@ def sample (d : ι → ℕ) (u : ι → Bool) (j : Option ι) (i : ι) : ℕ :=
     (if u i then d i - 1 else min 1 (d i))
   else if u i then d i else 0
 
+omit [Fintype ι] in
 theorem sample_in (d : ι → ℕ) (u : ι → Bool) (j : Option ι) :
     box d (sample d u j) := by
   intro i
@@ -80,6 +81,7 @@ theorem total_count {σ : Type} (s : Finset σ) (d : σ → ι → ℕ)
 
 def signs (f : Form ι) (i : ι) : Bool := decide (0 < f.slope i)
 
+omit [Fintype ι] in
 theorem corner_dom (d : ι → ℕ) (f : Form ι) (x : ι → ℕ) (hx : box d x) (i : ι) :
     f.slope i * (x i : ℝ) ≤ f.slope i * (sample d (signs f) none i : ℝ) := by
   by_cases h : 0 < f.slope i
@@ -154,6 +156,7 @@ variable {κ : Type} [Fintype κ]
 def gap (a b : Form ι) : Form ι :=
   ⟨a.offset - b.offset, fun j => a.slope j - b.slope j⟩
 
+omit [DecidableEq ι] in
 theorem val_gap (a b : Form ι) (x : ι → ℕ) :
     val (gap a b) x = val a x - val b x := by
   simp only [val, gap, sub_mul, sum_sub_distrib]
@@ -162,6 +165,7 @@ theorem val_gap (a b : Form ι) (x : ι → ℕ) :
 def excess (u : κ → Form ι) (w : κ → ℝ) (P : ℝ) : Form ι :=
   ⟨(∑ i, w i * (u i).offset) - P, fun j => ∑ i, w i * (u i).slope j⟩
 
+omit [DecidableEq ι] in
 theorem val_excess (u : κ → Form ι) (w : κ → ℝ) (P : ℝ) (x : ι → ℕ) :
     val (excess u w P) x = (∑ i, w i * val (u i) x) - P := by
   simp only [val, excess, Finset.sum_mul, mul_add, Finset.mul_sum, sum_add_distrib, mul_assoc]
@@ -207,6 +211,7 @@ theorem theorem11 [Nonempty κ] (d : ι → ℕ) :
     obtain ⟨i⟩ := ‹Nonempty κ›
     exact ⟨(test i).1, fun eq k => (test k).2 eq⟩
 
+omit [DecidableEq ι] in
 theorem active_cost (x : ι → ℕ) (hw : ∀ i, 0 < R.weight i)
     (m : κ → ℝ) (dominates : ∀ i j, val (R.mag i j) x ≤ m i)
     (attains : ∀ i, ∃ j, val (R.mag i j) x = m i) :

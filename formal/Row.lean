@@ -177,11 +177,12 @@ theorem minimum_cost (a c m : ι → ℤ) (w : ι → ℝ)
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast g) (hw i).le
 
 /-- Lemma 2 in integer endpoint coordinates, including zero and full width. -/
-theorem extend_axis {M d l h : ℤ} (hl : -M ≤ l) (lh : l ≤ h) (hh : h ≤ M)
+theorem extend_axis {M d l h : ℤ} (hl : -M ≤ l) (_lh : l ≤ h) (hh : h ≤ M)
     (hd : h - l ≤ d) (hdM : d ≤ 2*M) :
     ∃ t, -M ≤ t ∧ t ≤ l ∧ h ≤ t + d ∧ t + d ≤ M := by
   exact ⟨max (-M) (h-d), by omega, by omega, by omega, by omega⟩
 
+omit [Fintype ι] in
 theorem extend_box {M d l h : ι → ℤ}
     (axis : ∀ i, -M i ≤ l i ∧ l i ≤ h i ∧ h i ≤ M i ∧
       h i - l i ≤ d i ∧ d i ≤ 2*M i) :
@@ -266,6 +267,7 @@ theorem feedback_limsup {x : ℕ → ℝ} {r η X : ℝ}
   have ht := (envelope_limit (η := η) (x₀ := x 0) hr hr1).eventually (gt_mem_nhds hy)
   exact ht.mono (fun n hn => lt_of_le_of_lt (b n).2 hn)
 
+omit [Fintype ι] in
 theorem coverage_box {M d : ι → ℤ} (hM : ∀ i, 1 ≤ M i) :
     (∀ x : ι → ℝ, (∀ i, -(M i : ℝ) ≤ x i ∧ x i ≤ M i) →
       ∃ l h : ι → ℤ, ∀ i, -M i ≤ l i ∧ h i ≤ M i ∧

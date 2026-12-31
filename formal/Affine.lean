@@ -178,7 +178,8 @@ theorem cell_cast (d : ι → ℤ) (s : ι → Fin 3) (f : (ι → ℤ) → ℚ)
   refine ⟨c,t,?_⟩
   intro x hx
   rw [h x hx]
-  push_cast <;> rfl
+  push_cast
+  rfl
 
 end EDAB.Affine
 

@@ -270,11 +270,13 @@ def feasible (P : ℝ) (x : ι → ℤ) : Prop :=
   ∃ m : κ → ℤ, (∀ i, tickLo R i x ≤ m i ∧ m i ≤ tickHi R i x) ∧
     (∑ i, R.weight i * (↑|m i| : ℝ)) ≤ P
 
+omit [Fintype κ] in
 theorem lower_cast (i : κ) (x : ι → ℤ) :
     lower R i x = (tickLo R i x : ℝ) := by
   unfold lower tickLo
   rw [Int.cast_max, Int.cast_neg, Int.cast_natCast]
 
+omit [Fintype κ] in
 theorem upper_cast (i : κ) (x : ι → ℤ) :
     negUpper R i x = - (tickHi R i x : ℝ) := by
   unfold negUpper tickHi

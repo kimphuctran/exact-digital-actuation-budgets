@@ -13,6 +13,7 @@ theorem cost_bound (w : ι → ℚ) (hw : ∀ i, 0 < w i) (k : ι → ℕ) (B : 
   exact le_trans (Finset.single_le_sum (f := fun j => w j * (k j : ℚ))
     (fun j _ => mul_nonneg (hw j).le (Nat.cast_nonneg _)) (Finset.mem_univ i)) h
 
+omit [Fintype ι] in
 theorem capped_iff (ok : (ι → ℕ) → Prop) (nested : ∀ a b, a ≤ b → ok a → ok b)
     (cap : ι → ℕ) : (∃ k, k ≤ cap ∧ ok k) ↔ ok cap := by
   constructor
@@ -42,7 +43,7 @@ theorem optimum (w : ι → ℚ) (hw : ∀ i, 0 < w i) (feasible : (ι → ℕ) 
   · exact hmin t (inside t ht le)
   · exact le_trans (hmin seed hs') ge
 
-#print axioms cost_bound
-#print axioms capped_iff
-#print axioms optimum
+#print axioms EDAB.Precision.cost_bound
+#print axioms EDAB.Precision.capped_iff
+#print axioms EDAB.Precision.optimum
 end EDAB.Precision
