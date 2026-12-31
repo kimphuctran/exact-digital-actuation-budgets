@@ -2,7 +2,7 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-*Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (manuscrit de travail).
+Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (manuscrit de travail).
 
 EDAB calcule exactement le budget commun minimal dans la boîte d’information la plus défavorable. Le modèle linéaire couplé utilise des coefficients rationnels, des gains d’entrée diagonaux et des actions sur grille finie. Les pas des états et des commandes sont indépendants. Les classes de résidus réduisent les boîtes à leurs représentants extrêmes. Une ligne sans commande admissible fournit une preuve d’irréalisabilité qu’un budget plus élevé ne peut lever.
 

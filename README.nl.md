@@ -2,7 +2,7 @@
 
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
-*Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (werkdocument).
+Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (werkdocument).
 
 EDAB berekent exact het minimale gedeelde budget voor het ongunstigste informatieblok. Het gekoppelde lineaire model heeft rationale coëfficiënten, diagonale ingangsversterkingen en acties op een eindig rooster. De stapgroottes voor toestanden en acties zijn onafhankelijk. Restklassen beperken de berekening tot extreme vertegenwoordigers. Een rij zonder toelaatbare actie bewijst dat ook een hoger budget niet volstaat.
 

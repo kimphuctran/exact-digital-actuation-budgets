@@ -2,7 +2,7 @@
 
 [English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
-*Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (bản thảo nghiên cứu).
+Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (bản thảo nghiên cứu).
 
 EDAB tính chính xác ngân sách chung tối thiểu cho hộp thông tin bất lợi nhất. Mô hình tuyến tính ghép có hệ số hữu tỷ, hệ số khuếch đại đầu vào dạng đường chéo và tác động trên lưới hữu hạn. Bước lưới trạng thái và điều khiển được chọn độc lập. Các lớp thặng dư giúp chỉ xét đại diện cực trị. Một hàng không có tác động khả thi là bằng chứng rằng tăng ngân sách cũng không thể khắc phục.
 

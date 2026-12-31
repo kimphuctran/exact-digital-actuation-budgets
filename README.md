@@ -2,7 +2,7 @@
 
 **English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-**Companion manuscript:** *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (working manuscript).
+**Companion manuscript:** Kim-Phuc Tran. *Exact Digital Actuation Budgets: Residue-Class Certificates for Uniform Quantized Control* (working manuscript).
 
 **Related research:** Kim-Phuc Tran, *Exact actuation budgets for componentwise decay under interval state information* (under review). Code: [exact-actuation-budgets](https://github.com/kimphuctran/exact-actuation-budgets). EDAB is a separate mathematical study of digital action existence and minimum shared budgets, not a PLC port or a republication of the continuous result.
 
