@@ -1,0 +1,47 @@
+name: Typeset the public manuscript
+on:
+  push:
+    branches: [lean-verification]
+    paths:
+      - "publication/*.tex"
+      - "publication/*.py"
+      - ".github/workflows/paper.yml"
+permissions:
+  contents: read
+jobs:
+  typeset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Typesetting tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends -y texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils python3-matplotlib > /tmp/install.log
+      - name: Recreate the plot and typeset from source
+        run: |
+          set -e
+          sha256sum --quiet -c reproduction/SHA256SUMS
+          /usr/bin/python3 reproduction/plot.py
+          cp figures/Figure_1.pdf publication/
+          cd publication
+          for i in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -file-line-error -interaction=nonstopmode EDAB_Manuscript.tex > compiler.log || { tail -40 compiler.log; exit 1; }
+          done
+          grep -A2 -Ei 'Overfull|undefined|Missing character|multiply defined' EDAB_Manuscript.log || true
+          pdfinfo EDAB_Manuscript.pdf
+          pdftotext -layout EDAB_Manuscript.pdf rendered.txt
+          head -28 rendered.txt
+          tail -32 rendered.txt
+          if grep -Eq 'undefined|Missing character|multiply defined' EDAB_Manuscript.log; then exit 1; fi
+          pdftoppm -scale-to 560 -jpeg -jpegopt quality=72 EDAB_Manuscript.pdf page
+          for page in page*.jpg; do echo "PREVIEW $page"; base64 -w 5000 "$page"; echo; echo ENDPREVIEW; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EDAB-manuscript
+          path: |
+            publication/EDAB_Manuscript.pdf
+            publication/EDAB_Manuscript.tex
+            publication/Figure_1.pdf
