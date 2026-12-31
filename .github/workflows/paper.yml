@@ -1,11 +1,6 @@
 name: Typeset the public manuscript
 on:
-  push:
-    branches: [lean-verification]
-    paths:
-      - "publication/*.tex"
-      - "publication/*.py"
-      - ".github/workflows/paper.yml"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -37,8 +32,6 @@ jobs:
           head -28 rendered.txt
           tail -32 rendered.txt
           if grep -Eq 'Overfull|undefined|Missing character|multiply defined' EDAB_Manuscript.log; then exit 1; fi
-          pdftoppm -scale-to 560 -jpeg -jpegopt quality=72 EDAB_Manuscript.pdf page
-          for page in page*.jpg; do echo "PREVIEW $page"; base64 -w 5000 "$page"; echo; echo ENDPREVIEW; done
       - name: Validate the archives
         run: |
           python3 publication/package.py
@@ -50,28 +43,3 @@ jobs:
           name: EDAB-R4
           path: publication/dist/EDAB_Automatica_R4_*
           if-no-files-found: error
-  publish:
-    needs: typeset
-    if: github.repository == 'kimphuctran/exact-digital-actuation-budgets' && github.ref == 'refs/heads/lean-verification' && github.event_name == 'push'
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: EDAB-R4
-          path: publication/dist
-      - name: Store verified PDF and archives on the review branch
-        run: |
-          set -euo pipefail
-          cd publication/dist
-          sha256sum -c EDAB_Automatica_R4_SHA256SUMS.txt
-          git add -f EDAB_Automatica_R4_Manuscript.pdf EDAB_Automatica_R4_Source.zip EDAB_Automatica_R4_S1.zip EDAB_Automatica_R4_S2.zip EDAB_Automatica_R4_Package.zip EDAB_Automatica_R4_SHA256SUMS.txt
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Publish the full R4 manuscript, editable sources and reproducible supplements'
-            git push origin HEAD:refs/heads/lean-verification
-          fi

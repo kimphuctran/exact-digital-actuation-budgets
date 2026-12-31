@@ -2,10 +2,18 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
-Kim Phuc Tran. *Exact digital actuation budgets and finite precision certificates for robust quantized control*.
+Kim Phuc Tran. *Exact digital actuation budgets and minimum command precision for robust control*.
 
 1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
-2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, Da Nang, Vietnam
+2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Hoa Cuong Ward, Da Nang, Vietnam
+
+## Article et démonstrations · R4
+
+[Texte intégral](publication/dist/EDAB_Automatica_R4_Manuscript.pdf) · [LaTeX](publication/dist/EDAB_Automatica_R4_Source.zip) · [S1 · Code et données](publication/dist/EDAB_Automatica_R4_S1.zip) · [S2 · Preuves Lean](publication/dist/EDAB_Automatica_R4_S2.zip) · [Dossier complet](publication/dist/EDAB_Automatica_R4_Package.zip)
+
+Les huit fichiers Lean contiennent 135 déclarations vérifiées. Le guide indique leur correspondance avec les onze résultats et les quatre exemples. Les comparaisons numériques sont reproductibles à partir de S1.
+
+[Guide des preuves](formal/README.md) · [Rapport Lean](publication/Lean_report.txt) · [Vérifications numériques](publication/Numerical_report.txt)
 
 ## Étude de reproductibilité
 
@@ -57,6 +65,6 @@ python docs/plot_resolution.py
 | Marge positive | 14,689,126,320 | 900 | Budget uniforme minimal 19661/16384 |
 | Trois états perturbés | 1,855,471,170,723,841 | 13,824 | Budget uniforme minimal 169985/131072 |
 
-Les 240 contrats (graine 20261218) concordent avec l’énumération indépendante, dont 107 budgets finis et 133 cas irréalisables. Pour 91 contrats, toutes les largeurs ont aussi été énumérées. Les trois certificats à 16 bits ont été revérifiés. À pas d’état 1/16, l’exemple à marge positive retient (4,5) bits fractionnaires parmi 0 à 6 pour un budget de 1,25 et requiert 39/32.
+Les 240 contrats (graine 20261218) concordent avec l’énumération indépendante, dont 107 budgets finis et 133 cas irréalisables. Pour 91 contrats, toutes les largeurs ont aussi été énumérées. Le calcul direct sur chaque ligne confirme les trois résultats à 16 bits. À pas d’état 1/16, l’exemple à marge positive retient (4,5) bits fractionnaires parmi 0 à 6 pour un budget de 1,25 et requiert 39/32.
 
 L’exactitude suppose que l’état réel est inclus dans la boîte du modèle déclaré. Une limite de calcul conduit à une réponse indéterminée. Le réseau discret ne couvre pas tout IEEE binary32. Les résultats ne certifient ni la sécurité industrielle ni l’exécution sur automate.
