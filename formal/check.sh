@@ -15,3 +15,4 @@ lake env bash -euo pipefail -c '
   done
   exit "$result"
 '
+python3 audit.py

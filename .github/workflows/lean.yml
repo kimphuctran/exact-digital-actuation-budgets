@@ -58,5 +58,6 @@ jobs:
             formal/lakefile.toml
             formal/lake-manifest.json
             formal/check.sh
+            formal/audit.py
             formal/lean-report.txt
             formal/*.md

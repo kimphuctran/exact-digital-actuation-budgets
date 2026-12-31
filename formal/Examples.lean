@@ -29,7 +29,7 @@ theorem example10 (u : ℝ) :
     (|2/3 + u| ≤ 1/3 ∧ |u| ≤ 1/3 ↔ u = -1/3) ∧
     (u = -1/3 → ¬ ∃ (k : ℕ) (z : ℤ), u * 2^k = z) ∧
     |(2:ℝ)/3 - 1/2| ≤ 1/3 := by
-  refine ⟨?_, ?_, by norm_num⟩
+  refine ⟨?_, ?_, by rw [abs_le]; norm_num⟩
   · rw [abs_le, abs_le]
     constructor
     · rintro ⟨⟨_, h⟩, hl, _⟩
