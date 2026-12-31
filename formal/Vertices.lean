@@ -1,0 +1,286 @@
+import Mathlib
+
+/-!
+For each cell, work directly on integer positions x. A supporting affine
+function only needs to be valid on x + T * t, i.e. inside the residue class.
+Its slope selects a boundary representative in every coordinate. This gives
+the discrete vertex theorem without extending the objective beyond a cell.
+-/
+namespace EDAB.Vertices
+open Finset
+variable {ι κ : Type*} [Fintype ι]
+
+def shift (x T t : ι → ℤ) : ι → ℤ := fun j => x j + T j * t j
+
+def dot (a : ι → ℝ) (x : ι → ℤ) : ℝ := ∑ j, a j * (x j : ℝ)
+
+def affine (b : ℝ) (a : ι → ℝ) (x : ι → ℤ) : ℝ := b + dot a x
+
+/-- Lemma 3. The lifted intercept is at the chosen position x, with no
+assumption that it is the least nonnegative representative. -/
+theorem round_translate (b : ℝ) (a : ι → ℝ) (x T t k : ι → ℤ)
+    (hk : ∀ j, a j * (T j : ℝ) = (k j : ℝ)) :
+    ⌈affine b a (shift x T t)⌉ = ⌈affine b a x⌉ + ∑ j, k j * t j ∧
+    ⌊affine b a (shift x T t)⌋ = ⌊affine b a x⌋ + ∑ j, k j * t j := by
+  have he : affine b a (shift x T t) =
+      affine b a x + ((∑ j, k j * t j : ℤ) : ℝ) := by
+    unfold affine dot
+    rw [add_assoc, Int.cast_sum, ← Finset.sum_add_distrib]
+    apply congrArg (b + ·)
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    simp only [shift, Int.cast_add, Int.cast_mul, mul_add, ← mul_assoc, hk]
+  rw [he, Int.ceil_add_intCast, Int.floor_add_intCast]
+  exact ⟨rfl, rfl⟩
+
+/-- A linear lower support on each coset of the period lattice. -/
+def Supported (T : ι → ℤ) (f : (ι → ℤ) → ℝ) : Prop :=
+  ∀ x, ∃ a : ι → ℝ, ∀ t, f x + dot a t ≤ f (shift x T t)
+
+variable {T : ι → ℤ} {f g : (ι → ℤ) → ℝ}
+
+theorem constSupport (T : ι → ℤ) (r : ℝ) : Supported T (fun _ => r) := by
+  intro x
+  exact ⟨fun _ => 0, fun t => by simp [dot]⟩
+
+theorem addSupport (hf : Supported T f) (hg : Supported T g) :
+    Supported T (fun x => f x + g x) := by
+  intro x
+  obtain ⟨a, ha⟩ := hf x
+  obtain ⟨b, hb⟩ := hg x
+  refine ⟨fun j => a j + b j, ?_⟩
+  intro t
+  have hd : dot (fun j => a j + b j) t = dot a t + dot b t := by
+    simp only [dot, add_mul, Finset.sum_add_distrib]
+  rw [hd, add_add_add_comm]
+  exact add_le_add (ha t) (hb t)
+
+theorem maxSupport (hf : Supported T f) (hg : Supported T g) :
+    Supported T (fun x => max (f x) (g x)) := by
+  intro x
+  rcases le_total (f x) (g x) with h | h
+  · obtain ⟨a, ha⟩ := hg x
+    refine ⟨a, fun t => ?_⟩
+    rw [max_eq_right h]
+    exact (ha t).trans (le_max_right _ _)
+  · obtain ⟨a, ha⟩ := hf x
+    refine ⟨a, fun t => ?_⟩
+    rw [max_eq_left h]
+    exact (ha t).trans (le_max_left _ _)
+
+theorem mulSupport (hf : Supported T f) {r : ℝ} (hr : 0 ≤ r) :
+    Supported T (fun x => r * f x) := by
+  intro x
+  obtain ⟨a, ha⟩ := hf x
+  refine ⟨fun j => r * a j, fun t => ?_⟩
+  have hd : dot (fun j => r * a j) t = r * dot a t := by
+    simp only [dot, Finset.mul_sum, mul_assoc]
+  rw [hd, ← mul_add]
+  exact mul_le_mul_of_nonneg_left (ha t) hr
+
+theorem sumSupport (s : Finset κ) (u : κ → (ι → ℤ) → ℝ)
+    (h : ∀ i, Supported T (u i)) : Supported T (fun x => ∑ i ∈ s, u i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa only [Finset.sum_empty] using constSupport T 0
+  | @insert i s hi ih =>
+    simp only [Finset.sum_insert hi]
+    exact addSupport (h i) ih
+
+theorem ceilSupport (b : ℝ) (a : ι → ℝ) (k : ι → ℤ)
+    (hk : ∀ j, a j * (T j : ℝ) = (k j : ℝ)) :
+    Supported T (fun x => (⌈affine b a x⌉ : ℝ)) := by
+  intro x
+  refine ⟨fun j => (k j : ℝ), fun t => ?_⟩
+  rw [(round_translate b a x T t k hk).1]
+  simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, dot, le_refl]
+
+theorem negFloorSupport (b : ℝ) (a : ι → ℝ) (k : ι → ℤ)
+    (hk : ∀ j, a j * (T j : ℝ) = (k j : ℝ)) :
+    Supported T (fun x => -(⌊affine b a x⌋ : ℝ)) := by
+  intro x
+  refine ⟨fun j => -(k j : ℝ), fun t => ?_⟩
+  rw [(round_translate b a x T t k hk).2]
+  simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, dot, neg_mul, Finset.sum_neg_distrib]
+  exact le_of_eq (by ring)
+
+def Band (p q d y : ℤ) : Prop :=
+  p ≤ y ∧ y ≤ q ∧ (y < p + d ∨ q - d < y)
+
+def Inside (l h x : ι → ℤ) : Prop := ∀ j, l j ≤ x j ∧ x j ≤ h j
+
+def Candidate (l h T x : ι → ℤ) : Prop := ∀ j, Band (l j) (h j) (T j) (x j)
+
+theorem move_to_band {p q d x : ℤ} (h : p ≤ x ∧ x ≤ q) (hd : 0 < d) (a : ℝ) :
+    ∃ t : ℤ, Band p q d (x + d * t) ∧ 0 ≤ a * (t : ℝ) := by
+  rcases le_total 0 a with ha | ha
+  · have hn := Int.ediv_nonneg (sub_nonneg.mpr h.2) hd.le
+    have hm := Int.emod_add_mul_ediv (q - x) d
+    have h₁ := Int.emod_nonneg (q - x) hd.ne'
+    have h₂ := Int.emod_lt_of_pos (q - x) hd
+    have h₃ := mul_nonneg hd.le hn
+    refine ⟨(q - x) / d, ?_, mul_nonneg ha (by exact_mod_cast hn)⟩
+    unfold Band
+    omega
+  · have hn := Int.ediv_nonneg (sub_nonneg.mpr h.1) hd.le
+    have hm := Int.emod_add_mul_ediv (x - p) d
+    have h₁ := Int.emod_nonneg (x - p) hd.ne'
+    have h₂ := Int.emod_lt_of_pos (x - p) hd
+    have h₃ := mul_nonneg hd.le hn
+    refine ⟨-((x - p) / d), ?_, mul_nonneg_of_nonpos_of_nonpos ha ?_⟩
+    · unfold Band
+      rw [mul_neg]
+      omega
+    · exact_mod_cast neg_nonpos.mpr hn
+
+theorem band_test (l h : ι → ℤ) (hT : ∀ j, 0 < T j)
+    (hf : Supported T f) (P : ℝ) :
+    (∀ x, Inside l h x → f x ≤ P) ↔ (∀ x, Candidate l h T x → f x ≤ P) := by
+  constructor
+  · intro test x hx
+    exact test x (fun j => ⟨(hx j).1, (hx j).2.1⟩)
+  · intro test x hx
+    obtain ⟨a, ha⟩ := hf x
+    choose t ht hpos using fun j => move_to_band (hx j) (hT j) (a j)
+    have hdot : 0 ≤ dot a t := Finset.sum_nonneg fun j _ => hpos j
+    exact (le_add_of_nonneg_right hdot).trans ((ha t).trans (test _ ht))
+
+/-- The lower endpoint and the negated upper endpoint are represented in
+real coordinates only after taking the signed integer ceiling and floor.
+The second branch uses -min(C,B) = max(-C,-B). -/
+structure Rows (ι κ : Type*) where
+  lo : κ → ℝ
+  hi : κ → ℝ
+  F : κ → ι → ℝ
+  G : κ → ι → ℝ
+  cap : κ → ℕ
+  weight : κ → ℝ
+
+variable (R : Rows ι κ)
+
+def lower (i : κ) (x : ι → ℤ) : ℝ :=
+  max (-(R.cap i : ℝ)) (⌈affine (R.lo i) (R.F i) x⌉ : ℝ)
+
+def negUpper (i : κ) (x : ι → ℤ) : ℝ :=
+  max (-(R.cap i : ℝ)) (-(⌊affine (R.hi i) (R.G i) x⌋ : ℝ))
+
+def rowGap (i : κ) (x : ι → ℤ) : ℝ := lower R i x + negUpper R i x
+
+variable [Fintype κ]
+
+def cost (x : ι → ℤ) : ℝ :=
+  ∑ i, R.weight i * max 0 (max (lower R i x) (negUpper R i x))
+
+def passes (P : ℝ) (x : ι → ℤ) : Prop :=
+  (∀ i, rowGap R i x ≤ 0) ∧ cost R x ≤ P
+
+/-- Theorem 4, using any positive periods clearing the slopes. This is an
+equivalence for every proposed budget, so it preserves the entire admissible
+budget set, including the case of no finite threshold. -/
+theorem exact_admission (l h : ι → ℤ) (P : ℝ) (hT : ∀ j, 0 < T j)
+    (hw : ∀ i, 0 ≤ R.weight i)
+    (hF : ∀ i, ∃ k : ι → ℤ, ∀ j, R.F i j * (T j : ℝ) = (k j : ℝ))
+    (hG : ∀ i, ∃ k : ι → ℤ, ∀ j, R.G i j * (T j : ℝ) = (k j : ℝ)) :
+    (∀ x, Inside l h x → passes R P x) ↔
+      (∀ x, Candidate l h T x → passes R P x) := by
+  have ha : ∀ i, Supported T (lower R i) := by
+    intro i
+    obtain ⟨k, hk⟩ := hF i
+    exact maxSupport (constSupport T _) (ceilSupport (R.lo i) (R.F i) k hk)
+  have hc : ∀ i, Supported T (negUpper R i) := by
+    intro i
+    obtain ⟨k, hk⟩ := hG i
+    exact maxSupport (constSupport T _) (negFloorSupport (R.hi i) (R.G i) k hk)
+  have hv : Supported T (cost R) := by
+    unfold cost
+    exact sumSupport Finset.univ
+      (fun i x => R.weight i * max 0 (max (lower R i x) (negUpper R i x)))
+      (fun i => mulSupport (maxSupport (constSupport T 0) (maxSupport (ha i) (hc i))) (hw i))
+  constructor
+  · intro test x hx
+    exact test x (fun j => ⟨(hx j).1, (hx j).2.1⟩)
+  · intro test x hx
+    constructor
+    · intro i
+      have hs : Supported T (rowGap R i) := addSupport (ha i) (hc i)
+      exact (band_test l h hT hs 0).2 (fun y hy => (test y hy).1 i) x hx
+    · exact (band_test l h hT hv P).2 (fun y hy => (test y hy).2) x hx
+
+def reps (p q d : ℤ) : Finset ℤ :=
+  Finset.Icc p (min q (p+d-1)) ∪ Finset.Icc (max p (q-d+1)) q
+
+theorem mem_reps (p q d x : ℤ) : x ∈ reps p q d ↔ Band p q d x := by
+  simp only [reps, Finset.mem_union, Finset.mem_Icc, Band, le_min_iff, max_le_iff]
+  omega
+
+theorem reps_card (p q d : ℤ) (hd : 0 < d) :
+    (reps p q d).card = min (q+1-p).toNat (2*d).toNat := by
+  by_cases h : q + 1 - p ≤ 2*d
+  · have he : reps p q d = Finset.Icc p q := by
+      ext x
+      rw [mem_reps, Finset.mem_Icc]
+      unfold Band
+      omega
+    rw [he, Int.card_Icc]
+    omega
+  · have he : reps p q d = Finset.Icc p (p+d-1) ∪ Finset.Icc (q-d+1) q := by
+      unfold reps
+      rw [min_eq_right (by omega), max_eq_right (by omega)]
+    have hs : Disjoint (Finset.Icc p (p+d-1)) (Finset.Icc (q-d+1) q) := by
+      refine Finset.disjoint_left.mpr ?_
+      intro x hx hy
+      rw [Finset.mem_Icc] at hx hy
+      omega
+    rw [he, Finset.card_union_of_disjoint hs, Int.card_Icc, Int.card_Icc]
+    omega
+
+variable [DecidableEq ι]
+
+def candidates (l h T : ι → ℤ) : Finset (ι → ℤ) :=
+  Fintype.piFinset (fun j => reps (l j) (h j) (T j))
+
+theorem mem_candidates (l h T x : ι → ℤ) :
+    x ∈ candidates l h T ↔ Candidate l h T x := by
+  simp only [candidates, Fintype.mem_piFinset, mem_reps, Candidate]
+
+theorem candidates_card (l h T : ι → ℤ) (hT : ∀ j, 0 < T j) :
+    (candidates l h T).card = ∏ j, min (h j+1-l j).toNat (2*T j).toNat := by
+  unfold candidates
+  rw [Fintype.card_piFinset]
+  exact Finset.prod_congr rfl fun j _ => reps_card _ _ _ (hT j)
+
+theorem total_candidates_card {σ : Type*} (s : Finset σ) (l h D : σ → ι → ℤ)
+    (hp : ∀ u, ∀ j, 0 < D u j)
+    (sep : ∀ u ∈ s, ∀ v ∈ s, u ≠ v → ∀ x, Inside (l u) (h u) x → ¬Inside (l v) (h v) x) :
+    (s.biUnion fun u => candidates (l u) (h u) (D u)).card =
+    ∑ u ∈ s, ∏ j, min (h u j+1-l u j).toNat (2*D u j).toNat := by
+  classical
+  have hs : s.toSet.PairwiseDisjoint (fun u => candidates (l u) (h u) (D u)) := by
+    intro u hu v hv huv
+    refine Finset.disjoint_left.mpr ?_
+    intro x hx hy
+    have ax := (mem_candidates (l u) (h u) (D u) x).1 hx
+    have ay := (mem_candidates (l v) (h v) (D v) x).1 hy
+    exact sep u hu v hv huv x (fun j => ⟨(ax j).1, (ax j).2.1⟩)
+      (fun j => ⟨(ay j).1, (ay j).2.1⟩)
+  rw [Finset.card_biUnion hs]
+  exact Finset.sum_congr rfl fun u _ => candidates_card _ _ _ (hp u)
+
+end EDAB.Vertices
+
+#print axioms EDAB.Vertices.round_translate
+#print axioms EDAB.Vertices.constSupport
+#print axioms EDAB.Vertices.addSupport
+#print axioms EDAB.Vertices.maxSupport
+#print axioms EDAB.Vertices.mulSupport
+#print axioms EDAB.Vertices.sumSupport
+#print axioms EDAB.Vertices.ceilSupport
+#print axioms EDAB.Vertices.negFloorSupport
+#print axioms EDAB.Vertices.move_to_band
+#print axioms EDAB.Vertices.band_test
+#print axioms EDAB.Vertices.exact_admission
+#print axioms EDAB.Vertices.mem_reps
+#print axioms EDAB.Vertices.reps_card
+#print axioms EDAB.Vertices.mem_candidates
+#print axioms EDAB.Vertices.candidates_card
+#print axioms EDAB.Vertices.total_candidates_card
