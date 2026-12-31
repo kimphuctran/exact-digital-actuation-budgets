@@ -272,14 +272,14 @@ On every box with finite grid demand,
 \begin{equation}\label{gap}
  0\le v_\Delta-v_{\mathbb{R}}<\sum_i\gamma_i\Delta_i.
 \end{equation}
-The same bound holds for $P^*_{\alpha,\Delta}-P^*_{\alpha,\mathbb{R}}$ when $P^*_{\alpha,\Delta}$ is finite. If every $J_i$ on every box has positive length, all sufficiently fine grids have finite demand and $P^*_{\alpha,\Delta}\toP^*_{\alpha,\mathbb{R}}$ as $\max_i\Delta_i\to0$.
+The same bound holds for $P^*_{\alpha,\Delta}-P^*_{\alpha,\mathbb{R}}$ when $P^*_{\alpha,\Delta}$ is finite. If every $J_i$ on every box has positive length, all sufficiently fine grids have finite demand and $P^*_{\alpha,\Delta}\to P^*_{\alpha,\mathbb{R}}$ as $\max_i\Delta_i\to0$.
 \end{proposition}
 \begin{proof}
 Zero, when available, incurs no loss. On a positive interval, round the lower endpoint up to the nearest grid value. On a negative interval, round the upper endpoint down. A grid point exists by hypothesis, so the rounded point remains in the interval. Each magnitude grows by less than one step. Summing proves \eqref{gap}. Apply the upper bound at a maximizer of the digital demand and use inclusion for the lower bound. On a finite family the minimum of the positive lengths is positive. Each closed interval of length at least its grid step contains a grid point. The uniform bound now yields convergence.
 \end{proof}
 
 \begin{proposition}[Refinement]\label{p:nest}
-If $\Delta_i/\Delta'_i$ is a positive integer in every channel and the observation family is unchanged, then $P^*_{\alpha,\Delta'}\leP^*_{\alpha,\Delta}$, including infinite thresholds.
+If $\Delta_i/\Delta'_i$ is a positive integer in every channel and the observation family is unchanged, then $P^*_{\alpha,\Delta'}\le P^*_{\alpha,\Delta}$, including infinite thresholds.
 \end{proposition}
 \begin{proof}
 Each old command is available at the new resolution with unchanged magnitude and cost. Apply this inclusion first to each minimum in \eqref{uniform}, then to their common maximum over observations.
