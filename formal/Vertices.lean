@@ -257,6 +257,82 @@ theorem rational_admission (F G : κ → ι → ℚ) (l h : ι → ℤ) (P : ℝ
     choose k hk using fun j => clear_slope (G i j) _ (period_clears F G i j).2
     exact ⟨k, fun j => by rw [hg i j]; exact hk j⟩
 
+/-- Integer ticks before coercion, for the existential version of the test. -/
+def tickLo (i : κ) (x : ι → ℤ) : ℤ :=
+  max (-(R.cap i : ℤ)) ⌈affine (R.lo i) (R.F i) x⌉
+
+def tickHi (i : κ) (x : ι → ℤ) : ℤ :=
+  min (R.cap i : ℤ) ⌊affine (R.hi i) (R.G i) x⌋
+
+def feasible (P : ℝ) (x : ι → ℤ) : Prop :=
+  ∃ m : κ → ℤ, (∀ i, tickLo R i x ≤ m i ∧ m i ≤ tickHi R i x) ∧
+    (∑ i, R.weight i * (↑|m i| : ℝ)) ≤ P
+
+theorem lower_cast (i : κ) (x : ι → ℤ) :
+    lower R i x = (tickLo R i x : ℝ) := by
+  unfold lower tickLo
+  rw [Int.cast_max, Int.cast_neg, Int.cast_natCast]
+
+theorem upper_cast (i : κ) (x : ι → ℤ) :
+    negUpper R i x = - (tickHi R i x : ℝ) := by
+  unfold negUpper tickHi
+  rw [Int.cast_min, Int.cast_natCast]
+  rcases le_total (R.cap i : ℝ) (⌊affine (R.hi i) (R.G i) x⌋ : ℝ) with h | h
+  · rw [min_eq_left h, max_eq_left (neg_le_neg h)]
+  · rw [min_eq_right h, max_eq_right (neg_le_neg h)]
+
+theorem passes_iff (P : ℝ) (x : ι → ℤ) (hw : ∀ i, 0 ≤ R.weight i) :
+    passes R P x ↔ feasible R P x := by
+  have rg : ∀ i, rowGap R i x ≤ 0 ↔ tickLo R i x ≤ tickHi R i x := by
+    intro i
+    rw [rowGap, lower_cast, upper_cast, ← sub_eq_add_neg, sub_nonpos, Int.cast_le]
+  have mag (i : κ) :
+      max 0 (max (lower R i x) (negUpper R i x)) =
+      ((max 0 (max (tickLo R i x) (-(tickHi R i x))) : ℤ) : ℝ) := by
+    rw [lower_cast, upper_cast]
+    rw [Int.cast_max, Int.cast_max, Int.cast_zero, Int.cast_neg]
+  constructor
+  · rintro ⟨hg, hc⟩
+    let m : κ → ℤ := fun i => max (tickLo R i x) (min 0 (tickHi R i x))
+    refine ⟨m, ?_, le_trans ?_ hc⟩
+    · intro i
+      have hh := (rg i).1 (hg i)
+      dsimp [m]
+      omega
+    · unfold cost
+      refine Finset.sum_le_sum ?_
+      intro i _
+      rw [mag i]
+      apply mul_le_mul_of_nonneg_left _ (hw i)
+      rw [Int.cast_le]
+      have hh := (rg i).1 (hg i)
+      dsimp [m]
+      rw [abs_eq_max_neg]
+      omega
+  · rintro ⟨m, hm, hc⟩
+    refine ⟨fun i => (rg i).2 ((hm i).1.trans (hm i).2), le_trans ?_ hc⟩
+    unfold cost
+    refine Finset.sum_le_sum ?_
+    intro i _
+    rw [mag i]
+    apply mul_le_mul_of_nonneg_left _ (hw i)
+    rw [Int.cast_le, abs_eq_max_neg]
+    have hh := hm i
+    omega
+
+theorem controller_iff (F G : κ → ι → ℚ) (l h : ι → ℤ) (P : ℝ)
+    (hw : ∀ i, 0 ≤ R.weight i)
+    (hf : ∀ i j, R.F i j = (F i j : ℝ))
+    (hg : ∀ i j, R.G i j = (G i j : ℝ)) :
+    (∀ x, Inside l h x → feasible R P x) ↔
+      (∀ x, Candidate l h (fun j => (period F G j : ℤ)) x → passes R P x) := by
+  have ha := rational_admission R F G l h P hw hf hg
+  constructor
+  · intro hm
+    exact ha.1 (fun x hx => (passes_iff R P x hw).2 (hm x hx))
+  · intro ht x hx
+    exact (passes_iff R P x hw).1 (ha.2 ht x hx)
+
 def reps (p q d : ℤ) : Finset ℤ :=
   Finset.Icc p (min q (p+d-1)) ∪ Finset.Icc (max p (q-d+1)) q
 
@@ -334,6 +410,10 @@ end EDAB.Vertices
 #print axioms EDAB.Vertices.clear_slope
 #print axioms EDAB.Vertices.period_clears
 #print axioms EDAB.Vertices.rational_admission
+#print axioms EDAB.Vertices.lower_cast
+#print axioms EDAB.Vertices.upper_cast
+#print axioms EDAB.Vertices.passes_iff
+#print axioms EDAB.Vertices.controller_iff
 #print axioms EDAB.Vertices.mem_reps
 #print axioms EDAB.Vertices.reps_card
 #print axioms EDAB.Vertices.mem_candidates

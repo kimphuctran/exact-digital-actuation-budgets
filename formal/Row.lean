@@ -303,6 +303,38 @@ theorem unique_minimum {a c m : ι → ℤ} {w : ι → ℝ}
   · refine ⟨i,Finset.mem_univ _,?_⟩
     exact mul_lt_mul_of_pos_left (by exact_mod_cast hi) (hw i)
 
+theorem robust_ticks (A L H : ι → ℝ) {a r l h W b η d U : ℝ} (m : ℤ)
+    (lh : l ≤ h) (hLH : ∀ j, L j ≤ H j) (hr : 0 ≤ r) (hW : 0 ≤ W)
+    (hb : 0 < b) (hd : 0 < d) :
+    let lo := (peak a r (pick a r l h) - loSum A L H - η + W) / b
+    let hi := (-peak (-a) r (pick (-a) r l h) - hiSum A L H + η - W) / b
+    ((∀ x ∈ Set.Icc l h, ∀ X, inBox L H X → ∀ w : ℝ, |w| ≤ W →
+      |a*x + dotRow A X + b*(d*m) + w| ≤ r*|x| + η) ∧ |d*m| ≤ U) ↔
+    (max (-⌊U / d⌋) ⌈lo / d⌉ ≤ m ∧ m ≤ min ⌊U / d⌋ ⌊hi / d⌋) := by
+  dsimp only
+  rw [robust_row A L H lh hLH hr hW hb, and_assoc, tick_iff hd m]
+
+/-- Joint feasibility after conversion to integer rows. At any positive weights
+the resource cap is met precisely when the nearest vector meets it. -/
+theorem integer_admission {a c : ι → ℤ} {w : ι → ℝ} (P : ℝ)
+    (hw : ∀ i, 0 < w i) :
+    (∃ m : ι → ℤ, (∀ i, a i ≤ m i ∧ m i ≤ c i) ∧
+       (∑ i, w i * (↑|m i| : ℝ)) ≤ P) ↔
+    (∀ i, a i ≤ c i) ∧
+       (∑ i, w i * (↑(max 0 (max (a i) (-c i))) : ℝ)) ≤ P := by
+  constructor
+  · rintro ⟨m,hm,hbudget⟩
+    have hac := fun i => (hm i).1.trans (hm i).2
+    refine ⟨hac,?_⟩
+    have val := (minimum_cost a c m w hw hm).trans hbudget
+    have ve := fun i => (nearest_tick (hac i)).2.2.1
+    simpa only [ve] using val
+  · rintro ⟨hac,hbudget⟩
+    refine ⟨fun i => nearest (a i) (c i), fun i => ?_, ?_⟩
+    · exact ⟨(nearest_tick (hac i)).1,(nearest_tick (hac i)).2.1⟩
+    · have ve := fun i => (nearest_tick (hac i)).2.2.1
+      simpa only [ve] using hbudget
+
 end
 end EDAB.Row
 
@@ -323,3 +355,5 @@ end EDAB.Row
 #print axioms EDAB.Row.feedback_limsup
 #print axioms EDAB.Row.coverage_box
 #print axioms EDAB.Row.unique_minimum
+#print axioms EDAB.Row.robust_ticks
+#print axioms EDAB.Row.integer_admission

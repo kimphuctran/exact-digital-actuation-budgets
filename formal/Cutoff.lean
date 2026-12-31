@@ -445,6 +445,12 @@ theorem theorem9_from_denominators {g : ι → ℕ}
   rintro ⟨k, f⟩
   exact suff (necessary hw f)
 
+theorem real_abs_integer (z : ℤ) : |(z : ℝ)| = (z.natAbs : ℝ) := by
+  rw [Nat.cast_natAbs]
+  rcases le_total 0 z with h | h
+  · rw [abs_of_nonneg h, abs_of_nonneg (show (0:ℝ) ≤ z by exact_mod_cast h)]
+  · rw [abs_of_nonpos h, abs_of_nonpos (show (z:ℝ) ≤ 0 by exact_mod_cast h), Int.cast_neg]
+
 theorem signed_grid (x : ℝ) (N : ℕ) :
     Grid N |x| ↔ ∃ z : ℤ, x * 2^N = (z : ℝ) := by
   constructor
@@ -459,7 +465,89 @@ theorem signed_grid (x : ℝ) (N : ℕ) :
   · rintro ⟨z, hz⟩
     refine ⟨z.natAbs, ?_⟩
     rw [← abs_of_nonneg (show (0:ℝ) ≤ 2^N by positivity), ← abs_mul, hz]
-    simp
+    exact real_abs_integer z
+
+/- Relating the transformed criteria to signed real commands. -/
+theorem near_far_eq_iff {l r : ℝ} (h : l ≤ r) :
+    near l r = far l r ↔ l = r := by
+  unfold near far
+  rw [if_pos h]
+  simp only [max_def]
+  split_ifs <;> constructor <;> intro he <;> linarith
+
+theorem near_far_lt_iff (l r : ℝ) :
+    near l r < far l r ↔ l < r := by
+  unfold near far
+  simp only [max_def]
+  split_ifs <;> constructor <;> intro he <;> linarith
+
+theorem near_abs {l r : ℝ} (h : l ≤ r) :
+    near l r = |max l (min 0 r)| := by
+  unfold near
+  simp only [abs_eq_max_neg, min_def, max_def]
+  split_ifs <;> linarith
+
+theorem magnitude_nonneg (l r : ℝ) : 0 ≤ near l r := le_max_left _ _
+
+theorem signed_step {δ : ℝ} (hd : 0 < δ) (x : ℝ) :
+    OnStep δ |x| ↔ ∃ m : ℤ, x = m * δ := by
+  constructor
+  · rintro ⟨m, hm⟩
+    rcases le_total 0 x with h | h
+    · rw [abs_of_nonneg h] at hm
+      exact ⟨m, by simpa using hm⟩
+    · rw [abs_of_nonpos h] at hm
+      refine ⟨-(m : ℤ), ?_⟩
+      push_cast
+      linarith
+  · rintro ⟨z, rfl⟩
+    refine ⟨z.natAbs, ?_⟩
+    rw [abs_mul, abs_of_pos hd, real_abs_integer]
+
+def FitsVia (l r : B → ι → ℝ) (w : ι → ℝ) (P : ℝ) (G : ι → ℝ → Prop) : Prop :=
+  ∀ t, ∃ u : ι → ℝ, (∀ i, l t i ≤ u i ∧ u i ≤ r t i ∧ G i (u i)) ∧
+    cost w (fun i => |u i|) ≤ P
+
+omit [Nonempty ι] in
+theorem map_signed (l r : B → ι → ℝ) (w : ι → ℝ) (P : ℝ)
+    (F G : ι → ℝ → Prop) (equiv : ∀ i x, F i |x| ↔ G i x) :
+    (∀ t, ∃ y : ι → ℝ, (∀ i, near (l t i) (r t i) ≤ y i ∧
+      y i ≤ far (l t i) (r t i) ∧ F i (y i)) ∧ cost w y ≤ P) ↔
+      FitsVia l r w P G := by
+  constructor
+  · intro h t
+    obtain ⟨y, hy, hc⟩ := h t
+    have choices : ∀ i, ∃ u : ℝ, l t i ≤ u ∧ u ≤ r t i ∧ |u| = y i :=
+      fun i => (magnitude_iff _ _ _).mp ⟨(hy i).1, (hy i).2.1⟩
+    choose u hu using choices
+    refine ⟨u, ?_, ?_⟩
+    · intro i
+      refine ⟨(hu i).1, (hu i).2.1, (equiv i (u i)).mp ?_⟩
+      rw [(hu i).2.2]
+      exact (hy i).2.2
+    · have eq : (fun i => |u i|) = y := funext (fun i => (hu i).2.2)
+      rw [eq]
+      exact hc
+  · intro h t
+    obtain ⟨u, hu, hc⟩ := h t
+    refine ⟨fun i => |u i|, ?_, hc⟩
+    intro i
+    have hh := (magnitude_iff (l t i) (r t i) |u i|).mpr ⟨u i, (hu i).1, (hu i).2.1, rfl⟩
+    exact ⟨hh.1, hh.2, (equiv i _).mpr (hu i).2.2⟩
+
+omit [Nonempty ι] in
+theorem signed_fits (l r : B → ι → ℝ) (w : ι → ℝ) (P : ℝ) (k : ι → ℕ) :
+    Fits (fun t i => near (l t i) (r t i)) (fun t i => far (l t i) (r t i)) w P k ↔
+      FitsVia l r w P (fun i x => ∃ z : ℤ, x * 2^(k i) = (z : ℝ)) :=
+  map_signed l r w P (fun i => Grid (k i)) (fun i x => ∃ z : ℤ, x * 2^(k i) = (z : ℝ))
+    (fun i x => signed_grid x (k i))
+
+omit [Nonempty ι] in
+theorem signed_atSteps (l r : B → ι → ℝ) (w : ι → ℝ) (P : ℝ) (hd : ∀ i, 0 < d i) :
+    AtSteps (fun t i => near (l t i) (r t i)) (fun t i => far (l t i) (r t i)) w d P ↔
+      FitsVia l r w P (fun i x => ∃ z : ℤ, x = (z : ℝ) * d i) :=
+  map_signed l r w P (fun i => OnStep (d i)) (fun i x => ∃ z : ℤ, x = (z : ℝ) * d i)
+    (fun i x => signed_step (hd i) x)
 
 end
 end EDAB.Cutoff
@@ -488,4 +576,13 @@ end EDAB.Cutoff
 #print axioms EDAB.Cutoff.clear_cost
 #print axioms EDAB.Cutoff.finite_cutoff
 #print axioms EDAB.Cutoff.theorem9_from_denominators
+#print axioms EDAB.Cutoff.real_abs_integer
 #print axioms EDAB.Cutoff.signed_grid
+#print axioms EDAB.Cutoff.near_far_eq_iff
+#print axioms EDAB.Cutoff.near_far_lt_iff
+#print axioms EDAB.Cutoff.near_abs
+#print axioms EDAB.Cutoff.magnitude_nonneg
+#print axioms EDAB.Cutoff.signed_step
+#print axioms EDAB.Cutoff.map_signed
+#print axioms EDAB.Cutoff.signed_fits
+#print axioms EDAB.Cutoff.signed_atSteps
