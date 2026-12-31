@@ -62,10 +62,12 @@ theorem maxSupport (hf : Supported T f) (hg : Supported T g) :
   rcases le_total (f x) (g x) with h | h
   · obtain ⟨a, ha⟩ := hg x
     refine ⟨a, fun t => ?_⟩
+    change max (f x) (g x) + dot a t ≤ max (f (shift x T t)) (g (shift x T t))
     rw [max_eq_right h]
     exact (ha t).trans (le_max_right _ _)
   · obtain ⟨a, ha⟩ := hf x
     refine ⟨a, fun t => ?_⟩
+    change max (f x) (g x) + dot a t ≤ max (f (shift x T t)) (g (shift x T t))
     rw [max_eq_left h]
     exact (ha t).trans (le_max_left _ _)
 
@@ -93,6 +95,7 @@ theorem ceilSupport (b : ℝ) (a : ι → ℝ) (k : ι → ℤ)
     Supported T (fun x => (⌈affine b a x⌉ : ℝ)) := by
   intro x
   refine ⟨fun j => (k j : ℝ), fun t => ?_⟩
+  change (⌈affine b a x⌉ : ℝ) + dot (fun j => (k j : ℝ)) t ≤ (⌈affine b a (shift x T t)⌉ : ℝ)
   rw [(round_translate b a x T t k hk).1]
   simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, dot, le_refl]
 
@@ -101,6 +104,7 @@ theorem negFloorSupport (b : ℝ) (a : ι → ℝ) (k : ι → ℤ)
     Supported T (fun x => -(⌊affine b a x⌋ : ℝ)) := by
   intro x
   refine ⟨fun j => -(k j : ℝ), fun t => ?_⟩
+  change -(⌊affine b a x⌋ : ℝ) + dot (fun j => -(k j : ℝ)) t ≤ -(⌊affine b a (shift x T t)⌋ : ℝ)
   rw [(round_translate b a x T t k hk).2]
   simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, dot, neg_mul, Finset.sum_neg_distrib]
   exact le_of_eq (by ring)
@@ -116,7 +120,7 @@ theorem move_to_band {p q d x : ℤ} (h : p ≤ x ∧ x ≤ q) (hd : 0 < d) (a :
     ∃ t : ℤ, Band p q d (x + d * t) ∧ 0 ≤ a * (t : ℝ) := by
   rcases le_total 0 a with ha | ha
   · have hn := Int.ediv_nonneg (sub_nonneg.mpr h.2) hd.le
-    have hm := Int.emod_add_mul_ediv (q - x) d
+    have hm := Int.emod_add_ediv (q - x) d
     have h₁ := Int.emod_nonneg (q - x) hd.ne'
     have h₂ := Int.emod_lt_of_pos (q - x) hd
     have h₃ := mul_nonneg hd.le hn
@@ -124,7 +128,7 @@ theorem move_to_band {p q d x : ℤ} (h : p ≤ x ∧ x ≤ q) (hd : 0 < d) (a :
     unfold Band
     omega
   · have hn := Int.ediv_nonneg (sub_nonneg.mpr h.1) hd.le
-    have hm := Int.emod_add_mul_ediv (x - p) d
+    have hm := Int.emod_add_ediv (x - p) d
     have h₁ := Int.emod_nonneg (x - p) hd.ne'
     have h₂ := Int.emod_lt_of_pos (x - p) hd
     have h₃ := mul_nonneg hd.le hn
@@ -207,6 +211,52 @@ theorem exact_admission (l h : ι → ℤ) (P : ℝ) (hT : ∀ j, 0 < T j)
       exact (band_test l h hT hs 0).2 (fun y hy => (test y hy).1 i) x hx
     · exact (band_test l h hT hv P).2 (fun y hy => (test y hy).2) x hx
 
+/-- Equation (11) in the manuscript. -/
+def period (F G : κ → ι → ℚ) (j : ι) : ℕ :=
+  Finset.univ.lcm fun i => Nat.lcm (F i j).den (G i j).den
+
+theorem period_pos (F G : κ → ι → ℚ) (j : ι) : 0 < period F G j := by
+  by_contra hp
+  have hh : period F G j = 0 := Nat.eq_zero_of_not_pos hp
+  unfold period at hh
+  obtain ⟨i, _, he⟩ := Finset.lcm_eq_zero_iff.mp hh
+  exact (Nat.lcm_pos (Nat.pos_of_ne_zero (F i j).den_ne_zero)
+    (Nat.pos_of_ne_zero (G i j).den_ne_zero)).ne' he
+
+theorem clear_slope (r : ℚ) (d : ℕ) (hd : r.den ∣ d) :
+    ∃ k : ℤ, (r : ℝ) * ((d : ℤ) : ℝ) = (k : ℝ) := by
+  obtain ⟨m, rfl⟩ := hd
+  refine ⟨r.num * (m : ℤ), ?_⟩
+  have hp : (r.den : ℝ) ≠ 0 := by exact_mod_cast r.den_ne_zero
+  rw [Rat.cast_def]
+  push_cast
+  rw [← mul_assoc, div_mul_cancel₀ _ hp]
+
+theorem period_clears (F G : κ → ι → ℚ) (i : κ) (j : ι) :
+    (F i j).den ∣ period F G j ∧ (G i j).den ∣ period F G j := by
+  have h : Nat.lcm (F i j).den (G i j).den ∣ period F G j :=
+    Finset.dvd_lcm (s := Finset.univ) (f := fun u => Nat.lcm (F u j).den (G u j).den)
+      (Finset.mem_univ i)
+  exact ⟨(Nat.dvd_lcm_left _ _).trans h, (Nat.dvd_lcm_right _ _).trans h⟩
+
+/-- Exact admission with the actual LCM periods of rational-affine rows. -/
+theorem rational_admission (F G : κ → ι → ℚ) (l h : ι → ℤ) (P : ℝ)
+    (hw : ∀ i, 0 ≤ R.weight i)
+    (hf : ∀ i j, R.F i j = (F i j : ℝ))
+    (hg : ∀ i j, R.G i j = (G i j : ℝ)) :
+    (∀ x, Inside l h x → passes R P x) ↔
+      (∀ x, Candidate l h (fun j => (period F G j : ℤ)) x → passes R P x) := by
+  have hp : ∀ j, (0 : ℤ) < (period F G j : ℤ) := by
+    intro j
+    exact_mod_cast period_pos F G j
+  refine exact_admission R l h P hp hw ?_ ?_
+  · intro i
+    choose k hk using fun j => clear_slope (F i j) _ (period_clears F G i j).1
+    exact ⟨k, fun j => by rw [hf i j]; exact hk j⟩
+  · intro i
+    choose k hk using fun j => clear_slope (G i j) _ (period_clears F G i j).2
+    exact ⟨k, fun j => by rw [hg i j]; exact hk j⟩
+
 def reps (p q d : ℤ) : Finset ℤ :=
   Finset.Icc p (min q (p+d-1)) ∪ Finset.Icc (max p (q-d+1)) q
 
@@ -280,6 +330,10 @@ end EDAB.Vertices
 #print axioms EDAB.Vertices.move_to_band
 #print axioms EDAB.Vertices.band_test
 #print axioms EDAB.Vertices.exact_admission
+#print axioms EDAB.Vertices.period_pos
+#print axioms EDAB.Vertices.clear_slope
+#print axioms EDAB.Vertices.period_clears
+#print axioms EDAB.Vertices.rational_admission
 #print axioms EDAB.Vertices.mem_reps
 #print axioms EDAB.Vertices.reps_card
 #print axioms EDAB.Vertices.mem_candidates

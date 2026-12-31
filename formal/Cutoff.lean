@@ -47,6 +47,7 @@ theorem grid_nested {j k : ℕ} {x : ℝ} (h : j ≤ k) (hx : Grid j x) :
   refine ⟨m * 2^d, ?_⟩
   rw [pow_add, ← mul_assoc, hm]
   push_cast
+  rfl
 
 theorem scaled_gap {D : ℕ} {x y : ℝ} (hx : Scaled D x)
     (hy : Scaled D y) (hd : 0 < D) (h : x < y) :
@@ -177,6 +178,7 @@ structure Endpoints (a b : B → ι → ℝ) (D : ι → ℕ) : Prop where
 
 variable {D : ι → ℕ} {H K : ℕ}
 
+omit [Fintype ι] in
 theorem can_round (ed : Endpoints a b D) (big : ∀ i, D i ≤ 2^K)
     (ab : ∀ t i, a t i ≤ b t i)
     (single : ∀ t i, a t i = b t i → Dyadic (a t i))
@@ -240,6 +242,7 @@ theorem theorem9 (ed : Endpoints a b D) (hw : ∀ i, 0 < w i)
   rintro ⟨k, f⟩
   exact suff (necessary hw f)
 
+omit [Nonempty ι] in
 theorem no_dyadic_singleton (hw : ∀ i, 0 < w i) {t : B} {i : ι}
     (eq : a t i = b t i) (bad : ¬ Dyadic (a t i)) :
     ¬ ∃ p k, Fits a b w p k := by
@@ -295,6 +298,169 @@ theorem corollary13 (ed : Endpoints a b D) (hw : ∀ i, 0 < w i)
   · intro tight
     exact ⟨_, sufficient ed hw big hp sp sc budgetBound ⟨realOK, single, tight⟩⟩
 
+/- General, not necessarily binary, command spacing (Propositions 7 and 8). -/
+def OnStep (δ y : ℝ) : Prop := ∃ m : ℕ, y = m * δ
+
+def stepUp (δ x : ℝ) : ℝ := (⌈x / δ⌉₊ : ℝ) * δ
+
+theorem stepUp_spec {x δ : ℝ} (hx : 0 ≤ x) (hδ : 0 < δ) :
+    x ≤ stepUp δ x ∧ stepUp δ x < x + δ ∧ OnStep δ (stepUp δ x) ∧
+    ∀ z, x ≤ z → OnStep δ z → stepUp δ x ≤ z := by
+  refine ⟨(div_le_iff₀ hδ).mp (Nat.le_ceil (x / δ)), ?_, ⟨⌈x / δ⌉₊, rfl⟩, ?_⟩
+  · have hh := mul_lt_mul_of_pos_right (Nat.ceil_lt_add_one (div_nonneg hx hδ.le)) hδ
+    rw [add_mul, div_mul_cancel₀ _ hδ.ne', one_mul] at hh
+    exact hh
+  · rintro z hz ⟨m, rfl⟩
+    exact mul_le_mul_of_nonneg_right
+      (Nat.cast_le.mpr (Nat.ceil_le.mpr ((div_le_iff₀ hδ).mpr hz))) hδ.le
+
+def AtSteps (a b : B → ι → ℝ) (w d : ι → ℝ) (P : ℝ) : Prop :=
+  ∀ t, ∃ y : ι → ℝ, (∀ i, a t i ≤ y i ∧ y i ≤ b t i ∧ OnStep (d i) (y i)) ∧
+    cost w y ≤ P
+
+variable {d e : ι → ℝ}
+
+omit [Nonempty ι] in
+theorem prop8 (h : ∀ i, ∃ m : ℕ, d i = m * e i) (f : AtSteps a b w d P) :
+    AtSteps a b w e P := by
+  intro t
+  obtain ⟨x, hx, hc⟩ := f t
+  refine ⟨x, ?_, hc⟩
+  intro i
+  obtain ⟨m, hm⟩ := h i
+  obtain ⟨n, hn⟩ := (hx i).2.2
+  refine ⟨(hx i).1, (hx i).2.1, n*m, ?_⟩
+  rw [hn, hm, Nat.cast_mul, mul_assoc]
+
+theorem prop7 [Fintype B] [Nonempty B]
+    (hw : ∀ i, 0 < w i) (hd : ∀ i, 0 < d i) (ha : ∀ t i, 0 ≤ a t i)
+    (existsTick : ∀ t i, ∃ z, a t i ≤ z ∧ z ≤ b t i ∧ OnStep (d i) z)
+    (hP : IsGreatest (Set.range (fun t => cost w (a t))) P) :
+    ∃ Q : ℝ, IsLeast {q | AtSteps a b w d q} Q ∧
+      0 ≤ Q - P ∧ Q - P < cost w d := by
+  let y (t : B) (i : ι) := stepUp (d i) (a t i)
+  have ys := fun t i => stepUp_spec (ha t i) (hd i)
+  obtain ⟨u, _, hu⟩ := Finset.exists_max_image (Finset.univ : Finset B)
+    (fun t => cost w (y t)) Finset.univ_nonempty
+  have top : ∀ t, cost w (y t) ≤ cost w (y u) := fun t => hu t (Finset.mem_univ _)
+  have err : ∀ t, 0 ≤ cost w (y t) - cost w (a t) ∧
+      cost w (y t) - cost w (a t) < cost w d :=
+    fun t => prop7_rounding hw fun i => ⟨(ys t i).1, (ys t i).2.1⟩
+  refine ⟨cost w (y u), ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro t
+    refine ⟨y t, ?_, top t⟩
+    intro i
+    obtain ⟨z, hz, hb, hs⟩ := existsTick t i
+    exact ⟨(ys t i).1, ((ys t i).2.2.2 z hz hs).trans hb, (ys t i).2.2.1⟩
+  · intro q hq
+    change AtSteps a b w d q at hq
+    obtain ⟨z, hz, hc⟩ := hq u
+    exact (cost_mono hw (x := y u) (y := z)
+      (fun i => (ys u i).2.2.2 _ (hz i).1 (hz i).2.2)).trans hc
+  · obtain ⟨t, ht⟩ := hP.1
+    change cost w (a t) = P at ht
+    linarith [(err t).1, top t]
+  · have h : cost w (a u) ≤ P := hP.2 ⟨u, rfl⟩
+    linarith [(err u).2]
+
+theorem prop7_fine [Fintype B] [Nonempty B]
+    (hw : ∀ i, 0 < w i) (ha : ∀ t i, 0 ≤ a t i)
+    (width : ∀ t i, a t i < b t i)
+    (hP : IsGreatest (Set.range (fun t => cost w (a t))) P)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ d : ι → ℝ, (∀ i, 0 < d i ∧ d i < δ) →
+      ∃ Q : ℝ, IsLeast {q | AtSteps a b w d q} Q ∧ 0 ≤ Q - P ∧ Q - P < ε := by
+  let widthAt (p : B × ι) := b p.1 p.2 - a p.1 p.2
+  obtain ⟨p, _, hm⟩ := Finset.exists_min_image (Finset.univ : Finset (B × ι))
+    widthAt Finset.univ_nonempty
+  have hsum : 0 < ∑ i, w i :=
+    Finset.sum_pos (fun i _ => hw i) Finset.univ_nonempty
+  have pos : 0 < widthAt p := sub_pos.mpr (width p.1 p.2)
+  refine ⟨min (widthAt p) (ε / ∑ i, w i), lt_min pos (div_pos hε hsum), ?_⟩
+  intro d hd
+  have ticks : ∀ t i, ∃ z, a t i ≤ z ∧ z ≤ b t i ∧ OnStep (d i) z := by
+    intro t i
+    have small : d i < b t i - a t i :=
+      (((lt_min_iff.mp (hd i).2).1).trans_le (hm (t, i) (Finset.mem_univ _)))
+    have sr := stepUp_spec (ha t i) (hd i).1
+    exact ⟨_, sr.1, by linarith [sr.2.1], sr.2.2.1⟩
+  obtain ⟨Q, hQ, h0, hlt⟩ := prop7 hw (fun i => (hd i).1) ha ticks hP
+  refine ⟨Q, hQ, h0, hlt.trans ?_⟩
+  calc
+    cost w d < ∑ i, w i * (ε / ∑ j, w j) := by
+      unfold cost
+      apply Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
+      intro i _
+      exact mul_lt_mul_of_pos_left (lt_min_iff.mp (hd i).2).2 (hw i)
+    _ = ε := by rw [← Finset.sum_mul, mul_comm, div_mul_cancel₀ _ hsum.ne']
+
+/- A common multiple of the endpoint and weight products clears the cost. -/
+omit [Nonempty ι] in
+theorem clear_cost {x : ι → ℝ} {g : ι → ℕ} (hx : ∀ i, Scaled (D i) (x i))
+    (hw : ∀ i, Scaled (g i) (w i)) (dvd : ∀ i, D i * g i ∣ H) :
+    Scaled H (cost w x) := by
+  have term : ∀ i, ∃ m : ℕ, w i * x i * H = (m : ℝ) := by
+    intro i
+    obtain ⟨n, hn⟩ := hx i
+    obtain ⟨m, hm⟩ := hw i
+    obtain ⟨c, hc⟩ := dvd i
+    refine ⟨m * n * c, ?_⟩
+    rw [hc]
+    push_cast
+    rw [← hm, ← hn]
+    ring
+  choose m hm using term
+  refine ⟨∑ i, m i, ?_⟩
+  unfold cost
+  rw [Finset.sum_mul, Nat.cast_sum]
+  exact Finset.sum_congr rfl fun i _ => hm i
+
+omit [Nonempty ι] in
+theorem finite_cutoff (D : ι → ℕ) (H : ℕ) (w : ι → ℝ) :
+    ∃ K : ℕ, (∀ i, D i ≤ 2^K) ∧ (H : ℝ) * (∑ i, w i) ≤ 2^K := by
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt
+    (max (∑ i, (D i : ℝ)) ((H : ℝ) * ∑ i, w i)) (show (1:ℝ) < 2 by norm_num)
+  refine ⟨k, ?_, (le_max_right _ _).trans hk.le⟩
+  intro i
+  have ht : (D i : ℝ) ≤ ∑ j, (D j : ℝ) :=
+    Finset.single_le_sum (f := fun j => (D j : ℝ)) (fun _ _ => by positivity)
+      (Finset.mem_univ i)
+  have hh : (D i : ℝ) ≤ 2^k := ht.trans ((le_max_left _ _).trans hk.le)
+  exact_mod_cast hh
+
+theorem theorem9_from_denominators {g : ι → ℕ}
+    (ed : Endpoints a b D) (hw : ∀ i, 0 < w i)
+    (sw : ∀ i, Scaled (g i) (w i)) (dvd : ∀ i, D i * g i ∣ H)
+    (big : ∀ i, D i ≤ 2^K) (hp : 0 < H) (sp : Scaled H P)
+    (budgetBound : (H : ℝ) * (∑ i, w i) ≤ 2^K) :
+    ((∃ k, Fits a b w P k) ↔ Fits a b w P (fun _ => K)) ∧
+    (Fits a b w P (fun _ => K) ↔ Criteria a b w P) := by
+  have suff : Criteria a b w P → Fits a b w P (fun _ => K) := by
+    intro ok
+    have sc : ∀ t, Scaled H (cost w (a t)) := by
+      intro t
+      exact clear_cost (fun i => (ed.scaled t i ((ok.1 t).1 i)).1) sw dvd
+    exact sufficient ed hw big hp sp sc budgetBound ok
+  refine ⟨⟨?_, fun f => ⟨_, f⟩⟩, ⟨necessary hw, suff⟩⟩
+  rintro ⟨k, f⟩
+  exact suff (necessary hw f)
+
+theorem signed_grid (x : ℝ) (N : ℕ) :
+    Grid N |x| ↔ ∃ z : ℤ, x * 2^N = (z : ℝ) := by
+  constructor
+  · rintro ⟨m, hm⟩
+    rcases le_total 0 x with h | h
+    · rw [abs_of_nonneg h] at hm
+      exact ⟨m, by simpa using hm⟩
+    · rw [abs_of_nonpos h] at hm
+      refine ⟨-(m : ℤ), ?_⟩
+      push_cast
+      linarith
+  · rintro ⟨z, hz⟩
+    refine ⟨z.natAbs, ?_⟩
+    rw [← abs_of_nonneg (show (0:ℝ) ≤ 2^N by positivity), ← abs_mul, hz]
+    simp
+
 end
 end EDAB.Cutoff
 
@@ -315,3 +481,11 @@ end EDAB.Cutoff
 #print axioms EDAB.Cutoff.no_dyadic_singleton
 #print axioms EDAB.Cutoff.approximate
 #print axioms EDAB.Cutoff.corollary13
+#print axioms EDAB.Cutoff.stepUp_spec
+#print axioms EDAB.Cutoff.prop8
+#print axioms EDAB.Cutoff.prop7
+#print axioms EDAB.Cutoff.prop7_fine
+#print axioms EDAB.Cutoff.clear_cost
+#print axioms EDAB.Cutoff.finite_cutoff
+#print axioms EDAB.Cutoff.theorem9_from_denominators
+#print axioms EDAB.Cutoff.signed_grid
