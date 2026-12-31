@@ -1,0 +1,39 @@
+name: Reproduce the EDAB numerical study
+on:
+  push:
+    branches: [master, lean-verification]
+    paths:
+      - "edab/**"
+      - "tests/**"
+      - "reproduction/**"
+      - "examples/**"
+      - ".github/workflows/numerics.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check distributed inputs
+        run: sha256sum --quiet -c reproduction/SHA256SUMS
+      - name: Recompute and compare exact records
+        run: |
+          set -euo pipefail
+          python3 --version
+          sh reproduction/reproduce.sh --no-plot 2>&1 | tee /tmp/run.log
+          git diff --stat -- reproduction
+          sha256sum --quiet -c reproduction/SHA256SUMS
+          echo "All distributed records match after recomputation."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EDAB-computations
+          path: |
+            /tmp/run.log
+            reproduction/*.csv
+            reproduction/*.json
