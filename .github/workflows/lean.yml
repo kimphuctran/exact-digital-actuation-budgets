@@ -1,0 +1,54 @@
+name: Lean proof audit
+on:
+  push:
+    branches: [master, lean-verification]
+    paths:
+      - "formal/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: libs
+        with:
+          path: |
+            ~/.elan
+            formal/.lake/packages
+            formal/lake-manifest.json
+          key: edab-mathlib-4.19.0-v1
+      - name: Install pinned Lean and mathlib
+        if: steps.libs.outputs.cache-hit != 'true'
+        working-directory: formal
+        run: |
+          set -euxo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Check proofs and dependencies
+        working-directory: formal
+        run: |
+          set -eo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          bash check.sh 2>&1 | tee lean-report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EDAB-Lean
+          path: |
+            formal/*.lean
+            formal/lean-toolchain
+            formal/lakefile.toml
+            formal/lake-manifest.json
+            formal/check.sh
+            formal/lean-report.txt
+            formal/*.md
