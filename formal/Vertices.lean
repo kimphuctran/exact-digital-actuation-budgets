@@ -6,6 +6,7 @@ function only needs to be valid on x + T * t, i.e. inside the residue class.
 Its slope selects a boundary representative in every coordinate. This gives
 the discrete vertex theorem without extending the objective beyond a cell.
 -/
+noncomputable section
 namespace EDAB.Vertices
 open Finset
 variable {ι κ : Type*} [Fintype ι]

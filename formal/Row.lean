@@ -251,6 +251,58 @@ theorem envelope_limit {r η x₀ : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
   have hc : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
   simpa using ((h.mul_const |x₀|).add (((hc.sub h).const_mul η).div_const (1-r)))
 
+theorem feedback_limsup {x : ℕ → ℝ} {r η X : ℝ}
+    (hr : 0 ≤ r) (hr1 : r < 1) (res : η ≤ (1-r)*X)
+    (start : |x 0| ≤ X) (step : ∀ n : ℕ, |x (n+1)| ≤ r * |x n| + η) :
+    limsup (fun n => |x n|) atTop ≤ η / (1-r) := by
+  have b := fun t => geometric_feedback hr hr1 res start t (fun n _ => step n)
+  have hc : IsCoboundedUnder (· ≤ ·) atTop (fun n => |x n|) :=
+    IsCoboundedUnder.of_frequently_ge (a := 0)
+      (Eventually.of_forall (fun n => abs_nonneg (x n))).frequently
+  have hb : IsBoundedUnder (· ≤ ·) atTop (fun n => |x n|) :=
+    isBoundedUnder_of_eventually_le (a := X) (Eventually.of_forall (fun n => (b n).1))
+  refine (limsup_le_iff hc hb).mpr ?_
+  intro y hy
+  have ht := (envelope_limit (η := η) (x₀ := x 0) hr hr1).eventually (gt_mem_nhds hy)
+  exact ht.mono (fun n hn => lt_of_le_of_lt (b n).2 hn)
+
+theorem coverage_box {M d : ι → ℤ} (hM : ∀ i, 1 ≤ M i) :
+    (∀ x : ι → ℝ, (∀ i, -(M i : ℝ) ≤ x i ∧ x i ≤ M i) →
+      ∃ l h : ι → ℤ, ∀ i, -M i ≤ l i ∧ h i ≤ M i ∧
+        (l i : ℝ) ≤ x i ∧ x i ≤ h i ∧ h i - l i ≤ d i) ↔ ∀ i, 1 ≤ d i := by
+  constructor
+  · intro cover i
+    have pm : ∀ j, (1 : ℝ) ≤ M j := by
+      intro j
+      exact_mod_cast hM j
+    obtain ⟨l,h,H⟩ := cover (fun _ => 1/2)
+      (fun j => ⟨by linarith only [pm j],by linarith only [pm j]⟩)
+    obtain ⟨_,_,hl,hh,hk⟩ := H i
+    have t : (2 : ℝ)*l i ≤ 1 := by linarith only [hl]
+    have u : (1 : ℝ) ≤ 2*h i := by linarith only [hh]
+    have lt : 2*l i ≤ 1 := by exact_mod_cast t
+    have ht : 1 ≤ 2*h i := by exact_mod_cast u
+    omega
+  · intro hd x hx
+    choose l h H using fun i => (coverage_axis (hM i)).mpr (hd i) (x i) (hx i).1 (hx i).2
+    exact ⟨l,h,H⟩
+
+theorem unique_minimum {a c m : ι → ℤ} {w : ι → ℝ}
+    (hw : ∀ i, 0 < w i) (hm : ∀ i, a i ≤ m i ∧ m i ≤ c i)
+    (eq : (∑ i, w i * (↑|nearest (a i) (c i)| : ℝ)) = ∑ i, w i * (↑|m i| : ℝ)) :
+    ∀ i, m i = nearest (a i) (c i) := by
+  have g := fun i =>
+    (nearest_tick ((hm i).1.trans (hm i).2)).2.2.2 (m i) (hm i).1 (hm i).2
+  intro i
+  by_contra ne
+  have hi := lt_of_le_of_ne (g i).1 (fun e => ne ((g i).2 e))
+  refine ne_of_lt ?_ eq
+  apply Finset.sum_lt_sum
+  · intro j _
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast (g j).1) (hw j).le
+  · refine ⟨i,Finset.mem_univ _,?_⟩
+    exact mul_lt_mul_of_pos_left (by exact_mod_cast hi) (hw i)
+
 end
 end EDAB.Row
 
@@ -268,3 +320,6 @@ end EDAB.Row
 #print axioms EDAB.Row.coverage_axis
 #print axioms EDAB.Row.geometric_feedback
 #print axioms EDAB.Row.envelope_limit
+#print axioms EDAB.Row.feedback_limsup
+#print axioms EDAB.Row.coverage_box
+#print axioms EDAB.Row.unique_minimum
