@@ -12,15 +12,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\ZZ}{\mathbb Z}
-\newcommand{\NN}{\mathbb N}
-\newcommand{\QQ}{\mathbb Q}
-\newcommand{\den}{\operatorname{den}}
-\newcommand{\lcm}{\operatorname{lcm}}
-\newcommand{\Fam}{\mathcal F_\alpha}
-\newcommand{\Pd}{P^*_{\alpha,\Delta}}
-\newcommand{\Prl}{P^*_{\alpha,\RR}}
 \title{Exact digital actuation budgets and minimum command precision for robust control}
 \author{Kim Phuc Tran\,$^{\mathrm{a,b},*}$\\[5pt]
 \small $^{\mathrm a}$\,Univ. Lille, ENSAIT, ULR 2461 -- GEMTEX -- G\'enie et Mat\'eriaux Textiles, F-59000 Lille, France\\[2pt]
@@ -35,7 +26,7 @@
 \twocolumn[\begin{@twocolumnfalse}
 \maketitle
 \begin{abstract}
-A controller observes a box of possible states and must choose one command that enforces componentwise decay throughout the box. How much actuation capacity must the channels share, and how many fractional bits do they need? For disturbed linear systems with diagonal input gains, we compute the least uniform budget on a prescribed rational command grid. Within each sign cell of the observation endpoints, arithmetic progressions reduce the search to a finite set of extreme positions. For a fixed observation grid we then characterize when any finite binary precision suffices. Once the real constraints hold, failure can persist only if a singleton interval or a binding budget forces a non-dyadic command. Testing the corners of each sign cell and their immediate axial neighbours detects both obstructions. A bound on the denominators reduces the minimum-cost allocation of fractional bits to a finite search. In a coupled two-state example with 16 fractional bits per observation endpoint, the least common command precision is 18 fractional bits per channel. Exhaustive enumeration over all allowed observation widths agrees with the prescribed-grid calculation on 480 rational systems.
+A controller observes a box of possible states and must choose one command that enforces componentwise decay throughout the box. How much actuation capacity must the channels share, and how many fractional bits do they need? For disturbed linear systems with diagonal input gains, we compute the least uniform budget on a prescribed rational command grid. Within each sign cell of the observation endpoints, arithmetic progressions reduce the search to a finite set of extreme positions. For a fixed observation grid, we characterize when a finite binary precision exists. Once the real constraints hold, failure can persist only if a singleton interval or a binding budget forces a non-dyadic command. Testing the corners of each sign cell and their immediate axial neighbours detects both obstructions. A bound on the denominators reduces the minimum-cost allocation of fractional bits to a finite search. In a coupled two-state example with 16 fractional bits per observation endpoint, the least common command precision is 18 fractional bits per channel. Exhaustive enumeration over all allowed observation widths agrees with the prescribed-grid calculation on 480 rational systems.
 \end{abstract}
 \noindent\textbf{Keywords:} Quantized control, constrained control, interval observations, robust invariance, digital control, precision allocation.
 \vspace{7pt}
@@ -52,7 +43,7 @@ Explicit constrained control studies how an optimizer varies with a parameter \c
 
 We first show how the denominators of the row slopes determine which observations to test at a prescribed command resolution (Theorem~\ref{t:main}). We then let the resolution vary while holding the observation family fixed. Theorem~\ref{t:cut} gives a finite upper bound on the common precision needed for feasibility. Theorem~\ref{t:face} decides existence using at most $(n+1)6^n$ observations, independently of those denominators. The last step is to minimize the price of fractional bits when channels have different costs and possibly different hardware limits.
 
-The real-input study associated with \citet{tranB} supplies the two-state benchmark and the decay requirement. The study associated with \citet{tranA} addresses delayed information and sequences of commands for missed updates. We assume a valid observation at actuation and study the set of instantaneous command values. Processor overflow and intermediate rounding require a separate implementation analysis \citep{bessa2014,devadze2023}.
+The two-state benchmark and the decay requirement come from the real-input problem in \citet{tranB}. Delays and missed updates lead to a different design problem in which a controller schedules a sequence of commands \citep{tranA}. We assume a valid observation at actuation and study the set of instantaneous command values. Processor overflow and intermediate rounding require a separate implementation analysis \citep{bessa2014,devadze2023}.
 
 \section{Observation boxes and feasible inputs}
 \subsection{The uniform requirement}
@@ -60,7 +51,7 @@ All fixed data are rational in the chosen physical units. Let $n\ge1$ and let $i
 \begin{equation}\label{plant}
  x^+=Ax+\operatorname{diag}(b)u+w,\qquad |w_i|\le W_i ,
 \end{equation}
-where $A\in\QQ^{n\times n}$, $b_i>0$, $W_i\ge0$. For $x$ in $\mathcal X=\prod_i[-X_i,X_i]$, $X_i>0$, the controller must enforce
+where $A\in\mathbb{Q}^{n\times n}$, $b_i>0$, $W_i\ge0$. For $x$ in $\mathcal X=\prod_i[-X_i,X_i]$, $X_i>0$, the controller must enforce
 \begin{equation}\label{contract}
 \begin{aligned}
  |x_i^+|&\le\rho_i|x_i|+\eta_i,\qquad |u_i|\le U_i,\\
@@ -72,7 +63,7 @@ We assume $0\le\rho_i<1$, $0\le\eta_i\le(1-\rho_i)X_i$, $U_i\ge0$, $\gamma_i>0$ 
 Write $\odot$ for componentwise multiplication and $[L,H]$ for a closed box. The endpoint step $\alpha_j>0$ divides $X_j$, so $M_j=X_j/\alpha_j$ is a positive integer. Given $0\le\bar r_j\le X_j$, set $d_j=\lfloor 2\bar r_j/\alpha_j\rfloor$. The observation family is
 \begin{equation}\label{family}
 \begin{aligned}
-\Fam=\{[\alpha\odot l,\alpha\odot h]:\ &l,h\in\ZZ^n,\ -M\le l\le h\le M,\\
+\mathcal{F}_\alpha=\{[\alpha\odot l,\alpha\odot h]:\ &l,h\in\mathbb{Z}^n,\ -M\le l\le h\le M,\\
  &h-l\le d\}.
 \end{aligned}
 \end{equation}
@@ -80,16 +71,16 @@ An observation is sound if it contains the actual state when the command takes e
 
 With command steps $\Delta_i>0$, put $C_i=\lfloor U_i/\Delta_i\rfloor$ and let
 \[
- \mathcal U_\Delta=\{\Delta\odot m:m\in\ZZ^n,\ |m_i|\le C_i\}.
+ \mathcal U_\Delta=\{\Delta\odot m:m\in\mathbb{Z}^n,\ |m_i|\le C_i\}.
 \]
 For a box $I$, let $\mathcal D(I)$ consist of the real commands satisfying the decay inequalities for every $x\in I$ and every disturbance in \eqref{plant}. Define
 \begin{equation}\label{uniform}
 \begin{aligned}
  v_\Delta(I)&=\min_{u\in\mathcal U_\Delta\cap\mathcal D(I)}c(u),\\
- \Pd&=\max_{I\in\Fam}v_\Delta(I).
+ P^*_{\alpha,\Delta}&=\max_{I\in\mathcal{F}_\alpha}v_\Delta(I).
 \end{aligned}
 \end{equation}
-An empty minimum equals $+\infty$. The order of decisions is $\forall I\,\exists u\,\forall x\in I\,\forall w$. The command may depend on $I$ alone. The finite family admits a feedback at budget $P$ exactly when $\Pd\le P$.
+An empty minimum equals $+\infty$. The order of decisions is $\forall I\,\exists u\,\forall x\in I\,\forall w$. The command may depend on $I$ alone. The finite family admits a feedback at budget $P$ exactly when $P^*_{\alpha,\Delta}\le P$.
 
 \subsection{Solving one row}
 Write $L=\alpha\odot l$, $H=\alpha\odot h$ and set
@@ -139,18 +130,18 @@ The lower signed decay inequality gives
 \]
 after taking the worst disturbance $w_i=-W_i$. The maximum of the off-diagonal part is $-s_i^-$. The two slopes of $-A_{ii}x_i-\rho_i|x_i|$, in order from left to right, are $-A_{ii}+\rho_i$ and $-A_{ii}-\rho_i$. Thus the maximum occurs at $\xi_i^-$. For the upper signed inequality take $w_i=W_i$ and minimize $-A_{ii}x_i+\rho_i|x_i|$. Its slopes are $-A_{ii}-\rho_i$ and $-A_{ii}+\rho_i$, giving $\xi_i^+$. If $A_{ii}=\rho_i=0$, both functions are constant. The product structure of $I$ permits the extrema of the diagonal and off-diagonal terms to occur together in each calculation. Different rows may use different worst states.
 
-Division by $b_i>0$ gives \eqref{ends}. Intersecting with the capped grid gives the integer interval $[a_i,c_i]\cap\ZZ$. When nonempty, it contains zero or lies strictly on one side of zero. It has a unique tick of least magnitude. All weights are positive and each command component enters just one row, proving \eqref{min}.
+Division by $b_i>0$ gives \eqref{ends}. Intersecting with the capped grid gives the integer interval $[a_i,c_i]\cap\mathbb{Z}$. When nonempty, it contains zero or lies strictly on one side of zero. It has a unique tick of least magnitude. All weights are positive and each command component enters just one row, proving \eqref{min}.
 \end{proof}
 
 \section{The prescribed command grid}
 \begin{lemma}[Maximal widths]\label{l:max}
-Every member of $\Fam$ lies in a member of width $d$ in endpoint indices. Hence \eqref{uniform} needs only
+Every member of $\mathcal{F}_\alpha$ lies in a member of width $d$ in endpoint indices. Hence \eqref{uniform} needs only
 \begin{equation}\label{domain}
  h=l+d,\qquad -M\le l\le M-d.
 \end{equation}
 \end{lemma}
 \begin{proof}
-For each coordinate a containing interval can start at $\max(-M_j,h_j-d_j)$. This index is at most $l_j$ by $h_j-l_j\le d_j$, and at most $M_j-d_j$ by $h_j\le M_j$ and $d_j\le2M_j$. Its right endpoint is at least $h_j$. Enlarging a box can only remove robust commands, so its minimum cost cannot decrease, even when it becomes infinite. The enlarged boxes belong to $\Fam$.
+For each coordinate a containing interval can start at $\max(-M_j,h_j-d_j)$. This index is at most $l_j$ by $h_j-l_j\le d_j$, and at most $M_j-d_j$ by $h_j\le M_j$ and $d_j\le2M_j$. Its right endpoint is at least $h_j$. Enlarging a box can only remove robust commands, so its minimum cost cannot decrease, even when it becomes infinite. The enlarged boxes belong to $\mathcal{F}_\alpha$.
 \end{proof}
 
 \subsection{Arithmetic progressions of box positions}
@@ -182,13 +173,13 @@ The two intercepts follow from
  &-\sum_{j\ne i}\max(0,A_{ij}\alpha_jd_j).
 \end{aligned}
 \]
-Write $\den$ for a positive reduced denominator, with $\den(0)=1$. On $\mathcal K$ take
+Write $\operatorname{den}$ for a positive reduced denominator, with $\operatorname{den}(0)=1$. On $\mathcal K$ take
 \begin{equation}\label{per}
- T_j=\lcm_i\{\den(F_{ij}),\den(G_{ij})\}.
+ T_j=\operatorname{lcm}_i\{\operatorname{den}(F_{ij}),\operatorname{den}(G_{ij})\}.
 \end{equation}
 
 \begin{lemma}[Translation on a residue class]\label{l:translation}
-For $l=z+T\odot t$, $t\in\ZZ^n$, in the given cell,
+For $l=z+T\odot t$, $t\in\mathbb{Z}^n$, in the given cell,
 \[
 \begin{aligned}
  \lceil f_i(l)\rceil&=\lceil f_i(z)\rceil+\sum_j F_{ij}T_jt_j,\\
@@ -202,11 +193,11 @@ Equation~\eqref{per} makes every $F_{ij}T_j$ and $G_{ij}T_j$ an integer. Both ro
 \end{proof}
 
 \subsection{Which boxes must be tested?}
-For integers $p\le q$ and $T>0$, write $[p,q]_{\ZZ}=[p,q]\cap\ZZ$ and put
+For integers $p\le q$ and $T>0$, write $[p,q]_{\mathbb{Z}}=[p,q]\cap\mathbb{Z}$ and put
 \[
 \begin{aligned}
- E(p,q,T)={}&[p,\min(q,p+T-1)]_{\ZZ}\\
- &{}\cup[\max(p,q-T+1),q]_{\ZZ}.
+ E(p,q,T)={}&[p,\min(q,p+T-1)]_{\mathbb{Z}}\\
+ &{}\cup[\max(p,q-T+1),q]_{\mathbb{Z}}.
 \end{aligned}
 \]
 These two bands collect the first and last positions of every nonempty progression of step $T$. Set
@@ -216,12 +207,12 @@ These two bands collect the first and last positions of every nonempty progressi
 where the bounds and periods refer to the current cell. Below, $I_l$ denotes the maximal box with indices $l,l+d$.
 
 \begin{theorem}[Uniform digital budget]\label{t:main}
-If any $l\in\mathcal V$ has a row with $a_i(l)>c_i(l)$, then $\Pd=+\infty$. Otherwise every box admits a grid command within the caps and
+If any $l\in\mathcal V$ has a row with $a_i(l)>c_i(l)$, then $P^*_{\alpha,\Delta}=+\infty$. Otherwise every box admits a grid command within the caps and
 \begin{equation}\label{digital}
- \Pd=\max_{l\in\mathcal V}\sum_i\gamma_i\Delta_i
+ P^*_{\alpha,\Delta}=\max_{l\in\mathcal V}\sum_i\gamma_i\Delta_i
           \max(0,a_i(l),-c_i(l)).
 \end{equation}
-The minimizing commands in Lemma~\ref{l:row} meet \eqref{contract} on the whole family if and only if $\Pd\le P$. The total number of candidate boxes is
+The minimizing commands in Lemma~\ref{l:row} meet \eqref{contract} on the whole family if and only if $P^*_{\alpha,\Delta}\le P$. The total number of candidate boxes is
 \begin{equation}\label{count}
  N_V=\sum_{\mathcal K}\prod_j\min(q_j-p_j+1,2T_j).
 \end{equation}
@@ -244,7 +235,7 @@ In each coordinate the first and last $T_j$ positions, truncated to the cell, co
 A single box with an empty row ends the search. If every row has a command, any box costing more than $P$ refutes the proposed budget. To report the exact finite threshold the algorithm must also bound the cost of the remaining boxes.
 
 \begin{corollary}[Coverage and feedback]\label{c:fb}
-The family $\Fam$ covers $\mathcal X$ precisely when $d_j\ge1$ for every $j$. Suppose $\Pd\le P$ and $x(0)\in\mathcal X$. If the controller receives a sound report and applies \eqref{min} exactly at steps $0,\ldots,t-1$, then $x(t)\in\mathcal X$ and
+The family $\mathcal{F}_\alpha$ covers $\mathcal X$ precisely when $d_j\ge1$ for every $j$. Suppose $P^*_{\alpha,\Delta}\le P$ and $x(0)\in\mathcal X$. If the controller receives a sound report and applies \eqref{min} exactly at steps $0,\ldots,t-1$, then $x(t)\in\mathcal X$ and
 \begin{equation}\label{decay}
  |x_i(t)|\le\rho_i^t |x_i(0)|+
        \frac{\eta_i(1-\rho_i^t)}{1-\rho_i}.
@@ -265,13 +256,13 @@ Forming coefficients and visiting the candidates takes $O(n^2(3^n+N_V))$ scalar 
 
 \section{How many fractional bits are needed?}
 \subsection{The cost of rounding}
-Keep $\Fam$ and the physical caps fixed. Write
+Keep $\mathcal{F}_\alpha$ and the physical caps fixed. Write
 \[
  J_i=[\max(-U_i,\ell_i),\min(U_i,r_i)]
 \]
-for the capped real interval on a given box. Let $v_{\RR}$ and $\Prl$ be the corresponding thresholds with real inputs. An empty interval gives infinite demand. Otherwise, if $\pi_i$ is the point of $J_i$ nearest zero, then
+for the capped real interval on a given box. Let $v_{\mathbb{R}}$ and $P^*_{\alpha,\mathbb{R}}$ be the corresponding thresholds with real inputs. An empty interval gives infinite demand. Otherwise, if $\pi_i$ is the point of $J_i$ nearest zero, then
 \begin{equation}\label{real}
- v_{\RR}=\sum_i\gamma_i|\pi_i|
+ v_{\mathbb{R}}=\sum_i\gamma_i|\pi_i|
          =\sum_i\gamma_i\max(0,\ell_i,-r_i).
 \end{equation}
 The real endpoint gaps and the expression on the right are maxima of affine functions on each cell. The vertex argument of Theorem~\ref{t:main} applies without splitting into residues.
@@ -279,25 +270,25 @@ The real endpoint gaps and the expression on the right are maxima of affine func
 \begin{proposition}[Rounding loss]\label{p:gap}
 On every box with finite grid demand,
 \begin{equation}\label{gap}
- 0\le v_\Delta-v_{\RR}<\sum_i\gamma_i\Delta_i.
+ 0\le v_\Delta-v_{\mathbb{R}}<\sum_i\gamma_i\Delta_i.
 \end{equation}
-The same bound holds for $\Pd-\Prl$ when $\Pd$ is finite. If every $J_i$ on every box has positive length, all sufficiently fine grids have finite demand and $\Pd\to\Prl$ as $\max_i\Delta_i\to0$.
+The same bound holds for $P^*_{\alpha,\Delta}-P^*_{\alpha,\mathbb{R}}$ when $P^*_{\alpha,\Delta}$ is finite. If every $J_i$ on every box has positive length, all sufficiently fine grids have finite demand and $P^*_{\alpha,\Delta}\toP^*_{\alpha,\mathbb{R}}$ as $\max_i\Delta_i\to0$.
 \end{proposition}
 \begin{proof}
 Zero, when available, incurs no loss. On a positive interval, round the lower endpoint up to the nearest grid value. On a negative interval, round the upper endpoint down. A grid point exists by hypothesis, so the rounded point remains in the interval. Each magnitude grows by less than one step. Summing proves \eqref{gap}. Apply the upper bound at a maximizer of the digital demand and use inclusion for the lower bound. On a finite family the minimum of the positive lengths is positive. Each closed interval of length at least its grid step contains a grid point. The uniform bound now yields convergence.
 \end{proof}
 
 \begin{proposition}[Refinement]\label{p:nest}
-If $\Delta_i/\Delta'_i$ is a positive integer in every channel and the observation family is unchanged, then $P^*_{\alpha,\Delta'}\le\Pd$, including infinite thresholds.
+If $\Delta_i/\Delta'_i$ is a positive integer in every channel and the observation family is unchanged, then $P^*_{\alpha,\Delta'}\leP^*_{\alpha,\Delta}$, including infinite thresholds.
 \end{proposition}
 \begin{proof}
 Each old command is available at the new resolution with unchanged magnitude and cost. Apply this inclusion first to each minimum in \eqref{uniform}, then to their common maximum over observations.
 \end{proof}
 
 \subsection{A finite cutoff}
-Fix the input units. A profile $k\in\NN^n$, with $0\in\NN$, gives steps $\Delta(k)_i=2^{-k_i}$. A dyadic rational is an integer divided by a nonnegative power of two. Let $D_i$ be the least common multiple of the denominators of $U_i$ and all slopes and intercepts in \eqref{aff} for channel $i$ with $\Delta_i=1$, over all nonempty sign cells. Set
+Fix the input units. A profile $k\in\mathbb{N}^n$, with $0\in\mathbb{N}$, gives steps $\Delta(k)_i=2^{-k_i}$. A dyadic rational is an integer divided by a nonnegative power of two. Let $D_i$ be the least common multiple of the denominators of $U_i$ and all slopes and intercepts in \eqref{aff} for channel $i$ with $\Delta_i=1$, over all nonempty sign cells. Set
 \[
- D_P=\lcm\bigl(\den P,D_1\den\gamma_1,\ldots,D_n\den\gamma_n\bigr).
+ D_P=\operatorname{lcm}\bigl(\operatorname{den} P,D_1\operatorname{den}\gamma_1,\ldots,D_n\operatorname{den}\gamma_n\bigr).
 \]
 Choose the smallest nonnegative $K$ satisfying
 \begin{equation}\label{K}
@@ -309,24 +300,24 @@ For fixed $\alpha$ and rational $P$, the following are equivalent.
 \begin{enumerate}
 \item Some finite profile $k$ has $P^*_{\alpha,\Delta(k)}\le P$.
 \item The common profile $K\mathbf 1$ has this property.
-\item For every maximal box, all $J_i$ are nonempty and $v_{\RR}\le P$. Every singleton $J_i$ has a dyadic value. Whenever $v_{\RR}=P$, all $\pi_i$ are dyadic.
+\item For every maximal box, all $J_i$ are nonempty and $v_{\mathbb{R}}\le P$. Every singleton $J_i$ has a dyadic value. Whenever $v_{\mathbb{R}}=P$, all $\pi_i$ are dyadic.
 \end{enumerate}
 Admission is constant over all profiles with $k_i\ge K$ for every $i$.
 \end{theorem}
 \begin{proof}
-Suppose a finite profile works. A singleton forces its only value. If $v_{\RR}=P$, no channel can exceed its minimum magnitude because each weight is positive. Each real minimizer is unique, so all these forced commands must be dyadic. This gives condition 3.
+Suppose a finite profile works. A singleton forces its only value. If $v_{\mathbb{R}}=P$, no channel can exceed its minimum magnitude because each weight is positive. Each real minimizer is unique, so all these forced commands must be dyadic. This gives condition 3.
 
-Conversely, an integer position in \eqref{aff} gives endpoints in $D_i^{-1}\ZZ$. Capping preserves this property, as do taking absolute values and choosing a closest point. Any nonsingleton $J_i$ thus has length at least $1/D_i\ge2^{-K}$. A dyadic singleton has reduced denominator $2^a\le D_i\le2^K$ and is also available on that grid. The same argument applies to each $\pi_i$ when the real budget binds.
+Conversely, an integer position in \eqref{aff} gives endpoints in $D_i^{-1}\mathbb{Z}$. Capping preserves this property, as do taking absolute values and choosing a closest point. Any nonsingleton $J_i$ thus has length at least $1/D_i\ge2^{-K}$. A dyadic singleton has reduced denominator $2^a\le D_i\le2^K$ and is also available on that grid. The same argument applies to each $\pi_i$ when the real budget binds.
 
-For $v_{\RR}<P$, both $P$ and $v_{\RR}$ belong to $D_P^{-1}\ZZ$. Hence $P-v_{\RR}\ge1/D_P$. At the common resolution, Proposition~\ref{p:gap} gives
+For $v_{\mathbb{R}}<P$, both $P$ and $v_{\mathbb{R}}$ belong to $D_P^{-1}\mathbb{Z}$. Hence $P-v_{\mathbb{R}}\ge1/D_P$. At the common resolution, Proposition~\ref{p:gap} gives
 \[
- v_\Delta-v_{\RR}<2^{-K}\sum_i\gamma_i\le1/D_P .
+ v_\Delta-v_{\mathbb{R}}<2^{-K}\sum_i\gamma_i\le1/D_P .
 \]
 This covers all maximal boxes, so Lemma~\ref{l:max} proves condition 2. Condition 2 implies 1 directly. The equivalence and Proposition~\ref{p:nest} give the last assertion.
 \end{proof}
 
 \begin{example}[A binding budget]\label{e:tight}
-Take $A=2/3$, $\eta=1/3$, $b=X=U=\gamma=\alpha=1$ and $W=\rho=\bar r=0$. The observations are $-1,0,1$. All three real intervals have positive length. At $x=1$ the interval is $[-1,-1/3]$, and symmetry gives $\Prl=1/3$. With $P=1/3$ the forced command $-1/3$ rules out every finite profile. Here $D_1=D_P=3$ and $K=2$. The grid at $K$ requires $1/2$. If the budget increases to $1/2$, even one fractional bit suffices.
+Take $A=2/3$, $\eta=1/3$, $b=X=U=\gamma=\alpha=1$ and $W=\rho=\bar r=0$. The observations are $-1,0,1$. All three real intervals have positive length. At $x=1$ the interval is $[-1,-1/3]$, and symmetry gives $P^*_{\alpha,\mathbb{R}}=1/3$. With $P=1/3$ the forced command $-1/3$ rules out every finite profile. Here $D_1=D_P=3$ and $K=2$. The grid at $K$ requires $1/2$. If the budget increases to $1/2$, even one fractional bit suffices.
 \end{example}
 
 \subsection{Where a dyadic value can be forced}
@@ -353,7 +344,7 @@ At integer positions the coefficients of these differences are integers. Dyadic 
 
 Suppose first that a capped interval collapses at an integer position. Choose branches $a\in\{\ell_i,-U_i\}$ and $b'\in\{r_i,U_i\}$ that give the two endpoints there. The affine function $a-b'$ is nonpositive throughout the hull and vanishes at the chosen position. Its zero set is a maximizing face, obtained by fixing coordinates with nonzero slopes at the appropriate ends. On the entire face, $a=b'$ forces both capped endpoints to coincide. Apply \eqref{identity} to $a$ and use the singleton tests on the face.
 
-Now suppose $v_{\RR}=P$ at an integer position. Choose for each row a branch $q_i\in\{0,\ell_i,-r_i\}$ attaining $|\pi_i|$ there. The affine function $\sum_i\gamma_i q_i$ lies below $v_{\RR}\le P$. On its maximizing face it equals $P$. Since $q_i\le|\pi_i|$ and $\gamma_i>0$, every chosen branch remains active on that face. The tight-budget tests and \eqref{identity} make every $q_i$ dyadic at the original position. Either sign preserves this property, so each $\pi_i$ is dyadic.
+Now suppose $v_{\mathbb{R}}=P$ at an integer position. Choose for each row a branch $q_i\in\{0,\ell_i,-r_i\}$ attaining $|\pi_i|$ there. The affine function $\sum_i\gamma_i q_i$ lies below $v_{\mathbb{R}}\le P$. On its maximizing face it equals $P$. Since $q_i\le|\pi_i|$ and $\gamma_i>0$, every chosen branch remains active on that face. The tight-budget tests and \eqref{identity} make every $q_i$ dyadic at the original position. Either sign preserves this property, so each $\pi_i$ is dyadic.
 
 We have recovered condition 3 on all maximal boxes. There are at most $3^n$ cells, $2^n$ corners per cell and $n$ inward neighbours per corner.
 \end{proof}
@@ -365,34 +356,34 @@ Let $X=4$, $\alpha=b=\gamma=U=P=1$, $A=1/3$, $\rho=W=0$, $\bar r=5/2$ and $\eta=
 \end{example}
 
 \begin{corollary}[Attaining the real threshold]\label{c:inf}
-Suppose $\Prl$ is finite. A non-dyadic singleton in a maximal box gives infinite demand on every finite dyadic profile. In the absence of such a singleton,
+Suppose $P^*_{\alpha,\mathbb{R}}$ is finite. A non-dyadic singleton in a maximal box gives infinite demand on every finite dyadic profile. In the absence of such a singleton,
 \[
- \inf_{k\in\NN^n}P^*_{\alpha,\Delta(k)}=\Prl.
+ \inf_{k\in\mathbb{N}^n}P^*_{\alpha,\Delta(k)}=P^*_{\alpha,\mathbb{R}}.
 \]
-In this latter case a finite profile attains the infimum exactly when every $\pi_i$ is dyadic on each maximal box attaining $\Prl$.
+In this latter case a finite profile attains the infimum exactly when every $\pi_i$ is dyadic on each maximal box attaining $P^*_{\alpha,\mathbb{R}}$.
 \end{corollary}
 \begin{proof}
-Any feasible profile must realize a singleton exactly. If all singletons are dyadic, take a positive rational $\varepsilon$ and set $P=\Prl+\varepsilon$. The finite maximum in \eqref{real} is rational, and every box has slack. Theorem~\ref{t:cut} gives a profile of demand at most $P$. Let $\varepsilon$ tend to zero and use the real lower bound. Applying the same theorem with $P=\Prl$ proves the attainment criterion.
+Any feasible profile must realize a singleton exactly. If all singletons are dyadic, take a positive rational $\varepsilon$ and set $P=P^*_{\alpha,\mathbb{R}}+\varepsilon$. The finite maximum in \eqref{real} is rational, and every box has slack. Theorem~\ref{t:cut} gives a profile of demand at most $P$. Let $\varepsilon$ tend to zero and use the real lower bound. Applying the same theorem with $P=P^*_{\alpha,\mathbb{R}}$ proves the attainment criterion.
 \end{proof}
 In Example~\ref{e:tight} the thresholds approach $1/3$ without reaching it. In Example~\ref{e:face} they are all infinite.
 
 \subsection{Unequal bit costs}
 Let $\omega_i>0$ be the rational price of a fractional bit in channel $i$. The design problem is
 \begin{equation}\label{price}
- \min_{k\in\NN^n}\omega^\top k\qquad
+ \min_{k\in\mathbb{N}^n}\omega^\top k\qquad
  \text{subject to }P^*_{\alpha,\Delta(k)}\le P .
 \end{equation}
 We charge only for fractional bits in the specified input units.
 
 \begin{proposition}[Allocation with and without ceilings]\label{p:alloc}
-If \eqref{price} is feasible, an optimum exists and every optimum satisfies $k_i\le\lfloor B/\omega_i\rfloor$ with $B=K\sum_i\omega_i$. Under componentwise ceilings $k\le\bar k\in\NN^n$, feasibility is equivalent to admission at $\bar k$. The cost of any feasible profile within the ceilings bounds the constrained optimum from above.
+If \eqref{price} is feasible, an optimum exists and every optimum satisfies $k_i\le\lfloor B/\omega_i\rfloor$ with $B=K\sum_i\omega_i$. Under componentwise ceilings $k\le\bar k\in\mathbb{N}^n$, feasibility is equivalent to admission at $\bar k$. The cost of any feasible profile within the ceilings bounds the constrained optimum from above.
 \end{proposition}
 \begin{proof}
 In the unrestricted problem Theorem~\ref{t:cut} supplies a feasible profile $K\mathbf1$ of cost $B$. Each nonnegative cost term of any equally cheap or cheaper profile is at most $B$, giving the stated bounds. These bounds leave a finite nonempty set on which a minimum exists. With ceilings, every permitted profile is refined by $\bar k$, so Proposition~\ref{p:nest} gives the equivalence. If $\bar k$ passes, its cost supplies a valid starting bound. A cheaper feasible profile inside the permitted box reduces this bound. In either case we may scan the resulting finite set in nondecreasing cost, stopping at the first admission.
 \end{proof}
 
-\begin{example}[When a ceiling excludes the cheap design]\label{e:caps}
-Let $A=(8/7)I_2$, $b_i=X_i=\gamma_i=\alpha_i=\eta_i=1$, $U_i=2$, $W_i=\rho_i=0$, $\bar r_i=1/2$ and $P=3/7$. Each row has width $d_i=1$ and real intervals $[1/7,1]$ or $[-1,-1/7]$. It needs magnitude $2^{-k_i}\lceil2^{k_i}/7\rceil$.
+\begin{example}[A cost bound that discards the feasible profile]\label{e:caps}
+Let $A=(8/7)I_2$, $b_i=X_i=\gamma_i=\alpha_i=\eta_i=1$, $U_i=2$, $W_i=\rho_i=0$, $\bar r_i=1/2$ and $P=3/7$. Every maximal observation spans one tick in each coordinate. Its real command intervals are $[1/7,1]$ or $[-1,-1/7]$. Channel $i$ needs magnitude $2^{-k_i}\lceil2^{k_i}/7\rceil$.
 
 With $\omega=(1,5)$ we have $D_i=D_P=7$, $K=4$ and $B=24$. The unrestricted profile $(4,4)$ has demand $3/8$ but violates ceilings $(2,5)$. Applying the unrestricted cost bound inside that box would leave at most $(2,4)$, whose demand is $7/16>3/7$. Yet $(2,5)$ needs only $13/32<3/7$ and costs 27. Reducing the first coordinate alone requires at least $1/2$ on that channel. Thus the unrestricted bound would discard the only feasible capped profile.
 \end{example}
@@ -516,7 +507,7 @@ Diagonal input gains allow the simultaneous choice of the least-magnitude comman
 The worst observation depends on the command alphabet. At a fixed grid, residue classes locate the boxes that determine capacity or leave a channel without an admissible command. When precision can vary, only forced values on equality faces can prevent finite binary realization of a real-feasible design. In the baseline example, holding the observations fixed and adding two fractional command bits restores feasibility. For unequal bit prices, the search must respect the hardware limits from the outset.
 
 \section*{Data and code availability}
-S1 contains the synthetic models, rational computations, data and plotting code. S2 contains the Lean source, dependency versions and verification report. The \href{https://github.com/kimphuctran/exact-digital-actuation-budgets}{public repository} provides the code and results. The numerical snapshot is \href{https://github.com/kimphuctran/exact-digital-actuation-budgets/tree/4c156451099d7ce8bffe7212a09d3b02798a8748}{\texttt{4c156451099d}}. The proof snapshot is \href{https://github.com/kimphuctran/exact-digital-actuation-budgets/tree/d916dc9d29507171cf868ef50055606b080352c9/formal}{\texttt{d916dc9d2950}}.
+S1 contains the synthetic models, rational computations, data and plotting code. S2 contains the Lean source, dependency versions and verification report. The \href{https://github.com/kimphuctran/exact-digital-actuation-budgets}{public repository} archives both at \href{https://github.com/kimphuctran/exact-digital-actuation-budgets/tree/48e25a37a31d354d3ca67ceb58c20645dd33f2cd}{revision \texttt{48e25a37a31d}}.
 
 \section*{Funding and competing interests}
 This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors. The author declares no competing interests.

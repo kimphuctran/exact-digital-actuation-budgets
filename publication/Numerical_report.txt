@@ -1,6 +1,6 @@
 EDAB R4 | Numerical reproduction
-Source revision  241dc4a981bdf3167fba6a4f1e5cd6744d683dc6
-Run              https://github.com/kimphuctran/exact-digital-actuation-budgets/actions/runs/53049005830
+Source revision  48e25a37a31d354d3ca67ceb58c20645dd33f2cd
+Run              https://github.com/kimphuctran/exact-digital-actuation-budgets/actions/runs/53049196752
 Command          sh reproduction/reproduce.sh --no-plot
 Check            sha256sum --quiet -c reproduction/SHA256SUMS before and after the run
 Result           PASS
@@ -31,7 +31,7 @@ test_legacy_replay (test_replay.ReplayTests.test_legacy_replay) ... ok
 test_strict_witness_and_metadata (test_replay.ReplayTests.test_strict_witness_and_metadata) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 2.311s
+Ran 23 tests in 1.933s
 
 OK
 random contracts: 240; finite=107; infeasible=133; all-width independent checks=91
