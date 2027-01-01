@@ -17,7 +17,7 @@ The eight Lean files contain 135 checked declarations. The guide links them to t
 
 ## Project history
 
-My interest in what a controller can guarantee with limited information grew out of my research in 2016–2023. In 2026–2027, I returned to the problem of command precision and shared the manuscript, formal proofs and numerical checks here. — Kim Phuc Tran
+The idea began in 2013 with my research at Dong A University and the [Automatic Control Theory course](https://github.com/kimphuctran/automatic-control-theory) I taught at Phan Chau Trinh University. My research in 2016–2023 helped me refine the question. How precisely must a controller specify a command when its measurements are uncertain? In 2027, I completed and released the manuscript with the formal proofs and numerical checks shared here. — Kim Phuc Tran
 
 ## Current reproducibility study
 
