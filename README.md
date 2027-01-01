@@ -15,6 +15,10 @@ The eight Lean files contain 135 checked declarations. The guide links them to t
 
 [Proof guide](formal/README.md) · [Lean report](publication/Lean_report.txt) · [Numerical checks](publication/Numerical_report.txt)
 
+## Project history
+
+My interest in what a controller can guarantee with limited information grew out of my research in 2016–2023. In 2026–2027, I returned to the problem of command precision and shared the manuscript, formal proofs and numerical checks here. — Kim Phuc Tran
+
 ## Current reproducibility study
 
 Start with the [reproduction guide](reproduction/README.md). The full study tests 480 systems over all allowed widths and compares 305 fixed-information decisions. At 16 fractional bits per observation endpoint the baseline needs 18 fractional bits per command channel. The solver supports unrestricted diagonal entries of the state matrix, prescribed command grids, dyadic existence and optimal allocation with or without bit ceilings. The dashboard and the results directory below document the original three-model benchmark.
