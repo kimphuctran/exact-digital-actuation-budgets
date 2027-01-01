@@ -7,7 +7,7 @@ Kim Phuc Tran
 
 ## Reproducing the study
 
-Run the following command at the root of S1 or of the repository. Use Python 3.10 or later and a POSIX shell. All checks use the Python standard library. The original run used Python 3.12.16 and Matplotlib 3.10.8. The R4 check used Python 3.12.3 for all numerical records. No network, proprietary solver or equipment is needed.
+Run the following command from the root of S1 or the repository with Python 3.10 or later and a POSIX shell. The calculations use only the Python standard library. The numerical report records the interpreter used for the tests.
 
     sh reproduction/reproduce.sh --no-plot
 
@@ -46,6 +46,11 @@ The 480 instances are generated in order with seed 20261231. The 120 random cuto
 
 For cost minimization use edab.optimal_precision with positive rational weights and optional integer ceilings. For example, on examples/positive_margin.json the call with state step "1/16", budget "5/4" and default costs returns [4,5]. Under ceilings, the solver searches the permitted profiles in order of increasing cost. If the computation reaches its limit, the decision remains open.
 
-A finite result is a threshold. Compare it with the budget, or pass declared_budget to obtain an explicit admission flag. Pass an independently known budget to the replay routine when verifying that decision. The public solver records zero-based empty_rows. For compatibility the separate reference code uses a one-based empty_row for the first failure, and dyadic_existence uses one-based row numbers. Both L and H in public witness records are endpoint indices. Multiply by the endpoint step to recover physical values. The control grid uses fixed normalized input units.
+A finite result is a threshold. Compare it with the budget, or pass declared_budget to obtain an explicit admission flag. Pass an independently known budget to the replay routine when verifying that decision. The public solver records zero-based empty_rows. The reference code numbers the first failing row (empty_row) from one, as does dyadic_existence. Both L and H in public witness records are endpoint indices. Multiply by the endpoint step to recover physical values. The control grid uses fixed normalized input units.
 
 The model assumes diagonal input gains, rational data, aligned endpoints and a sound observation at actuation. The tests compare the computed commands and thresholds with direct enumeration. Figure 1 uses the exact values recorded in sweep.csv.
+
+
+## Why 17 bits fail in the two-state model
+
+For the observation with indices L = (−65536, −6553), H = (−52429, 0), multiply the second command interval by 65536. This gives [−58327.36, −58327.04]. A command at 16, 17 or 18 fractional bits must be a multiple of 1, 1/2 or 1/4 in these units. The first two grids miss the interval. The third contains −58327.25. For the uniform result, refinement.json records the count of 900 candidates examined at 18 bits and the resulting threshold 319815/262144.

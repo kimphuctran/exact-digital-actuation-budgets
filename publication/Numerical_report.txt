@@ -1,5 +1,5 @@
-EDAB R4 | Numerical reproduction
-Source revision  48e25a37a31d354d3ca67ceb58c20645dd33f2cd
+EDAB | Numerical reproduction
+Source commit    48e25a37a31d354d3ca67ceb58c20645dd33f2cd
 Run              https://github.com/kimphuctran/exact-digital-actuation-budgets/actions/runs/53049196752
 Command          sh reproduction/reproduce.sh --no-plot
 Check            sha256sum --quiet -c reproduction/SHA256SUMS before and after the run

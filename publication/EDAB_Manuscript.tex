@@ -12,7 +12,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
-\title{Exact digital actuation budgets and minimum command precision for robust control}
+\title{Exact digital actuation budgets and\\minimum command precision for robust control}
 \author{Kim Phuc Tran\,$^{\mathrm{a,b},*}$\\[5pt]
 \small $^{\mathrm a}$\,Univ. Lille, ENSAIT, ULR 2461 -- GEMTEX -- G\'enie et Mat\'eriaux Textiles, F-59000 Lille, France\\[2pt]
 \small $^{\mathrm b}$\,International Chair in Data Science and Explainable Artificial Intelligence,\\
@@ -26,26 +26,26 @@
 \twocolumn[\begin{@twocolumnfalse}
 \maketitle
 \begin{abstract}
-A controller observes a box of possible states and must choose one command that enforces componentwise decay throughout the box. How much actuation capacity must the channels share, and how many fractional bits do they need? For disturbed linear systems with diagonal input gains, we compute the least uniform budget on a prescribed rational command grid. Within each sign cell of the observation endpoints, arithmetic progressions reduce the search to a finite set of extreme positions. For a fixed observation grid, we characterize when a finite binary precision exists. Once the real constraints hold, failure can persist only if a singleton interval or a binding budget forces a non-dyadic command. Testing the corners of each sign cell and their immediate axial neighbours detects both obstructions. A bound on the denominators reduces the minimum-cost allocation of fractional bits to a finite search. In a coupled two-state example with 16 fractional bits per observation endpoint, the least common command precision is 18 fractional bits per channel. Exhaustive enumeration over all allowed observation widths agrees with the prescribed-grid calculation on 480 rational systems.
+A feedback controller observes a box of possible states and must choose a single input that guarantees componentwise decay throughout the box. For disturbed linear systems with diagonal input gains, we derive the minimum shared actuation budget on a prescribed command grid. A grid can exclude every command at an interior box even when each corner admits one. Within each sign cell of the endpoints, we partition the box positions into residue classes and compute the exact budget from their extreme positions. When the designer can choose the number of fractional bits, a smaller test applies. Provided real commands are feasible, a finite binary precision exists exactly when every command forced by a singleton interval or a binding budget is dyadic. It suffices to check this condition at the cell corners and their immediate axial neighbours. A denominator bound then reduces the allocation of bits at unequal prices to a finite search. In a two-state example with 16 fractional bits per observation endpoint, the minimum common command precision is 18 fractional bits. The computed budgets and feasibility decisions agree with exhaustive enumeration on 480 rational systems.
 \end{abstract}
 \noindent\textbf{Keywords:} Quantized control, constrained control, interval observations, robust invariance, digital control, precision allocation.
 \vspace{7pt}
 \end{@twocolumnfalse}]
 
 \section{Introduction}
-Suppose a scalar correction must lie in $[-1,-1/3]$. A budget of $1/3$ leaves exactly one choice. No finite binary fraction represents it. Raising the budget to $1/2$ admits the command $-1/2$. Now suppose the admissible interval shrinks to the single point $-1/3$. Even an unlimited budget leaves the actuator without a command.
+An actuator with a binary command grid must supply a correction in $[-1,-1/3]$. A magnitude limit of $1/3$ forces the value $-1/3$, which has no finite binary expansion. Increasing the limit to $1/2$ admits $-1/2$. If the plant instead requires exactly $-1/3$, increasing the limit has no effect. In the first case, the budget fixes the command. In the second, the plant does.
 
-Both situations arise in feedback with interval observations. The control input must work for every state consistent with the report. With several actuators, a shared limit on the weighted sum of their magnitudes can force a particular input on one channel even when that channel has ample range. The distinction between an empty grid interval and a binding resource constraint therefore matters for actuator design.
+In feedback control, the width of the admissible command interval depends on what the sensor reports. A single input must work for all states in the reported box and all admissible disturbances. Several actuators may share a budget, so a change in one channel can leave another with just enough capacity to attain its least admissible magnitude. The designer must decide whether to increase the budget, refine the command grid, or improve the observation.
 
 The reachability of quantized control systems depends on the arithmetic of the input set \citep{bicchi2002}. Quantized inputs also affect invariant and attractive sets \citep{picasso2002} and the choice of terminal conditions in receding-horizon control \citep{picasso2003}. For disturbed systems with a finite control set, \citet{li2025} construct robust positively invariant sets to study practical stability. Output quantization poses a related information problem in adaptive tracking \citep{zhang2022}. Here the designer specifies the componentwise decay rates and residuals in advance. We ask which command grids can enforce them, uniformly over a family of observations.
 
-Explicit constrained control studies how an optimizer varies with a parameter \citep{bemporad2002}. Multiparametric integer programming extends this perspective to quantized actions \citep{bemporad2003}. Our parameter is the location of an observation box. At a fixed location we can eliminate the command search by minimizing each input magnitude separately. The difficulty lies in maximizing this minimum over observations. Rounding can move the worst observation away from every ordinary corner, even in one dimension.
+Explicit constrained control treats the optimizer as a function of a parameter \citep{bemporad2002}. Multiparametric integer programming extends this approach to quantized actions \citep{bemporad2003}. Here the parameter is the location of an observation box. At a given location, diagonal input gains let us minimize each command magnitude separately. The difficulty comes from taking the maximum over locations. Even in one dimension, an interior box can lack a grid command although every corner admits one.
 
-We first show how the denominators of the row slopes determine which observations to test at a prescribed command resolution (Theorem~\ref{t:main}). We then let the resolution vary while holding the observation family fixed. Theorem~\ref{t:cut} gives a finite upper bound on the common precision needed for feasibility. Theorem~\ref{t:face} decides existence using at most $(n+1)6^n$ observations, independently of those denominators. The last step is to minimize the price of fractional bits when channels have different costs and possibly different hardware limits.
+The set of boxes to test depends on which design variable is fixed. For a prescribed command grid, the denominators of the affine endpoint slopes determine arithmetic progressions of box positions. Theorem~\ref{t:main} reduces the budget calculation to the ends of those progressions. If the command grid is a design variable, Theorem~\ref{t:face} tests the existence of a finite binary precision using at most $(n+1)6^n$ boxes. This count depends only on the state dimension. The precision bound in Theorem~\ref{t:cut} then gives a finite search for a least-cost allocation of fractional bits.
 
-The two-state benchmark and the decay requirement come from the real-input problem in \citet{tranB}. Delays and missed updates lead to a different design problem in which a controller schedules a sequence of commands \citep{tranA}. We assume a valid observation at actuation and study the set of instantaneous command values. Processor overflow and intermediate rounding require a separate implementation analysis \citep{bessa2014,devadze2023}.
+The model uses the componentwise decay requirement and the two-state benchmark of \citet{tranB}. We assume the reported box contains the state at actuation. Delayed reports and missed updates introduce a timing constraint \citep{tranA}, while the arithmetic used to compute a command determines the effect of rounding and overflow in a digital implementation \citep{bessa2014,devadze2023}.
 
-\section{Observation boxes and feasible inputs}
+\section{Interval observations and control}
 \subsection{The uniform requirement}
 All fixed data are rational in the chosen physical units. Let $n\ge1$ and let $i,j$ range from 1 to $n$. The state $x$ and disturbance $w$ are real vectors. The dynamics are
 \begin{equation}\label{plant}
@@ -58,7 +58,7 @@ where $A\in\mathbb{Q}^{n\times n}$, $b_i>0$, $W_i\ge0$. For $x$ in $\mathcal X=\
  c(u)&:=\sum_i\gamma_i|u_i|\le P .
 \end{aligned}
 \end{equation}
-We assume $0\le\rho_i<1$, $0\le\eta_i\le(1-\rho_i)X_i$, $U_i\ge0$, $\gamma_i>0$ and $P\ge0$. There is no sign or magnitude restriction on $A_{ii}$.
+We assume $0\le\rho_i<1$, $0\le\eta_i\le(1-\rho_i)X_i$, $U_i\ge0$, $\gamma_i>0$ and $P\ge0$. The diagonal entries $A_{ii}$ may have either sign or vanish.
 
 Write $\odot$ for componentwise multiplication and $[L,H]$ for a closed box. The endpoint step $\alpha_j>0$ divides $X_j$, so $M_j=X_j/\alpha_j$ is a positive integer. Given $0\le\bar r_j\le X_j$, set $d_j=\lfloor 2\bar r_j/\alpha_j\rfloor$. The observation family is
 \begin{equation}\label{family}
@@ -106,7 +106,7 @@ Define the real command endpoints
  b_i r_i&=-A_{ii}\xi_i^+ +\rho_i|\xi_i^+|-s_i^+ +\eta_i-W_i .
 \end{aligned}
 \end{equation}
-The action endpoint $r_i$ varies with $I$. The observation radius limit $\bar r_i$ is fixed.
+Both endpoints $\ell_i$ and $r_i$ depend on $I$, whereas $\bar r_i$ bounds the observation radius.
 
 \begin{lemma}[Row reduction]\label{l:row}
 A command lies in $\mathcal D(I)$ exactly when $\ell_i\le u_i\le r_i$ for every $i$. The capped tick bounds are
@@ -144,7 +144,7 @@ Every member of $\mathcal{F}_\alpha$ lies in a member of width $d$ in endpoint i
 For each coordinate a containing interval can start at $\max(-M_j,h_j-d_j)$. This index is at most $l_j$ by $h_j-l_j\le d_j$, and at most $M_j-d_j$ by $h_j\le M_j$ and $d_j\le2M_j$. Its right endpoint is at least $h_j$. Enlarging a box can only remove robust commands, so its minimum cost cannot decrease, even when it becomes infinite. The enlarged boxes belong to $\mathcal{F}_\alpha$.
 \end{proof}
 
-\subsection{Arithmetic progressions of box positions}
+\subsection{Sign cells and periods}
 The number of maximal boxes is $\prod_j(2M_j-d_j+1)$. To reduce it, split each coordinate in \eqref{domain} into
 \[
  l_j<-d_j,\qquad -d_j\le l_j<0,\qquad 0\le l_j.
@@ -156,7 +156,7 @@ On such a cell set $f_i=\ell_i/\Delta_i$ and $g_i=r_i/\Delta_i$. Then
  f_i(l)=f_{i0}+\sum_j F_{ij}l_j,\quad
  g_i(l)=g_{i0}+\sum_j G_{ij}l_j.
 \end{equation}
-Here is a direct construction of the coefficients. Express $\xi_i^\pm=\alpha_i(\lambda_i^\pm l_i+\beta_i^\pm)$ with pairs $(1,0),(1,d_i),(0,0)$ for $L_i,H_i,0$, respectively. In the third case of \eqref{pick}, use $H_i,0,L_i$ on the negative, crossing and nonnegative parts. Give a constant zero selector sign $+1$. With $\sigma_i^\pm$ the chosen signs, let $e_i^-=-A_{ii}-\rho_i\sigma_i^-$ and $e_i^+=-A_{ii}+\rho_i\sigma_i^+$. Substitution gives
+To compute the coefficients, write $\xi_i^\pm=\alpha_i(\lambda_i^\pm l_i+\beta_i^\pm)$ with pairs $(1,0),(1,d_i),(0,0)$ for $L_i,H_i,0$, respectively. In the third case of \eqref{pick}, use $H_i,0,L_i$ on the negative, crossing and nonnegative parts. Give a constant zero selector sign $+1$. With $\sigma_i^\pm$ the chosen signs, let $e_i^-=-A_{ii}-\rho_i\sigma_i^-$ and $e_i^+=-A_{ii}+\rho_i\sigma_i^+$. Substitution gives
 \[
 \begin{aligned}
  b_i\Delta_i F_{ii}&=e_i^-\alpha_i\lambda_i^-,&
@@ -192,7 +192,7 @@ The formulas at $z$ use \eqref{aff} even if $z$ lies outside the cell.
 Equation~\eqref{per} makes every $F_{ij}T_j$ and $G_{ij}T_j$ an integer. Both rounding operations commute with the addition of an integer.
 \end{proof}
 
-\subsection{Which boxes must be tested?}
+\subsection{Extrema within a residue class}
 For integers $p\le q$ and $T>0$, write $[p,q]_{\mathbb{Z}}=[p,q]\cap\mathbb{Z}$ and put
 \[
 \begin{aligned}
@@ -204,7 +204,7 @@ These two bands collect the first and last positions of every nonempty progressi
 \[
  \mathcal V=\bigcup_{\mathcal K}\prod_j E(p_j,q_j,T_j),
 \]
-where the bounds and periods refer to the current cell. Below, $I_l$ denotes the maximal box with indices $l,l+d$.
+where the bounds and periods refer to the current cell. We evaluate $a_i(l)$ and $c_i(l)$ on the box with endpoint indices $l,l+d$.
 
 \begin{theorem}[Uniform digital budget]\label{t:main}
 If any $l\in\mathcal V$ has a row with $a_i(l)>c_i(l)$, then $P^*_{\alpha,\Delta}=+\infty$. Otherwise every box admits a grid command within the caps and
@@ -232,29 +232,29 @@ When all rows are feasible, the cost term in \eqref{min} reduces to $\gamma_i\De
 In each coordinate the first and last $T_j$ positions, truncated to the cell, comprise exactly the two ends of the nonempty progressions. They contain $\min(q_j-p_j+1,2T_j)$ distinct indices. The cells are disjoint, giving \eqref{count}. Lemma~\ref{l:row} gives the feedback and the converse lower bound on its resource.
 \end{proof}
 
-A single box with an empty row ends the search. If every row has a command, any box costing more than $P$ refutes the proposed budget. To report the exact finite threshold the algorithm must also bound the cost of the remaining boxes.
+The search can stop at the first empty row, since the uniform budget is then infinite. For a decision at a prescribed $P$, it can also stop as soon as one box costs more than $P$. Computing the finite maximum in \eqref{digital} requires accounting for the remaining candidates.
 
 \begin{corollary}[Coverage and feedback]\label{c:fb}
-The family $\mathcal{F}_\alpha$ covers $\mathcal X$ precisely when $d_j\ge1$ for every $j$. Suppose $P^*_{\alpha,\Delta}\le P$ and $x(0)\in\mathcal X$. If the controller receives a sound report and applies \eqref{min} exactly at steps $0,\ldots,t-1$, then $x(t)\in\mathcal X$ and
+The family $\mathcal{F}_\alpha$ covers $\mathcal X$ precisely when $d_j\ge1$ for every $j$. Suppose $P^*_{\alpha,\Delta}\le P$ and $x(0)\in\mathcal X$. If at each step $s=0,\ldots,t-1$ the controller receives $I(s)\in\mathcal{F}_\alpha$ with $x(s)\in I(s)$ and applies \eqref{min}, then $x(t)\in\mathcal X$ and
 \begin{equation}\label{decay}
  |x_i(t)|\le\rho_i^t |x_i(0)|+
        \frac{\eta_i(1-\rho_i^t)}{1-\rho_i}.
 \end{equation}
-With a sound reporting rule throughout $\mathcal X$ at every step, this set is robust positively invariant and $\limsup_{t\to\infty}|x_i(t)|\le\eta_i/(1-\rho_i)$.
+If such a reporting rule is defined on $\mathcal X$ at every step, the closed loop renders $\mathcal X$ robustly positively invariant and $\limsup_{t\to\infty}|x_i(t)|\le\eta_i/(1-\rho_i)$.
 \end{corollary}
 \begin{proof}
-When $d_j=0$, a state with $x_j=\alpha_j/2$ lies in no box. Conversely, floor and ceiling of $x_j/\alpha_j$ enclose each coordinate in at most one tick. Alignment keeps both endpoints inside the domain. Coverage alone says nothing about which box a sensor reports.
+When $d_j=0$, a state with $x_j=\alpha_j/2$ lies in no box. Conversely, floor and ceiling of $x_j/\alpha_j$ enclose each coordinate in at most one tick. Alignment keeps both endpoints inside the domain. Choosing these endpoints gives a reporting rule on $\mathcal X$.
 
 At a sound report, \eqref{contract} implies $|x_i^+|\le\rho_i X_i+\eta_i\le X_i$. Starting from $t=0$ with $\rho_i^0=1$, iteration gives \eqref{decay} by summing the geometric series. When the rule applies for all time, $\rho_i^t\to0$ gives the upper limit.
 \end{proof}
 
 \begin{example}[An interior failure]\label{e:interior}
-Let $n=1$, $A=\eta=1/5$, $X=5$, $U=2$, $b=\gamma=\alpha=\Delta=1$ and $W=\rho=\bar r=0$. Each observation is an integer point $x$. Its command interval is $[-x/5-1/5,-x/5+1/5]$. At the ordinary cell corners $-5,-1,0,5$ the commands $1,0,0,-1$ work. At $x=-2$ the interval $[1/5,3/5]$ misses every integer. The period is 5, so the two bands include this location.
+Let $n=1$, $A=\eta=1/5$, $X=5$, $U=P=2$, $b=\gamma=\alpha=\Delta=1$ and $W=\rho=\bar r=0$. Each observation is an integer point $x$. Its command interval is $[-x/5-1/5,-x/5+1/5]$. At the ordinary cell corners $-5,-1,0,5$ the commands $1,0,0,-1$ work. At $x=-2$ the interval $[1/5,3/5]$ misses every integer. The period is 5, so the two bands include this location.
 \end{example}
 
 Forming coefficients and visiting the candidates takes $O(n^2(3^n+N_V))$ scalar operations if rational and denominator operations have unit cost. Bit complexity also depends on operand lengths. The bands may cover an entire cell. When $\alpha$ and $\Delta$ scale together, the ratios $\alpha_j/\Delta_i$ stay fixed, and so do the slopes for each given sign pattern. If $\overline T_j$ bounds the periods over those patterns, then $N_V\le3^n\prod_j(2\overline T_j)$. The intercepts and the family of observations can still change.
 
-\section{How many fractional bits are needed?}
+\section{Minimum command precision}
 \subsection{The cost of rounding}
 Keep $\mathcal{F}_\alpha$ and the physical caps fixed. Write
 \[
@@ -290,7 +290,7 @@ Fix the input units. A profile $k\in\mathbb{N}^n$, with $0\in\mathbb{N}$, gives 
 \[
  D_P=\operatorname{lcm}\bigl(\operatorname{den} P,D_1\operatorname{den}\gamma_1,\ldots,D_n\operatorname{den}\gamma_n\bigr).
 \]
-Choose the smallest nonnegative $K$ satisfying
+Let $K$ be the smallest nonnegative integer satisfying
 \begin{equation}\label{K}
  2^K\ge\max\left(\max_i D_i,\ D_P\sum_i\gamma_i\right).
 \end{equation}
@@ -302,10 +302,10 @@ For fixed $\alpha$ and rational $P$, the following are equivalent.
 \item The common profile $K\mathbf 1$ has this property.
 \item For every maximal box, all $J_i$ are nonempty and $v_{\mathbb{R}}\le P$. Every singleton $J_i$ has a dyadic value. Whenever $v_{\mathbb{R}}=P$, all $\pi_i$ are dyadic.
 \end{enumerate}
-Admission is constant over all profiles with $k_i\ge K$ for every $i$.
+All profiles with $k_i\ge K$ for every $i$ give the same feasibility decision.
 \end{theorem}
 \begin{proof}
-Suppose a finite profile works. A singleton forces its only value. If $v_{\mathbb{R}}=P$, no channel can exceed its minimum magnitude because each weight is positive. Each real minimizer is unique, so all these forced commands must be dyadic. This gives condition 3.
+Assume condition 1. Every singleton forces its only value. If $v_{\mathbb{R}}=P$, positivity of the weights forces every channel to attain its minimum magnitude. Each real minimizer is unique, so all these forced commands must be dyadic. This gives condition 3.
 
 Conversely, an integer position in \eqref{aff} gives endpoints in $D_i^{-1}\mathbb{Z}$. Capping preserves this property, as do taking absolute values and choosing a closest point. Any nonsingleton $J_i$ thus has length at least $1/D_i\ge2^{-K}$. A dyadic singleton has reduced denominator $2^a\le D_i\le2^K$ and is also available on that grid. The same argument applies to each $\pi_i$ when the real budget binds.
 
@@ -317,21 +317,25 @@ This covers all maximal boxes, so Lemma~\ref{l:max} proves condition 2. Conditio
 \end{proof}
 
 \begin{example}[A binding budget]\label{e:tight}
-Take $A=2/3$, $\eta=1/3$, $b=X=U=\gamma=\alpha=1$ and $W=\rho=\bar r=0$. The observations are $-1,0,1$. All three real intervals have positive length. At $x=1$ the interval is $[-1,-1/3]$, and symmetry gives $P^*_{\alpha,\mathbb{R}}=1/3$. With $P=1/3$ the forced command $-1/3$ rules out every finite profile. Here $D_1=D_P=3$ and $K=2$. The grid at $K$ requires $1/2$. If the budget increases to $1/2$, even one fractional bit suffices.
+Take $A=2/3$, $\eta=1/3$, $b=X=U=\gamma=\alpha=1$ and $W=\rho=\bar r=0$. The observations are $-1,0,1$. All three real intervals have positive length. At $x=1$ the interval is $[-1,-1/3]$, and symmetry gives $P^*_{\alpha,\mathbb{R}}=1/3$. With $P=1/3$ the forced command $-1/3$ rules out every finite profile. For this budget $D_1=D_P=3$ and $K=2$. More generally, rounding the magnitude $1/3$ upwards gives
+\[
+ P^*_{\alpha,2^{-k}}=2^{-k}\left\lceil 2^k/3\right\rceil .
+\]
+Thus one and two fractional bits both require a budget of $1/2$, while three bits reduce it to $3/8$.
 \end{example}
 
-\subsection{Where a dyadic value can be forced}
+\subsection{Forced commands on equality faces}
 On each sign cell let $\mathcal N_{\mathcal K}$ contain its ordinary corners and the points obtained by moving one index step along one coordinate from a corner while staying inside the cell. An axis of zero length adds no point.
 
 \begin{theorem}[Corners and neighbours]\label{t:face}
-For fixed information, a finite binary profile admits $P$ if and only if condition 3 of Theorem~\ref{t:cut} holds on $\bigcup_{\mathcal K}\mathcal N_{\mathcal K}$. At most $(n+1)6^n$ maximal boxes need be tested.
+For fixed $\alpha$ and $P$, there exists a profile $k\in\mathbb{N}^n$ with $P^*_{\alpha,\Delta(k)}\le P$ if and only if condition 3 of Theorem~\ref{t:cut} holds on $\bigcup_{\mathcal K}\mathcal N_{\mathcal K}$. At most $(n+1)6^n$ maximal boxes need be tested.
 \end{theorem}
 \begin{proof}
 Necessity follows from Theorem~\ref{t:cut}. For the converse fix a cell. On its real hull each gap
 \[
  \max(\ell_i,-U_i)-\min(r_i,U_i)
 \]
-is the maximum of four affine functions. The expression for demand in \eqref{real} is also a maximum of affine functions, one for each selection of a branch in every term. The ordinary corners therefore establish real feasibility throughout the hull.
+is the maximum of four affine functions. The expression for demand in \eqref{real} is also a maximum of affine functions, one for each selection of a branch in every term. Since these maxima are convex and the corners pass the real inequalities, every point in the hull satisfies the same inequalities.
 
 Consider a face $F$ of this rectangle, possibly the entire rectangle. Let $v$ be its vertex with every free coordinate at the lower end. Since the cell bounds are integers, $v+\mathbf e_j$ belongs to the face for every free coordinate $j$, where $\mathbf e_j$ denotes the $j$th unit vector. For an affine function $q$ and $l\in F$,
 \begin{equation}\label{identity}
@@ -346,10 +350,10 @@ Suppose first that a capped interval collapses at an integer position. Choose br
 
 Now suppose $v_{\mathbb{R}}=P$ at an integer position. Choose for each row a branch $q_i\in\{0,\ell_i,-r_i\}$ attaining $|\pi_i|$ there. The affine function $\sum_i\gamma_i q_i$ lies below $v_{\mathbb{R}}\le P$. On its maximizing face it equals $P$. Since $q_i\le|\pi_i|$ and $\gamma_i>0$, every chosen branch remains active on that face. The tight-budget tests and \eqref{identity} make every $q_i$ dyadic at the original position. Either sign preserves this property, so each $\pi_i$ is dyadic.
 
-We have recovered condition 3 on all maximal boxes. There are at most $3^n$ cells, $2^n$ corners per cell and $n$ inward neighbours per corner.
+Thus condition 3 holds on every maximal box. Counting at most $3^n$ cells, $2^n$ corners per cell and $n$ inward neighbours per corner gives the stated bound.
 \end{proof}
 
-The count in Theorem~\ref{t:face} concerns existence across all finite profiles. Computing the budget at a prescribed profile still requires the residue calculation or another exact optimization. The number of bits in each rational operation depends on the data in both tests.
+The two tests use different geometry. Equality of real affine bounds exposes a face of the cell. Rounding at a fixed precision can create a gap in its interior, as in Example~\ref{e:interior}. This is why the test for the existence of a precision can use fewer boxes than the budget calculation at a given precision.
 
 \begin{example}[A forced interior value]\label{e:face}
 Let $X=4$, $\alpha=b=\gamma=U=P=1$, $A=1/3$, $\rho=W=0$, $\bar r=5/2$ and $\eta=5/6$. The width is $5$. The only cell has $l=-4,-3,-2,-1$. Each box forces $u=-l/3-5/6$, giving successively $1/2,1/6,-1/6,-1/2$. Both corners pass and the budget has slack everywhere. The two neighbours rule out every finite binary profile.
@@ -360,10 +364,10 @@ Suppose $P^*_{\alpha,\mathbb{R}}$ is finite. A non-dyadic singleton in a maximal
 \[
  \inf_{k\in\mathbb{N}^n}P^*_{\alpha,\Delta(k)}=P^*_{\alpha,\mathbb{R}}.
 \]
-In this latter case a finite profile attains the infimum exactly when every $\pi_i$ is dyadic on each maximal box attaining $P^*_{\alpha,\mathbb{R}}$.
+A finite profile then attains the infimum exactly when every $\pi_i$ is dyadic on each maximal box attaining $P^*_{\alpha,\mathbb{R}}$.
 \end{corollary}
 \begin{proof}
-Any feasible profile must realize a singleton exactly. If all singletons are dyadic, take a positive rational $\varepsilon$ and set $P=P^*_{\alpha,\mathbb{R}}+\varepsilon$. The finite maximum in \eqref{real} is rational, and every box has slack. Theorem~\ref{t:cut} gives a profile of demand at most $P$. Let $\varepsilon$ tend to zero and use the real lower bound. Applying the same theorem with $P=P^*_{\alpha,\mathbb{R}}$ proves the attainment criterion.
+Any feasible profile must realize a singleton exactly. If all singletons are dyadic, take a positive rational $\varepsilon$ and set $P=P^*_{\alpha,\mathbb{R}}+\varepsilon$. Each value in \eqref{real} is rational, so their finite maximum is rational and every box has slack at $P$. Theorem~\ref{t:cut} gives a profile of demand at most $P$. Let $\varepsilon$ tend to zero and use the real lower bound. Applying the same theorem with $P=P^*_{\alpha,\mathbb{R}}$ proves the attainment criterion.
 \end{proof}
 In Example~\ref{e:tight} the thresholds approach $1/3$ without reaching it. In Example~\ref{e:face} they are all infinite.
 
@@ -376,16 +380,16 @@ Let $\omega_i>0$ be the rational price of a fractional bit in channel $i$. The d
 We charge only for fractional bits in the specified input units.
 
 \begin{proposition}[Allocation with and without ceilings]\label{p:alloc}
-If \eqref{price} is feasible, an optimum exists and every optimum satisfies $k_i\le\lfloor B/\omega_i\rfloor$ with $B=K\sum_i\omega_i$. Under componentwise ceilings $k\le\bar k\in\mathbb{N}^n$, feasibility is equivalent to admission at $\bar k$. The cost of any feasible profile within the ceilings bounds the constrained optimum from above.
+If \eqref{price} is feasible, an optimum exists and every optimum satisfies $k_i\le\lfloor B/\omega_i\rfloor$ with $B=K\sum_i\omega_i$. Under componentwise ceilings $k\le\bar k\in\mathbb{N}^n$, feasibility is equivalent to admission at $\bar k$. Any feasible profile within the ceilings supplies a cost bound for the constrained problem.
 \end{proposition}
 \begin{proof}
 In the unrestricted problem Theorem~\ref{t:cut} supplies a feasible profile $K\mathbf1$ of cost $B$. Each nonnegative cost term of any equally cheap or cheaper profile is at most $B$, giving the stated bounds. These bounds leave a finite nonempty set on which a minimum exists. With ceilings, every permitted profile is refined by $\bar k$, so Proposition~\ref{p:nest} gives the equivalence. If $\bar k$ passes, its cost supplies a valid starting bound. A cheaper feasible profile inside the permitted box reduces this bound. In either case we may scan the resulting finite set in nondecreasing cost, stopping at the first admission.
 \end{proof}
 
-\begin{example}[A cost bound that discards the feasible profile]\label{e:caps}
+\begin{example}[Bit ceilings and the cost bound]\label{e:caps}
 Let $A=(8/7)I_2$, $b_i=X_i=\gamma_i=\alpha_i=\eta_i=1$, $U_i=2$, $W_i=\rho_i=0$, $\bar r_i=1/2$ and $P=3/7$. Every maximal observation spans one tick in each coordinate. Its real command intervals are $[1/7,1]$ or $[-1,-1/7]$. Channel $i$ needs magnitude $2^{-k_i}\lceil2^{k_i}/7\rceil$.
 
-With $\omega=(1,5)$ we have $D_i=D_P=7$, $K=4$ and $B=24$. The unrestricted profile $(4,4)$ has demand $3/8$ but violates ceilings $(2,5)$. Applying the unrestricted cost bound inside that box would leave at most $(2,4)$, whose demand is $7/16>3/7$. Yet $(2,5)$ needs only $13/32<3/7$ and costs 27. Reducing the first coordinate alone requires at least $1/2$ on that channel. Thus the unrestricted bound would discard the only feasible capped profile.
+With $\omega=(1,5)$ we have $D_i=D_P=7$, $K=4$ and $B=24$. The unrestricted profile $(4,4)$ has demand $3/8$ but violates ceilings $(2,5)$. Imposing the cost bound $24$ as well as the ceilings would force $k_2\le4$. Even $(2,4)$ requires $7/16>3/7$, so refinement excludes every coarser profile. With $k_2=5$, the profile $(2,5)$ needs $13/32<3/7$ and costs 27. Any $k_1\le1$ requires at least $1/2$ in the first channel alone. Hence $(2,5)$ is the only feasible profile under the ceilings.
 \end{example}
 
 \section{Computations}
@@ -425,18 +429,24 @@ General diagonal & $15{,}099{,}740{,}161$ & $960$ & $1/4$ & $1/4$\\
 \end{table*}
 
 \subsection{Joint and separate refinement}
-We first set $\alpha_j=\Delta_i=2^{-k}$ for $k=2,4,8,12,16,20,24$. These 28 cases compare command grids against real commands on the same observations. The baseline fails throughout this sweep. At $k=16$, the 101st candidate has
+Table~\ref{tab:16} shows how the four models respond to a common step of $2^{-16}$. The baseline has enough capacity for real commands, yet no finite budget suffices on this grid. The cause is visible in the box with endpoint indices
 \[
- l=(-65536,-6553),\quad h=(-52429,0).
+ l=(-65536,-6553),\qquad h=(-52429,0).
 \]
-Its second row has $a_2=-58327>c_2=-58328$. The real threshold is below the available budget (Table~\ref{tab:16}), so the obstruction comes from the spacing of the commands. The positive-margin and three-state models spend an extra $1/65536$ and $1/131072$, respectively. For the fourth model, real and digital thresholds agree throughout the sweep. Figure~\ref{fig:one} shows how the candidate counts level off as the boxes become more numerous.
+Substitution in \eqref{ends} gives the second command interval in units of the observation step,
+\[
+  2^{16}J_2=[-58327.36,-58327.04].
+\]
+This interval contains neither an integer nor a half-integer. It contains the quarter-integer $-58327.25$. The same box therefore rules out both 16 and 17 fractional bits and admits a second-channel command at 18 bits.
+
+For the positive-margin and three-state models, quantization increases the budget by $1/65536$ and $1/131072$, respectively. The fourth model attains its real threshold. Figure~\ref{fig:one} follows all four models as $\alpha_j=\Delta_i=2^{-k}$ for $k=2,4,8,12,16,20,24$. At $k=2$ the observations are single grid points. From $k=4$ onwards the boxes cover $\mathcal X$ by Corollary~\ref{c:fb}. The baseline fails at every joint resolution tested. From $k=8$ to $k=24$, the number of maximal boxes grows from $225{,}456$ to over $9\times10^{14}$, while the candidate count stays at 900.
 
 \begin{figure*}[!t]
 \centering\includegraphics[width=.97\textwidth]{Figure_1.pdf}
-\caption{Joint refinement of the observation and command grids. Left, solid lines count maximal boxes and dashed lines count residue candidates. Baseline and positive-margin counts coincide. Right, the budget gap on a symmetric logarithmic scale includes zero. Cases with empty rows have no finite gap. S1 gives the data and plotting script.}\label{fig:one}
+\caption{Joint refinement of the observation and command grids. (a) Solid lines count maximal boxes. Dashed lines count residue candidates. The baseline and positive-margin models have the same counts. (b) The difference between the digital and real budgets is shown on a symmetric logarithmic scale wherever both are finite.}\label{fig:one}
 \end{figure*}
 
-Next fix the baseline observation step $\alpha_j=2^{-s}$ and vary only the command step $2^{-k}$. Table~\ref{tab:repair} gives the first feasible $k$ at three choices of $s$. In each case an empty row at $k_{\min}-1$ excludes every coarser common grid by Proposition~\ref{p:nest}. At $s=16$, Theorem~\ref{t:face} needs 108 boxes to decide existence. The bound $K=22$ guarantees a feasible precision, but 18 bits already suffice. The prescribed-grid calculation at $k=16$ has 900 candidates.
+Holding the observation step at $2^{-16}$ changes the outcome. The corner and neighbour test visits 108 boxes and establishes that a finite precision exists. Theorem~\ref{t:cut} gives $K=22$. At 18 bits the residue test examines 900 candidates and yields the uniform budget $319815/262144<123/100$. The same interval excludes every coarser binary grid by Proposition~\ref{p:nest}, so 18 is the minimum common precision. Table~\ref{tab:repair} gives the corresponding minima for three fixed observation steps $\alpha_j=2^{-s}$.
 
 \begin{table}[htbp]
 \centering
@@ -453,10 +463,10 @@ $s$&$K$&Last failure&$k_{\min}$&Threshold\\
 \end{tabular}
 \end{table}
 
-\subsection{Allocating bits between two channels}
+\subsection{Two-channel bit allocation}
 In the positive-margin model fix $\alpha_j=1/16$ and $P=5/4$. We obtain $D_1=D_2=D_P=400$ and $K=10$, with threshold $1217/1024$ at this common precision. At unit prices the profile $(4,5)$ costs 9 and requires $39/32$. It is the only feasible profile among all 55 pairs with $k_1+k_2\le9$. It therefore minimizes cost without hardware ceilings. A separate scan of the 18 profiles in Example~\ref{e:caps} confirms that only $(2,5)$ satisfies its constraints.
 
-A half-step rounding allowance would reject the first allocation. On the maximal box with $L=(0,0)$ and $H=(3/16,1/16)$, \eqref{ends} gives $J_1=[-2/25,-1/50]$. Moving both ends inward by $\Delta_1/2=1/32$ leaves the empty interval $[-39/800,-41/800]$. The original interval contains the exact command $-1/16$.
+A half-step rounding margin would discard the optimal allocation $(4,5)$. On the maximal box with $L=(0,0)$ and $H=(3/16,1/16)$, \eqref{ends} gives $J_1=[-2/25,-1/50]$. Moving both ends inward by $\Delta_1/2=1/32$ puts the lower bound $-39/800$ above the upper bound $-41/800$. Yet $-1/16$ is a grid point in $J_1$.
 
 \subsection{Exhaustive comparisons}
 All calculations use integers and rational numbers. The main routine evaluates \eqref{aff}, rounding inward in ticks. A second routine computes extrema from the original endpoints and zero whenever the interval crosses zero. Across 480 seeded systems, 160 in each dimension from one through three, we scanned 8,308 maximal boxes and then 47,731 boxes of all permitted widths. Both scans gave the same decisions and finite thresholds as the residue calculation. Of 120 models generated with $A_{ii}\ge\rho_i$, 39 had finite demand. Of 360 generated without this restriction, 100 did. Direct enumeration of commands also agreed on 569 boxes.
@@ -465,16 +475,16 @@ A separate two-state calculation tested 4,373,664 box--command pairs over 14,568
 
 For five structured cases and 120 seeded systems we compared condition 3 of Theorem~\ref{t:cut} on all maximal boxes with direct enumeration at $K,K+1,K+2$. The 56 positive and 69 negative decisions agreed at all three precisions. The corner and neighbour test agreed on those 125 cases and on 180 additional systems with longer axes, of which 78 passed.
 
-\section{Formal verification and scope}
-Supplementary material S2 contains the Lean 4 proofs. The files follow the mathematical reductions in Sections 2--4. Table~\ref{tab:lean} gives entry points for the main statements. The checks use real variables for states and disturbances, integers for ticks and rational data for the affine coefficients.
+\section{Formal verification in Lean}
+Table~\ref{tab:lean} links the results to the Lean declarations in S2. The plant model uses real states and disturbances. Integer variables index the boxes and commands, and rational coefficients determine the periods in \eqref{per}.
 
-Two choices of representation are useful when comparing the proofs. First, the residue argument in Lean starts at the integer point being tested. It selects a supporting affine function there and moves each coordinate in steps of $T_j$ to the end of its progression where that function is largest. The new point belongs to the two bands in Theorem~\ref{t:main}. This argument also covers cells with a single position.
+In the proof of Theorem~\ref{t:main}, start at any integer position and select a supporting affine function for the row gap or the cost. Move each coordinate in steps of $T_j$ towards the end of its progression that maximizes this function. The resulting position lies in $\mathcal V$ and has a gap or cost at least as large as at the starting position.
 
-Second, an interval $[a,b]$ with $a\le b$ has the following set of attainable magnitudes:
+The cutoff proof works with magnitudes. For $a\le b$,
 \[
- [\max(0,a,-b),\,\max(-a,b)].
+ \{|u|:u\in[a,b]\}=[\max(0,a,-b),\max(-a,b)].
 \]
-Indeed, if a magnitude in this range is at most $b$, its positive representative belongs to the interval. Otherwise the negative representative does. Taking absolute values preserves grid membership up to sign. This lets the cutoff proof use nonnegative ticks and ordinary upward rounding. The signed formulation is recovered by choosing one of the two representatives in each channel.
+For a magnitude $y$ in this interval, choose $u=y$ if $y\le b$ and $u=-y$ otherwise. Changing sign preserves membership in a symmetric grid. This reduces the rounding step to a single ceiling operation even when $b<0$.
 
 \begin{table}[htbp]
 \centering\small
@@ -499,15 +509,15 @@ Proposition 14 & Precision & \texttt{optimum}\\
 \end{tabular}
 \end{table}
 
-The formal statements use separate interfaces for the plant inequalities, the affine rows on a cell and the attainable magnitudes. S2 records the hypotheses of each interface and the commands that print the axioms used. The numerical comparisons in Section 5 check the Python implementation independently of those proof files.
-
-Diagonal input gains allow the simultaneous choice of the least-magnitude command in every row. With a general input matrix the integer decisions interact. For a physical controller, the state must remain inside its reported box until actuation, and the actuator must deliver the selected value. A stale report or a processor that rounds intermediate results can violate either premise.
+The proof files establish the row, cell and precision results under their stated hypotheses. The exhaustive comparisons in Section~5 test the Python implementation.
 
 \section{Conclusion}
-The worst observation depends on the command alphabet. At a fixed grid, residue classes locate the boxes that determine capacity or leave a channel without an admissible command. When precision can vary, only forced values on equality faces can prevent finite binary realization of a real-feasible design. In the baseline example, holding the observations fixed and adding two fractional command bits restores feasibility. For unequal bit prices, the search must respect the hardware limits from the outset.
+At a fixed command resolution, the extreme positions within residue classes determine the shared budget. When precision can vary, the decisive observations lie on faces where an interval collapses or the budget binds. In the two-state example, increasing the budget leaves the second channel without a command at 16 bits. Adding two fractional bits admits a command for every observation within the available budget.
+
+With diagonal input gains, one can choose the command of least magnitude in each row simultaneously. This separation is what turns a binding budget into a test of individual dyadic values. With coupled input gains, a binding budget can leave a whole face of minimizing commands. Determining whether that face contains a common dyadic point is a natural extension of the precision problem.
 
 \section*{Data and code availability}
-S1 contains the synthetic models, rational computations, data and plotting code. S2 contains the Lean source, dependency versions and verification report. The \href{https://github.com/kimphuctran/exact-digital-actuation-budgets}{public repository} archives both at \href{https://github.com/kimphuctran/exact-digital-actuation-budgets/tree/48e25a37a31d354d3ca67ceb58c20645dd33f2cd}{revision \texttt{48e25a37a31d}}.
+The \href{https://github.com/kimphuctran/exact-digital-actuation-budgets}{EDAB repository} provides the numerical models, Python code and results (S1), together with the Lean proofs and verification report (S2).
 
 \section*{Funding and competing interests}
 This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors. The author declares no competing interests.
@@ -555,7 +565,7 @@ Receding-horizon control of LTI systems with quantized inputs.
 \href{https://doi.org/10.1016/S1474-6670(17)36441-8}{doi:10.1016/S1474-6670(17)36441-8}.
 
 \bibitem[Tran(2026a)]{tranA} Tran, K. P. (2026a).
-\emph{Deadline-aware certified digital actuation under delayed and faulty state information} (Version 1.1) [Computer software]. GitHub.
+\emph{Deadline-aware certified digital actuation under delayed and faulty state information} [Computer software]. GitHub.
 \url{https://github.com/kimphuctran/deadline-aware-digital-actuation}.
 
 \bibitem[Tran(2026b)]{tranB} Tran, K. P. (2026b).

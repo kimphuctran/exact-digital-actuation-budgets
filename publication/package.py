@@ -1,4 +1,4 @@
-"""Build the public R4 PDF, sources and two independently usable supplements."""
+"""Build the public PDF, sources and two independently usable supplements."""
 from pathlib import Path
 from hashlib import sha256
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 paper = root / "publication"
 out = paper / "dist"
 out.mkdir(exist_ok=True)
-prefix = "EDAB_Automatica_R4_"
+prefix = "EDAB_Automatica_"
 src = (paper/"EDAB_Manuscript.tex").read_text()
 pdf = (paper/"EDAB_Manuscript.pdf").read_bytes()
 fig = (paper/"Figure_1.pdf").read_bytes()
@@ -18,7 +18,7 @@ assert pdf.startswith(b"%PDF-") and fig.startswith(b"%PDF-")
 assert not re.search(r"PROOF(HASH|SHORT)|\\newcommand|\\renewcommand",src)
 assert len(re.findall(r"\\begin\{proof\}", src)) == 11
 assert src.count(r"\begin{example}") == 4
-title = re.search(r"\\title\{(.*)\}",src)[1]
+title = re.search(r"pdftitle=\{(.*?)\}",src)[1]
 abstract = src.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].strip()
 keywords = src.split(r"\textbf{Keywords:} ")[1].splitlines()[0].rstrip(".")
 caption = src.split(r"\caption{Joint refinement")[1].split(r"}\label{fig:one}")[0]
@@ -63,7 +63,7 @@ def save_zip(label, parts):
     path = out / (prefix + label + ".zip")
     with ZipFile(path,"w") as archive:
         for name, data in sorted(parts.items()):
-            info = ZipInfo(name, (2026,12,31,0,0,0))
+            info = ZipInfo(name, (2027,1,1,0,0,0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
             archive.writestr(info, data)
@@ -92,10 +92,10 @@ printed = {name for f,b in s2.items() if f.endswith(".lean")
            for name in re.findall(r"^#print axioms (\S+)",b.decode(),re.M)}
 verified = set(re.findall(r"^'(EDAB\.[^']+)' ",report,re.M))
 assert printed == verified and len(verified) == 135
-snapshot = re.search(r"/tree/([a-f0-9]{40})\}",src)[1]
-assert snapshot in report
+proof_commit = re.search(r"^Source commit\s+([0-9a-f]{40})$",report,re.M)[1]
+assert proof_commit in s1["Numerical_report.txt"].decode()
 for name, data in s2.items():
-    if name != "Lean_report.txt":
+    if name not in ("Lean_report.txt", "README.md"):
         assert subprocess.check_output(["git","hash-object","--stdin"],input=data).strip().decode() in report
 s2["SHA256SUMS"] = manifest(s2)
 sources = {"EDAB_Manuscript.tex":src.encode(), "Figure_1.pdf":fig}

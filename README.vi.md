@@ -7,9 +7,9 @@ Kim Phuc Tran. *Exact digital actuation budgets and minimum command precision fo
 1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
 2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Hoa Cuong Ward, Da Nang, Vietnam
 
-## Bản thảo và chứng minh · R4
+## Bản thảo và chứng minh
 
-[Toàn văn](publication/dist/EDAB_Automatica_R4_Manuscript.pdf) · [LaTeX](publication/dist/EDAB_Automatica_R4_Source.zip) · [S1 · Mã và dữ liệu](publication/dist/EDAB_Automatica_R4_S1.zip) · [S2 · Chứng minh Lean](publication/dist/EDAB_Automatica_R4_S2.zip) · [Trọn bộ](publication/dist/EDAB_Automatica_R4_Package.zip)
+[Toàn văn](publication/dist/EDAB_Automatica_Manuscript.pdf) · [LaTeX](publication/dist/EDAB_Automatica_Source.zip) · [S1 · Mã và dữ liệu](publication/dist/EDAB_Automatica_S1.zip) · [S2 · Chứng minh Lean](publication/dist/EDAB_Automatica_S2.zip) · [Trọn bộ](publication/dist/EDAB_Automatica_Package.zip)
 
 Tám tệp Lean có 135 khai báo đã qua kiểm tra. Bảng đối chiếu chỉ rõ các khai báo tương ứng với 11 kết quả toán học và bốn ví dụ. Gói S1 cho phép chạy lại các phép so sánh số độc lập với Lean.
 

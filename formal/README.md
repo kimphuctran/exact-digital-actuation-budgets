@@ -11,13 +11,13 @@ Install elan and Python 3. In the directory containing lean-toolchain and lakefi
     lake exe cache get
     bash check.sh
 
-Lean and mathlib use v4.19.0. The GitHub Actions run also archives the resolved lake-manifest.json. The script runs Lean on each file and checks the dependency reports from every public theorem. The permitted axioms are propext, Classical.choice and Quot.sound. A report with fewer dependencies also passes. See audit.py for the exact checks. The archived text report identifies the revision and the successful run.
+Lean and mathlib use v4.19.0. The GitHub Actions run also archives the resolved lake-manifest.json. The script runs Lean on each file and checks the dependency reports from every public theorem. The permitted axioms are propext, Classical.choice and Quot.sound. A report with fewer dependencies also passes. See audit.py for the exact checks. Lean_report.txt lists the GitHub Actions run and the dependencies of each declaration.
 
 ## Reading the statements
 
-Each line below refers to declarations under EDAB followed by the file stem. The row calculations use real intervals and integer ticks. The cell calculations use rational affine coefficients and integer indices. Clearing scales and choosing signs connect the scalar magnitude inequalities to the signed command grid. The files give modular proofs. Applying them to a particular system requires instantiating the data and hypotheses at each stage. The numerical solver, the enumeration experiments, processor arithmetic and physical actuators lie outside the Lean development.
+The fully qualified name of each declaration begins with EDAB followed by the file stem. Row uses real intervals and integer ticks. Affine and Vertices represent the endpoints by rational affine functions of integer coordinates. Scales and Cutoff clear denominators and recover signed commands from magnitudes. The table lists the hypotheses at each stage. The numerical experiments are in S1.
 
-| R4 result | File | Main declarations and hypotheses |
+| Result | File | Main declarations and hypotheses |
 | --- | --- | --- |
 | Lemma 1 | Row | robust_row and robust_ticks use the two exact scalar extrema and independent off-diagonal endpoints. nearest_tick, minimum_cost, unique_minimum and integer_admission handle the budget with positive weights. |
 | Lemma 2 | Row | extend_box and maximal_suffices enlarge each admissible interval within its integer domain. |

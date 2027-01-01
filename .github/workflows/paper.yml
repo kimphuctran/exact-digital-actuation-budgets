@@ -36,10 +36,10 @@ jobs:
         run: |
           python3 publication/package.py
           cd publication/dist
-          sha256sum -c EDAB_Automatica_R4_SHA256SUMS.txt
-          for item in EDAB_Automatica_R4_*; do echo "FILE $item $(git hash-object "$item")"; done
+          sha256sum -c EDAB_Automatica_SHA256SUMS.txt
+          for item in EDAB_Automatica_*; do echo "FILE $item $(git hash-object "$item")"; done
       - uses: actions/upload-artifact@v4
         with:
-          name: EDAB-R4
-          path: publication/dist/EDAB_Automatica_R4_*
+          name: EDAB-Automatica
+          path: publication/dist/EDAB_Automatica_*
           if-no-files-found: error

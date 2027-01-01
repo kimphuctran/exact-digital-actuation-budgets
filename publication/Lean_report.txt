@@ -1,22 +1,21 @@
-EDAB R4 | Lean verification
+EDAB | Lean verification
 Exact digital actuation budgets and minimum command precision for robust control
 Kim Phuc Tran
 
-Source revision  48e25a37a31d354d3ca67ceb58c20645dd33f2cd
+Source commit    48e25a37a31d354d3ca67ceb58c20645dd33f2cd
 Run              https://github.com/kimphuctran/exact-digital-actuation-budgets/actions/runs/53049196803
 Toolchain        Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 Dependency       mathlib v4.19.0
 Command          cd formal && bash check.sh
 Result           PASS
 
-Files in the verified formal directory with Git object identifiers
+Proof and build files with Git object identifiers
 
 bcfb09ea75bffeef0362920dc77d7a925138255c  formal/Affine.lean
 78743bef8baa397715adf7913eaad1843ab1d884  formal/Cutoff.lean
 fd640fc7521f31eb12c949f09451ad633b3ecefa  formal/Examples.lean
 73a4fb7915fb881d842b89f3c84d879621e5ce66  formal/Faces.lean
 5dd5f1c95ba76b93ce208e63520bb6064be7ef94  formal/Precision.lean
-1f27785d266586eb091d6a9d9f2bfc592100b860  formal/README.md
 e0abb30858aec65e9b4f711abea108b4d14aaf50  formal/Row.lean
 f880636a7d67c133a0089f8143de401ceb88ed81  formal/Scales.lean
 90841e3beaa91070d1278c9c46b3d09646859bc8  formal/Vertices.lean

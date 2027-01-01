@@ -7,9 +7,9 @@ Kim Phuc Tran. *Exact digital actuation budgets and minimum command precision fo
 1. Univ. Lille, ENSAIT, ULR 2461 – GEMTEX – Génie et Matériaux Textiles, F-59000 Lille, France
 2. International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Hoa Cuong Ward, Da Nang, Vietnam
 
-## Artikel en bewijzen · R4
+## Artikel en bewijzen
 
-[Volledige tekst](publication/dist/EDAB_Automatica_R4_Manuscript.pdf) · [LaTeX](publication/dist/EDAB_Automatica_R4_Source.zip) · [S1 · Code en gegevens](publication/dist/EDAB_Automatica_R4_S1.zip) · [S2 · Lean-bewijzen](publication/dist/EDAB_Automatica_R4_S2.zip) · [Alle bestanden](publication/dist/EDAB_Automatica_R4_Package.zip)
+[Volledige tekst](publication/dist/EDAB_Automatica_Manuscript.pdf) · [LaTeX](publication/dist/EDAB_Automatica_Source.zip) · [S1 · Code en gegevens](publication/dist/EDAB_Automatica_S1.zip) · [S2 · Lean-bewijzen](publication/dist/EDAB_Automatica_S2.zip) · [Alle bestanden](publication/dist/EDAB_Automatica_Package.zip)
 
 De acht Lean-bestanden bevatten 135 gecontroleerde declaraties. De gids koppelt ze aan de elf resultaten en de vier voorbeelden. Met S1 zijn de numerieke vergelijkingen afzonderlijk te herhalen.
 
